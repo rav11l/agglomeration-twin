@@ -1,5 +1,6 @@
 """Exact-data overview for the republic preview, not an HTML screenshot."""
 import json
+from datetime import date
 from pathlib import Path
 import re
 import matplotlib
@@ -11,6 +12,8 @@ from matplotlib.cm import ScalarMappable
 from matplotlib import font_manager
 
 ROOT = Path(__file__).resolve().parents[1]
+release = json.loads((ROOT / '.zenodo.json').read_text(encoding='utf-8'))
+release_label = date.fromisoformat(release['publication_date']).strftime('%d.%m.%Y') + ' · версия ' + release['version']
 D = json.loads((ROOT / 'outputs/republic/enrichment.json').read_text(encoding='utf-8'))
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 11})
 for font in (ROOT / 'site/assets/fonts').glob('twin_*'):
@@ -21,7 +24,7 @@ fig = plt.figure(figsize=(14, 8.3), facecolor='#FBFAF7')
 fig.text(.04,.946,'DIGITAL ECONOMY LAB',color=teal,size=11,weight=600)
 fig.text(.04,.877,'Двойник агломераций Татарстана',color=ink,size=30,fontfamily='Source Serif 4')
 fig.text(.04,.833,'43 района, Казань и Набережные Челны · все 45 муниципалитетов',color=muted,size=13)
-fig.text(.96,.946,'27.11.2026 · версия 0.3.2',ha='right',color=muted,size=11)
+fig.text(.96,.946,release_label,ha='right',color=muted,size=11)
 ax=fig.add_axes([.025,.22,.62,.56]);ax.set_aspect('equal');ax.axis('off')
 geo={r['id']:r for r in D['geometry']};vals=[p['workers_per100'] for p in D['profiles']]
 norm=Normalize(min(vals),max(vals));cmap=LinearSegmentedColormap.from_list('dgl',['#E7EEF6','#1D4E8C'])
