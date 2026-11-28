@@ -11,9 +11,11 @@ ROOT=Path(__file__).resolve().parents[1]
 def package():
     manifest=json.loads((ROOT/'release_manifest.json').read_text(encoding='utf-8'))
     generated=[build_offline().relative_to(ROOT).as_posix(),
-               'site/tatarstan_overview_2026-11-26.png',
                'outputs/republic/enrichment.json',
                'outputs/republic/vacancies_registry_2026-11-26.csv']
+    overview = 'site/tatarstan_overview_2026-11-26.png'
+    if (ROOT / overview).is_file():
+        generated.append(overview)
     files=sorted(set(manifest['files']+generated))
     output=ROOT/'outputs/republic/publication'
     output.mkdir(parents=True,exist_ok=True)

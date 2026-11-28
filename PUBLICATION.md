@@ -1,6 +1,6 @@
 # Выпуск 0.3.5 · 28.11.2026
 
-Для сборки архива выполните `python scripts/build_republic.py`, `python scripts/render_republic_overview.py` и `python scripts/package_republic_release.py`. Автономная страница использует локальные данные. DOI семейства версий — https://doi.org/10.5281/zenodo.23725482. Публикация исправления границ в Tilda и Zenodo требует отдельной проверки. Последний подтверждённый архив — [0.3.2](https://doi.org/10.5281/zenodo.24585395).
+Для сборки архива выполните `python scripts/build_republic.py` и `python scripts/package_republic_release.py`. Архив включает обложку культурного слоя 0.3.5. Для дополнительной иллюстрации занятости перед упаковкой можно выполнить `python scripts/render_republic_overview.py`. Автономная страница использует локальные данные. DOI семейства версий — https://doi.org/10.5281/zenodo.23725482. Публикация исправления границ в Tilda и Zenodo требует отдельной проверки. Последний подтверждённый архив — [0.3.2](https://doi.org/10.5281/zenodo.24585395).
 
 # Обновление v0.3.2 — 27.11.2026
 
