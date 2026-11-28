@@ -1,6 +1,6 @@
 # Выпуск 0.3.5 · 28.11.2026
 
-Для сборки архива выполните `python scripts/build_republic.py` и `python scripts/package_republic_release.py`. Архив включает обложку культурного слоя 0.3.5. Для дополнительной иллюстрации занятости перед упаковкой можно выполнить `python scripts/render_republic_overview.py`. Автономная страница использует локальные данные. DOI семейства версий — https://doi.org/10.5281/zenodo.23725482. Публикация исправления границ в Tilda и Zenodo требует отдельной проверки. Последний подтверждённый архив — [0.3.2](https://doi.org/10.5281/zenodo.24585395).
+Для сборки архива выполните `python scripts/build_republic.py` и `python scripts/package_republic_release.py`. Архив включает обложку культурного слоя 0.3.5. Для дополнительной иллюстрации занятости перед упаковкой можно выполнить `python scripts/render_republic_overview.py`. Автономная страница использует локальные данные. DOI семейства версий — https://doi.org/10.5281/zenodo.23725482. Zenodo опубликовал [версию 0.3.5](https://doi.org/10.5281/zenodo.24625968) 28 ноября 2026 года. В записи один файл `agglomeration-twin-v0.3.5.zip`, 6 041 397 байт. MD5 — `27e12d0140a5cd7660b8da8d4b3f47fc`, SHA-256 — `563ddce1eb24d11633bb9889689eda6dc98c5da21db3a1f127986841521b7168`.
 
 # Обновление v0.3.2 — 27.11.2026
 
