@@ -14,7 +14,7 @@ const populationAllocation=populationPlan(),equalAllocation=equalizePlan();
 const base=computeModel(45,Array(N).fill(0));
 const byMunicipality=computeModel(45,populationAllocation);
 const byEqual=computeModel(45,equalAllocation);
-const scopes={};for(const name of ['all','Казанская','Камская','Альметьевская','outside']){
+const scopes={};for(const name of ['all','Казанская','Камская','Альметьевская','outside','Казанская|2','Камская|2','Альметьевская|2']){
  scope=name;scopes[name]=visibleIndices().length;
 }
 scope='all';
@@ -29,7 +29,8 @@ assert.equal(r.populationAllocation.reduce((a,b)=>a+b,0), 1000);
 assert.equal(r.equalAllocation.reduce((a,b)=>a+b,0), 1000);
 assert.ok(r.populationAllocation.every(v=>Number.isInteger(v)&&v>=0));
 assert.ok(r.equalAllocation.every(v=>Number.isInteger(v)&&v>=0));
-assert.deepEqual(r.scopes, {all:45,'Казанская':15,'Камская':18,'Альметьевская':9,outside:7});
+assert.deepEqual(r.scopes, {all:45,'Казанская':6,'Камская':9,'Альметьевская':6,outside:24,
+  'Казанская|2':9,'Камская|2':9,'Альметьевская|2':3});
 assert.ok(r.delayed<=r.original);
 assert.ok(r.popMean>0 && r.equalMin>0);
 assert.ok(Math.abs(r.popWeightedMass-1000)<1e-7);

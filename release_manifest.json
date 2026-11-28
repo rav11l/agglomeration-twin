@@ -70,6 +70,7 @@
     "scripts/scenarios.py",
     "scripts/test_republic.py",
     "scripts/test_republic_ui.cjs",
+    "site/agglomeration-twin-culture-v0.3.5.png",
     "site/agglomeration-twin_page.html",
     "site/assets/fonts/inter_OFL.txt",
     "site/assets/fonts/metadata.json",
