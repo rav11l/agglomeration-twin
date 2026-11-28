@@ -1,0 +1,286 @@
+<!-- DEL default document language; page switches keep it in sync --> <script>if(!document.documentElement.lang)document.documentElement.lang="ru";</script> <!-- Yandex.Metrika counter 113844754 (без вебвизора) --> <script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(113844754,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'';if(/doi\.org\/10\.5281|zenodo\.org|github\.com\/rav11l/.test(h)){try{ym(113844754,'reachGoal','open_data',{url:h})}catch(_){}}},true);
+</script> <!-- DEL: уведомление о cookie и Яндекс Метрике --> <style>
+#del-ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:640px;margin:0 auto;background:#fff;color:#1d2228;border:1px solid #d9d4ca;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:12px 14px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#del-ck p{margin:0}#del-ck .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#del-ck button{font:inherit;cursor:pointer;border-radius:6px;padding:6px 14px}
+#del-ck .ok{background:#1d2228;color:#fff;border:1px solid #1d2228}#del-ck .more{background:none;border:none;padding:0;color:#3f5f86;text-decoration:underline}
+#del-ck .pol{display:none;margin-top:10px;max-height:46vh;overflow:auto;font-size:13px;color:#46505c;border-top:1px solid #eee;padding-top:8px}
+#del-ck .pol p{margin:0 0 6px}#del-ck a{color:#3f5f86}
+@media (prefers-color-scheme:dark){#del-ck{background:#1f242a;color:#e8e6e1;border-color:#3a4047}#del-ck .ok{background:#e8e6e1;color:#1f242a;border-color:#e8e6e1}#del-ck .pol{color:#b9bec4;border-color:#3a4047}#del-ck a,#del-ck .more{color:#9fbbe0}}
+</style> <script>
+(function(){
+  var K='del_cookie_ok_v1';
+  try{ if(localStorage.getItem(K)) return; }catch(e){}
+  var ru=(navigator.language||'ru').toLowerCase().indexOf('ru')===0;
+  var T=ru?{
+    m:'Сайт использует cookie и сервис Яндекс Метрика, чтобы считать посещения. Продолжая пользоваться сайтом, вы соглашаетесь с этим.',
+    ok:'Понятно', more:'Политика обработки данных',
+    p:['<b>Политика обработки данных.</b> Сайт digitaleconomylab.ru (оператор — Ахтямов Равиль Энгелевич) при просмотре страниц не собирает имена, телефоны и адреса почты. Такие данные появляются, только если вы сами пишете через форму обратной связи на главной; их обработка описана в <a href="https://digitaleconomylab.ru/#pdn">Политике конфиденциальности</a>.',
+       'Для подсчёта посещений используется Яндекс Метрика. Она сохраняет в браузере cookie и передаёт ООО «Яндекс» обезличенные сведения: какие страницы открыты, откуда был переход, город по IP-адресу, тип устройства и браузера. Запись действий посетителя (вебвизор) отключена. Яндекс обрабатывает эти данные по поручению владельца сайта; владелец видит только обобщённую статистику.',
+       'Данные нужны только для того, чтобы понимать, какие исследования читают. Они не продаются и не передаются для рекламы.',
+       'Отказаться от сбора можно в любой момент: запретить cookie в настройках браузера или установить <a href="https://yandex.ru/support/metrica/ru/general/opt-out" target="_blank" rel="noopener">Блокировщик Яндекс Метрики</a>. Сайт при этом работает полностью.',
+       'Вопросы, запрос сведений или удаления данных — на ravilakhtyamov@yandex.ru, ответ в течение 10 рабочих дней.']
+  }:{
+    m:'This site uses cookies and Yandex Metrica to count visits. By continuing to use the site you agree to this.',
+    ok:'Got it', more:'Data policy',
+    p:['<b>Data policy.</b> When you browse digitaleconomylab.ru (operator: Ravil Engelevich Akhtyamov), it does not collect names, phone numbers or email addresses. Such data appear only if you write via the contact form on the home page; their handling is described in the <a href="https://digitaleconomylab.ru/#pdn">Privacy Policy</a>.',
+       'Visits are counted with Yandex Metrica. It stores cookies in your browser and sends anonymised data to Yandex LLC: pages opened, referring site, city from IP address, device and browser type. Session recording (Webvisor) is off. Yandex processes the data on the site owner’s behalf; the owner sees only aggregate statistics.',
+       'The data are used only to see which research is read. They are not sold or shared for advertising.',
+       'You can opt out at any time by blocking cookies in your browser or installing the <a href="https://yandex.ru/support/metrica/ru/general/opt-out" target="_blank" rel="noopener">Yandex Metrica opt-out add-on</a>. The site works fully either way.',
+       'Questions or requests to access or delete data: ravilakhtyamov@yandex.ru; reply within 10 working days.']
+  };
+  function show(){
+    if(document.getElementById('del-ck')) return;
+    var d=document.createElement('div'); d.id='del-ck'; d.setAttribute('role','region'); d.setAttribute('aria-label',T.more);
+    d.innerHTML='<p>'+T.m+'</p><div class="r"><button type="button" class="ok">'+T.ok+'</button><button type="button" class="more">'+T.more+'</button></div><div class="pol">'+T.p.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>';
+    d.querySelector('.ok').onclick=function(){ try{localStorage.setItem(K,'1')}catch(e){} d.remove(); };
+    d.querySelector('.more').onclick=function(){ var p=d.querySelector('.pol'); p.style.display=p.style.display==='block'?'none':'block'; };
+    document.body.appendChild(d);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show); else show();
+})();
+</script> <!-- DEL-THEME:start (общая шапка и стиль внутренних страниц; удалить блок целиком = откат) --> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet"> <style id="del-theme">
+/* ---- shared header (inner pages) ---- */
+.gh-bar{background:#0E1A28;color:#E9E2D3;font:400 12px/1 Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.gh-bar .gh-w{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
+.gh-bar a{color:#E9E2D3;text-decoration:none}.gh-bar a:hover{color:#fff}
+.gh-w{max-width:1080px;margin:0 auto;padding-left:28px;padding-right:28px;box-sizing:border-box}
+.gh{position:sticky;top:0;z-index:9990;background:rgba(247,244,238,.95);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid #E2DACA;font-family:Jost,system-ui,sans-serif;color:#142233}
+.gh *{box-sizing:border-box}
+.gh .gh-nav{position:relative;display:flex;align-items:center;gap:24px;height:66px}
+.gh .gh-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#142233;white-space:nowrap}
+.gh .gh-brand svg{width:23px;height:23px;fill:#142233;flex:none}
+.gh .gh-bn{display:block;font:600 19px/1.1 "Cormorant Garamond",Georgia,serif}
+.gh .gh-bs{display:block;font:400 12.5px/1.25 Jost,sans-serif;color:#5A564E}
+.gh .gh-links{display:flex;gap:18px;margin-left:auto}
+.gh .gh-links a{font-size:14px;color:#5A564E;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.gh .gh-links a:hover{color:#142233;border-color:#142233}
+.gh .gh-sb{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid #E2DACA;background:#fff;color:#142233;font:400 14px Jost,sans-serif;cursor:pointer;border-radius:2px;flex:none}
+.gh .gh-sb:hover,.gh .gh-sb[aria-expanded="true"]{border-color:#142233}
+.gh .gh-sb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.gh .gh-lang{display:flex;border:1px solid #E2DACA;border-radius:2px;overflow:hidden;flex:none}
+.gh .gh-lang button{font:400 12.5px Jost,sans-serif;letter-spacing:.06em;padding:6px 10px;border:0;background:transparent;color:#5A564E;cursor:pointer}
+.gh .gh-lang button[aria-pressed="true"]{background:#142233;color:#fff}
+.gh .gh-burger{display:none;width:40px;height:38px;border:1px solid #E2DACA;background:#fff;border-radius:2px;flex:none;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.gh .gh-burger span{display:block;width:18px;height:1.5px;background:#142233}
+[data-ghl]:not([data-ghl="en"]) .gh-en,[data-ghl="en"] .gh-ru{display:none !important}
+.gh .gh-panel{position:absolute;right:28px;top:calc(100% + 1px);width:min(580px,calc(100vw - 32px));background:#fff;border:1px solid #E2DACA;box-shadow:0 18px 50px rgba(14,26,40,.16);text-align:left}
+.gh .gh-panel[hidden]{display:none}
+.gh .gh-pbar{display:flex;border-bottom:1px solid #E2DACA}
+.gh .gh-pbar select{border:0;border-right:1px solid #E2DACA;background:#F7F4EE;font:400 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7A6232;padding:0 10px}
+.gh .gh-pbar input{flex:1;min-width:0;border:0;font:400 16px Jost,sans-serif;padding:14px;color:#142233;background:transparent}
+.gh .gh-pbar input:focus,.gh .gh-pbar select:focus{outline:2px solid #A88A4E;outline-offset:-2px}
+.gh .gh-res{max-height:min(460px,60vh);overflow-y:auto;padding:6px}
+.gh .gh-g{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7A6232;padding:10px 12px 4px}
+.gh .gh-i{display:flex;gap:14px;align-items:baseline;padding:8px 12px;text-decoration:none;color:#142233}
+.gh .gh-i:hover,.gh .gh-i:focus{background:#F7F4EE;outline:none}
+.gh .gh-i b{display:block;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.gh .gh-i mark{background:#EFE6D2;color:inherit}
+.gh .gh-i small{display:block;font-size:13px;color:#5A564E}
+.gh .gh-i .m{margin-left:auto;font-size:12px;color:#5A564E;white-space:nowrap}
+.gh .gh-empty{padding:16px 12px;color:#5A564E}
+@media(max-width:1180px){.gh .gh-sb .gh-sl{display:none}.gh .gh-sb{width:40px;justify-content:center;padding:0}}
+@media(max-width:960px){.gh .gh-links{display:none;position:absolute;left:0;right:0;top:100%;background:#F7F4EE;border-bottom:1px solid #E2DACA;flex-direction:column;gap:0;padding:8px 28px 14px;margin:0}.gh .gh-links.open{display:flex}.gh .gh-links a{padding:10px 0;font-size:16px}.gh .gh-burger{display:flex;margin-left:auto}.gh .gh-nav{gap:12px}.gh .gh-sb{margin-left:0}}
+@media(max-width:600px){.gh-w{padding-left:18px;padding-right:18px}.gh .gh-nav{gap:10px}.gh .gh-panel{right:12px;width:calc(100vw - 24px)}.gh .gh-bs{display:none}}
+@media(max-width:440px){.gh-w{padding-left:14px;padding-right:14px}.gh .gh-nav{gap:6px}.gh .gh-brand{gap:8px;flex:1;min-width:0}.gh .gh-brand>span{min-width:0}.gh .gh-bn{font-size:16px;overflow:hidden;text-overflow:ellipsis}}
+
+/* ---- theme layer: per-page variables (applied only when html.gh-on) ---- */
+html.gh-on .dglwpi,html.gh-on .dglwp9,html.gh-on .dglwp8,html.gh-on .dglwp7,html.gh-on .dglwp6,html.gh-on .dglwp5,html.gh-on .dglwp4,html.gh-on #dgl-wp,html.gh-on #dgl-sc,html.gh-on #dgl-sr,html.gh-on #dgl-ss,html.gh-on #dgl-t4,html.gh-on #dgl-mf,html.gh-on #dgl-tw,html.gh-on #sc-root,html.gh-on #dfm,html.gh-on #dgl-kh,html.gh-on #dgl-oc,html.gh-on .ed,html.gh-on #dgl-lc,html.gh-on #dgl-cal{--paper:#F7F4EE !important;--bg:#F7F4EE !important;--surf:#F7F4EE !important;--ground:#F7F4EE !important;--card:#FFFFFF !important;--surface:#FFFFFF !important;--white:#FFFFFF !important;--surface-2:#F1ECE2 !important;--surface-3:#E9E2D3 !important;--ink:#142233 !important;--ink2:#2E3A4A !important;--ink-2:#2E3A4A !important;--text:#2E3A4A !important;--ink-3:#5A564E !important;--muted:#5A564E !important;--mut:#5A564E !important;--line:#E2DACA !important;--rule:#E2DACA !important;--line-soft:#EDE6D8 !important;--line2:#EDE6D8 !important;--rule-2:#CFC6B4 !important;--accent:#142233 !important;--acc:#142233 !important;--nav:#142233 !important;--accent-soft:#EFE9DD !important;--soft:#EFE9DD !important;--amber:#7A6232 !important;--amber-soft:#F3EDE1 !important;--green:#142233 !important;--green-soft:#EDE6D8 !important;--good:#3F6B4E !important;--ok:#3F6B4E !important;--good-soft:#E7EDE6 !important;--ok-soft:#E7EDE6 !important;--warn:#8C6A1E !important;--warn-soft:#F3EBD9 !important;--crit:#8E2A22 !important;--red:#8E2A22 !important;--crit-soft:#F2E3DF !important;--violet:#5B4E86 !important;--violet-soft:#EEECF3 !important;--teal:#142233 !important;--brand:#142233 !important;--brand2:#B0893F !important;--blue:#142233 !important;--t0:#142233 !important;--orange:#B5703A !important;--t1:#B5703A !important;--t2:#4F7A5A !important;--t3:#C29A3A !important;--s1:#142233 !important;--s2:#B5703A !important;--s3:#6B5B8A !important;--r1:#6B86A3 !important;--r2:#B5703A !important;--r3:#C9C3B8 !important;--c0:#B9B4AA !important;--c1:#142233 !important;--c2:#B5703A !important;--c3:#C29A3A !important;--c4:#B07A8C !important;--c5:#5B4E86 !important;--gold:#C29A3A !important;--sky:#A9B6C6 !important;--land:#EAE4D8 !important;--landline:#D6CDBD !important;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif !important;--sans:Jost,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+html.gh-on #dgl-sc{--c1:#3F6B4E !important}
+html.gh-on #dgl-tw{--s1:#E6E9EE !important;--s2:#BFC7D2 !important;--s3:#8C99AB !important;--s4:#4E6077 !important;--s5:#142233 !important}
+html.gh-on #dgl-oc{--c3:#8E2A22 !important}
+html.gh-on #dgl-lc{--c3:#8E2A22 !important}
+html.gh-on #dgl-cal{--c3:#8E2A22 !important}
+/* ---- theme layer: chart colours set as SVG attributes ---- */
+html.gh-on [fill="#2a78d6" i]{fill:#142233}html.gh-on [stroke="#2a78d6" i]{stroke:#142233}
+html.gh-on [fill="#eb6834" i]{fill:#B5703A}html.gh-on [stroke="#eb6834" i]{stroke:#B5703A}
+html.gh-on [fill="#1baf7a" i]{fill:#4F7A5A}html.gh-on [stroke="#1baf7a" i]{stroke:#4F7A5A}
+html.gh-on [fill="#eda100" i]{fill:#C29A3A}html.gh-on [stroke="#eda100" i]{stroke:#C29A3A}
+html.gh-on [fill="#e87ba4" i]{fill:#B07A8C}html.gh-on [stroke="#e87ba4" i]{stroke:#B07A8C}
+html.gh-on [fill="#4a3aa7" i]{fill:#5B4E86}html.gh-on [stroke="#4a3aa7" i]{stroke:#5B4E86}
+html.gh-on [fill="#008300" i]{fill:#3F6B4E}html.gh-on [stroke="#008300" i]{stroke:#3F6B4E}
+html.gh-on [fill="#3a6ea5" i]{fill:#142233}html.gh-on [stroke="#3a6ea5" i]{stroke:#142233}
+html.gh-on [fill="#2d6fa8" i]{fill:#142233}html.gh-on [stroke="#2d6fa8" i]{stroke:#142233}
+html.gh-on [fill="#c9821f" i]{fill:#B5703A}html.gh-on [stroke="#c9821f" i]{stroke:#B5703A}
+html.gh-on [fill="#c2691f" i]{fill:#B5703A}html.gh-on [stroke="#c2691f" i]{stroke:#B5703A}
+html.gh-on [fill="#7b5ea7" i]{fill:#6B5B8A}html.gh-on [stroke="#7b5ea7" i]{stroke:#6B5B8A}
+html.gh-on [fill="#1d3c5c" i]{fill:#142233}html.gh-on [stroke="#1d3c5c" i]{stroke:#142233}
+html.gh-on [fill="#00897b" i]{fill:#3D6E6A}html.gh-on [stroke="#00897b" i]{stroke:#3D6E6A}
+html.gh-on [fill="#b7861a" i]{fill:#A8822F}html.gh-on [stroke="#b7861a" i]{stroke:#A8822F}
+html.gh-on [fill="#a8331b" i]{fill:#8E2A22}html.gh-on [stroke="#a8331b" i]{stroke:#8E2A22}
+html.gh-on [fill="#5f86ae" i]{fill:#6B86A3}html.gh-on [stroke="#5f86ae" i]{stroke:#6B86A3}
+html.gh-on [fill="#3f78b8" i]{fill:#4E6077}html.gh-on [stroke="#3f78b8" i]{stroke:#4E6077}
+html.gh-on [fill="#1d4e8c" i]{fill:#142233}html.gh-on [stroke="#1d4e8c" i]{stroke:#142233}
+html.gh-on [fill="#1d4ed8" i]{fill:#142233}html.gh-on [stroke="#1d4ed8" i]{stroke:#142233}
+html.gh-on [fill="#15181c" i]{fill:#142233}html.gh-on [stroke="#15181c" i]{stroke:#142233}
+html.gh-on [fill="#5f6873" i]{fill:#5A564E}html.gh-on [stroke="#5f6873" i]{stroke:#5A564E}
+html.gh-on [fill="#7b8189" i]{fill:#5A564E}html.gh-on [stroke="#7b8189" i]{stroke:#5A564E}
+html.gh-on [fill="#4a5058" i]{fill:#5A564E}html.gh-on [stroke="#4a5058" i]{stroke:#5A564E}
+html.gh-on [fill="#9aa0a8" i]{fill:#A8A398}html.gh-on [stroke="#9aa0a8" i]{stroke:#A8A398}
+html.gh-on body{background:#F7F4EE}
+html.gh-on #dgl-top,html.gh-on #dfm > header{display:none !important}
+html.gh-on h1{max-width:min(100%,22em) !important;text-wrap:balance}
+html.gh-on :is(.dglwpi,.dglwp9,.dglwp8,.dglwp7,.dglwp6,.dglwp5,.dglwp4,#dgl-wp,#dgl-sc,#dgl-sr,#dgl-ss,#dgl-t4,#dgl-mf,#dgl-tw,#sc-root,#dfm,#dgl-kh,#dgl-oc,.ed,#dgl-lc,#dgl-cal) :is(p,li,td,th,dd,dt,blockquote,figcaption,caption,label,small){font-family:Jost,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important}
+.gh-themed{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+</style> <script id="del-theme-js">
+(function(){
+var CFG={
+'/wp':{w:'.dglwpi'},'/wp-2026-09':{w:'.dglwp9'},'/wp-2026-08':{w:'.dglwp8'},'/wp-2026-07':{w:'.dglwp7'},'/wp-2026-06':{w:'.dglwp6'},'/wp-2026-05':{w:'.dglwp5'},'/wp-2026-04':{w:'.dglwp4'},'/wp-2026-03':{w:'#dgl-wp'},
+'/sberindex-clusters':{w:'#dgl-sc',v:{'--c1':'#3F6B4E'}},'/sberindex-regions':{w:'#dgl-sr'},'/sberindex-shocks':{w:'#dgl-ss'},'/inflation-target-horizon':{w:'#dgl-t4'},'/minfin-fx-neutrality':{w:'#dgl-mf'},
+'/agglomeration-twin':{w:'#dgl-tw',v:{'--s1':'#E6E9EE','--s2':'#BFC7D2','--s3':'#8C99AB','--s4':'#4E6077','--s5':'#142233'}},
+'/stress-check':{w:'#sc-root'},'/float-metrics':{w:'#dfm'},'/khwarezm-100':{w:'#dgl-kh'},
+'/offer-check':{w:'#dgl-oc',v:{'--c3':'#8E2A22'}},'/edlc':{w:'.ed'},'/llm-check':{w:'#dgl-lc',v:{'--c3':'#8E2A22'}},'/282-calendar':{w:'#dgl-cal',v:{'--c3':'#8E2A22'}}
+};
+var ON=Object.keys(CFG);
+function norm(p){return (p||'/').replace(/\/+$/,'')||'/'}
+var path=norm(location.pathname);
+var C=CFG[path];
+if(!C||ON.indexOf(path)<0)return;
+document.documentElement.classList.add('gh-on');
+var STAR='M100.00,5.00 L114.54,64.89 L146.67,53.33 L135.11,85.46 L184.00,100.00 L135.11,114.54 L149.50,149.50 L114.54,135.11 L100.00,190.00 L85.46,135.11 L54.75,145.25 L64.89,114.54 L14.00,100.00 L64.89,85.46 L51.92,51.92 L85.46,64.89 Z M100.00,94.00 C91.00,83.80 93.35,69.52 96.50,62.72 Q98.25,66.12 100.00,68.84 Q101.75,66.12 103.50,62.72 C106.65,69.52 109.00,83.80 100.00,94.00 Z M106.00,100.00 C116.20,91.00 130.48,93.35 137.28,96.50 Q133.88,98.25 131.16,100.00 Q133.88,101.75 137.28,103.50 C130.48,106.65 116.20,109.00 106.00,100.00 Z M100.00,106.00 C109.00,116.20 106.65,130.48 103.50,137.28 Q101.75,133.88 100.00,131.16 Q98.25,133.88 96.50,137.28 C93.35,130.48 91.00,116.20 100.00,106.00 Z M94.00,100.00 C83.80,109.00 69.52,106.65 62.72,103.50 Q66.12,101.75 68.84,100.00 Q66.12,98.25 62.72,96.50 C69.52,93.35 83.80,91.00 94.00,100.00 Z';
+var D=[
+["s","Серия working papers","Working Paper Series","Все 10 рабочих докладов","All 10 working papers","/wp",""],
+["i","WP-2026-06 · Кто первым реагирует на ключевую ставку","WP-2026-06 · Who responds first to the key rate?","Ранние сигналы трансмиссии в открытых высокочастотных данных","Early signals of monetary transmission in open high-frequency data","/wp-2026-06","16.10.2026"],
+["i","WP-2026-02 · Проверяемость решений о предоставлении публичной земли под жилищное строительство","WP-2026-02 · Verifiability of public-land allocation decisions for housing construction","Пилотный аудит десяти крупных городов России","A pilot audit of ten major Russian cities","/wp-2026-02",""],
+["i","WP-2026-01 · Разрыв цен первичного и вторичного рынков жилья как надзорный индикатор","WP-2026-01 · The primary–secondary housing price gap as a supervisory indicator","Композиционная составляющая и границы интерпретации","Composition effects and limits of interpretation","/wp-2026-01",""],
+
+['i','WP-2026-10 · Общество доступного развития','WP-2026-10 · A society of accessible development','Модульная интеграция и человеческие возможности в Евразии','Modular integration and human capabilities in Eurasia','/wp-2026-10',''],
+['s','Инструменты','Instruments','Расчёты в браузере, с методикой и границами','In-browser calculators with methods and limits','/#tools',''],
+['s','Исследования и публикации','Research and publications','Рабочие доклады, препринты, колонки','Working papers, preprints, columns','/#research',''],
+['s','Выступления','Talks','Доклады и конференции','Conference talks','/#talks',''],
+['s','Работа с институтами','Work with institutions','Программы','Programmes','/#programs',''],
+['s','Об авторе','About','Равиль Ахтямов','Ravil Akhtyamov','/#about',''],
+['s','Наследие и цифра','Heritage and digital','Наследие','Heritage','/#heritage',''],
+["t","Двойник агломераций Татарстана","Tatarstan agglomeration twin","45 муниципалитетов. Первый пояс — границы агломерации, второй — соседние районы для сравнения.","45 municipalities. The first belt shows the agglomeration, the second shows neighbouring districts for comparison.","/agglomeration-twin","v0.3.5 · 28.11.2026","карта траты 2024 жильё занятость 10 401 вакансия первый пояс второй пояс 1 пояс 2 пояс Казанская Камская Альметьевская Казань Набережные Челны Альметьевск map spending housing employment 10,401 vacancies Kazan Kama Almetyevsk"],
+["t","Культурный слой двойника Татарстана","Cultural layer of the Tatarstan twin","14 геоточек. Расстояние до ближайшего объекта и население в пределах выбранного времени в пути.","14 locations. Distance to the nearest cultural site and the population within the selected travel time.","/agglomeration-twin#tw-culture","v0.3.5 · 28.11.2026","культура культурный слой культурные объекты наследие ЮНЕСКО музей музеи доступность Татарстана Татарстан culture heritage UNESCO museum accessibility"],
+['t','Стресс-тест НПФ по приказу ОД-1591','Pension fund stress test (order OD-1591)','Расчёт целиком в браузере','Runs fully in the browser','/stress-check','v0.1'],
+['t','Переток платёжного остатка: три метрики','Float migration: three metrics','Два контура расчётов, 282-ФЗ','Two settlement circuits, Law 282-FZ','/float-metrics',''],
+['t','Проверка ипотечного оффера','Mortgage offer check','Сходимость заявленных условий','Consistency of stated terms','/offer-check',''],
+['t','EDLC — «цифровой контракт» на транспортном коридоре','EDLC — the “digital contract” on a trade corridor','Демо к докладу в ЦЭМИ РАН','Demo for the CEMI RAS talk','/edlc',''],
+['t','Как оценить LLM для банка — чек-лист','How to evaluate an LLM for a bank — checklist','Аудит ИИ-агентов в кредитном процессе','Auditing AI agents in lending','/llm-check',''],
+['t','282-ФЗ: календарь норм до 2029 года','Law 282-FZ: timeline to 2029','Подготовка к двум контурам','Preparing for two settlement circuits','/282-calendar',''],
+['t','KHWAREZM-100','KHWAREZM-100','Бенчмарк с ограничением по доступу','Access-bounded benchmark','/khwarezm-100',''],
+['i','Open Finance Brasil','Open Finance Brasil','Неразрешимые кредитные заявки: согласие 57–64 %, а не 90 %','Unresolvable credit applications: consent 57–64%, not 90%','https://doi.org/10.5281/zenodo.23497116','20.10.2026'],
+['i','WP-2026-09 · Данные онлайн-платформ как индикаторы рынка труда','WP-2026-09 · Online platform data as labour-market indicators','Дедупликация, вес ABW, калибровка, hh.индекс','Deduplication, ABW weight, calibration, hh.index','/wp-2026-09','29.10.2026'],
+['i','WP-2026-08 · Нейтральны ли валютные операции по бюджетному правилу','WP-2026-08 · Are fiscal-rule FX operations neutral?','Реакция курса на 32 объявления Минфина','Rouble response to 32 MinFin announcements','/wp-2026-08','19.10.2026'],
+['i','WP-2026-07 · Налог на непроданные квартиры в Татарстане','WP-2026-07 · A tax on unsold flats in Tatarstan','Принят Госсоветом 19.11.2026 · авторский сценарий и оценка Минфина раздельно; окончательный текст требует сверки','Adopted by the State Council on 19 Nov 2026 · author scenario and reported Finance Ministry estimate; final text pending verification','/wp-2026-07','v1.7 · статус 26.11.2026'],
+['i','WP-2026-05 · Иллюзия затратной подушки','WP-2026-05 · The cost-cushion illusion','Почему дешёвая земля не снижает цену','Why cheap land does not lower prices','/wp-2026-05',''],
+['i','WP-2026-04 · Капитализация ипотечной субсидии в цене жилья','WP-2026-04 · Mortgage subsidy capitalisation in house prices','Оценка по 79 центрам субъектов','Estimates for 79 regional capitals','/wp-2026-04',''],
+['i','WP-2026-03 · Игро-теоретические основы ценового разрыва','WP-2026-03 · Game-theoretic foundations of the price gap','Асимметрия, земля, дизайн политики','Asymmetry, land, policy design','/wp-2026-03',''],
+['i','Тратят похоже или тратят вместе','Spending alike or spending together','Сеть 1 904 муниципалитетов по данным СберИндекса','Network of 1,904 municipalities, SberIndex data','/sberindex-clusters',''],
+['i','Региональные панели СберИндекса','SberIndex regional panels','Серия','Series','/sberindex-regions',''],
+['i','4 % — всегда в следующем году','4% — always next year','Горизонт цели по инфляции','Inflation target horizon','/inflation-target-horizon',''],
+['i','Нейтральны ли валютные операции Минфина?','Are MinFin FX operations neutral?','Колонка','Column','/minfin-fx-neutrality',''],
+['i','Early Detection of Pension-Sponsor Distress from Public Filings','Early Detection of Pension-Sponsor Distress from Public Filings','Препринт arXiv:2610.14120','Preprint arXiv:2610.14120','https://arxiv.org/abs/2610.14120',''],
+['i','The Harness as the Only Mutable Surface','The Harness as the Only Mutable Surface','Препринт arXiv:2610.10629','Preprint arXiv:2610.10629','https://arxiv.org/abs/2610.10629',''],
+['i','Обрыв вместо наклона','A cliff instead of a slope','Стресс-тесты Банка России и работа НПФ · Вестник финтеха','Bank of Russia stress tests and pension funds · Vestnik','https://vesfinteh.ru/analitika/npf-stress-test-cbr/','']
+];
+var G={s:['Разделы','Sections'],t:['Инструменты','Instruments'],i:['Инсайты и публикации','Insights and papers']};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bi(ru,en){return '<span class="gh-ru">'+ru+'</span><span class="gh-en">'+en+'</span>'}
+function pageLangButtons(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return !x.closest('.gh')&&/^(RU|EN)$/.test(x.textContent.trim())});return {ru:b.filter(function(x){return x.textContent.trim()==='RU'})[0],en:b.filter(function(x){return x.textContent.trim()==='EN'})[0]}}
+function pageLang(){var p=pageLangButtons();if(p.en&&p.en.getAttribute('aria-pressed')==='true')return 'en';var dl=document.querySelector('[data-lang]');if(dl&&!dl.closest('.gh')&&/en/.test(dl.getAttribute('data-lang')||''))return 'en';return 'ru'}
+function init(){
+ if(document.querySelector('.gh'))return;
+ 
+ var bar=document.createElement('div');bar.className='gh-bar';
+ bar.innerHTML='<div class="gh-w"><span>'+bi('Казань','Kazan')+'</span><a href="https://t.me/digitaleconomylab">Telegram</a></div>';
+ var h=document.createElement('header');h.className='gh';h.setAttribute('data-lang','ru');h.setAttribute('data-ghl','ru');bar.setAttribute('data-ghl','ru');
+ var links=[['#tools','Инструменты','Instruments'],['#research','Исследования','Research'],['#talks','Выступления','Talks'],['#programs','Программы','Programmes'],['#about','Об авторе','About'],['#heritage','Наследие','Heritage']].map(function(l){return '<a href="/'+l[0]+'">'+bi(l[1],l[2])+'</a>'}).join('');
+ var pl=pageLangButtons();var hasEn=!!(pl.ru&&pl.en);
+ if(hasEn){var lp=pl.en.parentElement;if(lp&&lp.contains(pl.ru)&&lp.textContent.replace(/\s/g,'').length<=4)lp.style.setProperty('display','none','important')}
+ h.innerHTML='<div class="gh-w gh-nav"><a class="gh-brand" href="/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-12 100 100)"><path fill-rule="evenodd" d="'+STAR+'"/></g></svg><span><span class="gh-bn">Digital Economy Lab</span><span class="gh-bs">'+bi('Равиль Ахтямов','Ravil Akhtyamov')+'</span></span></a>'
+ +'<nav class="gh-links" aria-label="Разделы">'+links+'</nav>'
+ +'<button class="gh-sb" type="button" aria-expanded="false" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="gh-sl">'+bi('Поиск','Search')+'</span></button>'
+ +(hasEn?'<div class="gh-lang" role="group" aria-label="Language"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>':'')
+ +'<button class="gh-burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>'
+ +'<div class="gh-panel" hidden role="dialog" aria-label="Поиск"><div class="gh-pbar"><select aria-label="Где искать"><option value="all">Везде</option><option value="s">Разделы</option><option value="t">Инструменты</option><option value="i">Инсайты</option></select><input type="search" autocomplete="off" aria-label="Поиск"></div><div class="gh-res"></div></div></div>';
+ document.body.insertBefore(h,document.body.firstChild);document.body.insertBefore(bar,h);
+ var btn=h.querySelector('.gh-sb'),panel=h.querySelector('.gh-panel'),q=panel.querySelector('input'),sel=panel.querySelector('select'),res=panel.querySelector('.gh-res'),nav=h.querySelector('.gh-links'),bg=h.querySelector('.gh-burger');
+ function E(){return h.getAttribute('data-lang')==='en'}
+ function hl(t,qq){var i=qq?t.toLowerCase().indexOf(qq):-1;if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+qq.length))+'</mark>'+esc(t.slice(i+qq.length))}
+ function labels(){var e=E(),o=sel.options;q.placeholder=e?'Search the lab':'Поиск по лаборатории';o[0].text=e?'All':'Везде';o[1].text=e?'Sections':'Разделы';o[2].text=e?'Instruments':'Инструменты';o[3].text=e?'Insights':'Инсайты';btn.setAttribute('aria-label',e?'Search':'Поиск')}
+function searchNorm(s){return String(s).toLowerCase().replace(/[–—]/g,'-').replace(/wp[\s-]*(?:20\d{2}[\s-]*)?0?(\d{1,2})\b/g,function(_,n){return 'wp'+Number(n)}).replace(/\s+/g,' ').trim()}
+function searchHref(h){if(h.charAt(0)==='/'&&h.charAt(1)!=='/'){var u=new URL(h,location.origin);u.searchParams.set('lang',E()?'en':'ru');return u.pathname+u.search+u.hash}return h}
+ function render(){var e=E()?1:0,qq=q.value.trim().toLowerCase(),sc=sel.value,out='',n=0;['s','t','i'].forEach(function(g){if(sc!=='all'&&sc!==g)return;var it=D.filter(function(d){return d[0]===g&&(!qq||searchNorm(d.slice(1,6).concat(d[7]||'').join(' ')).indexOf(searchNorm(qq))>=0)});it=it.slice(0,(qq||sc!=='all')?30:3);if(!it.length)return;out+='<div class="gh-g">'+G[g][e]+'</div>';it.forEach(function(d){n++;out+='<a class="gh-i" href="'+esc(searchHref(d[5]))+'"><span><b>'+hl(d[1+e],qq)+'</b><small>'+esc(d[3+e])+'</small></span><span class="m">'+esc(d[6])+'</span></a>'})});res.innerHTML=n?out:'<div class="gh-empty">'+(e?'Nothing found.':'Ничего не нашлось.')+'</div>'}
+ function openP(){panel.hidden=false;btn.setAttribute('aria-expanded','true');labels();render();setTimeout(function(){q.focus()},0)}
+ function closeP(){panel.hidden=true;btn.setAttribute('aria-expanded','false')}
+ btn.addEventListener('click',function(ev){ev.stopPropagation();if(panel.hidden)openP();else closeP()});
+ q.addEventListener('input',render);sel.addEventListener('change',render);
+ panel.addEventListener('click',function(ev){ev.stopPropagation();if(ev.target.closest&&ev.target.closest('.gh-i'))closeP()});
+ document.addEventListener('click',function(){if(!panel.hidden)closeP();if(nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+ panel.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeP();btn.focus()}});
+ bg.addEventListener('click',function(ev){ev.stopPropagation();var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o?'true':'false')});
+ function setLang(l,fromPage){document.documentElement.setAttribute('lang',l);h.setAttribute('data-lang',l);h.setAttribute('data-ghl',l);bar.setAttribute('data-ghl',l);[].forEach.call(h.querySelectorAll('.gh-lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')});labels();if(!panel.hidden)render();if(!fromPage){var p=pageLangButtons();var t=l==='en'?p.en:p.ru;if(t)t.click()}}
+ [].forEach.call(h.querySelectorAll('.gh-lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+ setLang(pageLang(),true);
+ if(pl.en){new MutationObserver(function(){var l=pageLang();if(l!==h.getAttribute('data-lang'))setLang(l,true)}).observe(pl.en,{attributes:true,attributeFilter:['aria-pressed']})}
+}
+var CMAP={'21,24,28':'#142233','23,30,28':'#142233','95,104,115':'#5A564E','108,119,115':'#5A564E','63,70,80':'#2E3A4A','65,75,72':'#2E3A4A','74,80,88':'#5A564E','123,129,137':'#5A564E','29,60,92':'#142233','44,95,68':'#3F6B4E','138,90,18':'#7A6232','183,134,26':'#A8822F','237,244,240':'#E7EDE6','240,243,247':'#EFE9DD','251,244,231':'#F3EDE1','251,250,247':'#F7F4EE','244,246,244':'#F7F4EE','246,247,245':'#F7F4EE','238,240,237':'#F1ECE2','228,231,227':'#E9E2D3','226,222,214':'#E2DACA','239,235,227':'#EDE6D8','220,224,220':'#E2DACA','196,202,197':'#CFC6B4','228,225,217':'#E2DACA','74,62,117':'#5B4E86','241,239,247':'#EEECF3','27,107,57':'#3F6B4E','223,238,228':'#E7EDE6','140,90,6':'#8C6A1E','164,88,26':'#8C6A1E','248,237,218':'#F3EBD9','165,35,27':'#8E2A22','195,54,43':'#8E2A22','247,227,225':'#F2E3DF','0,137,123':'#3D6E6A','29,78,216':'#142233','236,233,226':'#EAE4D8','217,212,202':'#D6CDBD','231,238,246':'#E6E9EE','188,208,230':'#BFC7D2','134,173,214':'#8C99AB','63,120,184':'#4E6077','29,78,140':'#142233','95,134,174':'#6B86A3','201,130,31':'#B5703A','184,194,201':'#C9C3B8','159,180,201':'#A9B6C6','58,110,165':'#142233','45,111,168':'#142233','194,105,31':'#B5703A','123,94,167':'#6B5B8A','0,131,0':'#3F6B4E','235,104,52':'#B5703A','27,175,122':'#4F7A5A','237,161,0':'#C29A3A','232,123,164':'#B07A8C','74,58,167':'#5B4E86','42,120,214':'#142233','154,160,168':'#A8A398','168,51,27':'#8E2A22','237,234,227':'#EDE6D8','143,163,186':'#A9B6C6','139,146,155':'#A8A398','244,241,234':'#F3EDE1','138,148,160':'#A8A398','238,240,243':'#EDE6D8','200,16,46':'#8E2A22','244,246,248':'#F7F4EE','191,210,226':'#BFC7D2','230,195,189':'#F2E3DF','176,138,132':'#9A6B5B','92,60,9':'#6B5428','251,240,234':'#F2E3DF','154,61,23':'#8E2A22','10,14,20':'#0E1A28'};
+var SANSRE=/^\s*"?(Inter|Golos Text|Golos|Roboto|Helvetica Neue|system-ui|-apple-system)/i,MONORE=/^\s*"?(JetBrains Mono|IBM Plex Mono|Roboto Mono|SFMono-Regular|ui-monospace|Menlo|Consolas|monospace)/i,SERIFRE=/^\s*"?(Source Serif 4|Source Serif|Bitter|Georgia|Times New Roman|PT Serif)/i;
+var FS='Jost,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif',FR='"Cormorant Garamond",Georgia,"Times New Roman",serif';
+function key(c){var m=(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(',').map(function(x){return x.trim()});if(p.length>3&&parseFloat(p[3])===0)return null;return p.slice(0,3).join(',')}
+function fixEl(e){if(!e||e.nodeType!==1||(e.closest&&e.closest('.gh,.gh-bar')))return;var cs=getComputedStyle(e),k;
+ ['color','background-color','border-top-color','border-right-color','border-bottom-color','border-left-color','fill','stroke','outline-color'].forEach(function(p){k=key(cs.getPropertyValue(p));if(k&&CMAP[k])e.style.setProperty(p,CMAP[k],'important')});
+ var ff=cs.fontFamily||'';if(SANSRE.test(ff))e.style.setProperty('font-family',FS,'important');else if(SERIFRE.test(ff))e.style.setProperty('font-family',FR,'important');else if(MONORE.test(ff)&&!(e.closest&&e.closest('code,pre,kbd,samp,textarea'))){e.style.setProperty('font-family',FS,'important');e.style.setProperty('font-variant-numeric','tabular-nums','important')}}
+function fixAll(root){var r=root||document.body;if(!r)return;fixEl(r);var all=r.querySelectorAll('*');for(var i=0;i<all.length;i++)fixEl(all[i])}
+var pend=null,queue=[];
+function sched(n){queue.push(n);if(pend)return;pend=setTimeout(function(){var q=queue;queue=[];pend=null;q.forEach(function(x){if(x.isConnected)fixAll(x)})},120)}
+function startNorm(){fixAll();new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='childList')m.addedNodes.forEach(function(n){if(n.nodeType===1)sched(n)});else if(m.target.nodeType===1)sched(m.target)})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['fill','stroke','class']});window.addEventListener('load',function(){fixAll()})}
+var FCSS='html[data-theme],html{--brand:#142233 !important;--brand2:#2E3A4A !important;--brand-grad:linear-gradient(135deg,#142233,#2E3A4A) !important;--ok:#3F6B4E !important;--warn:#B5703A !important;--radius:4px !important;--bg:#F7F4EE !important;--bg2:#F7F4EE !important;--panel:#FFFFFF !important;--panel2:#F3EDE1 !important;--border:#E2DACA !important;--txt:#142233 !important;--muted:#5A564E !important;--shadow:0 1px 2px rgba(20,34,51,.06) !important;--okbg:rgba(63,107,78,.08) !important;--okbd:rgba(63,107,78,.30) !important}body,button,input,select,textarea{font-family:Jost,"Helvetica Neue",Arial,sans-serif !important}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif !important;font-weight:600 !important}';
+function themeFrame(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('del-frame'))return;var l=d.createElement('link');l.rel='stylesheet';l.href=document.querySelector('link[href*="Jost"]').href;d.head.appendChild(l);var s=d.createElement('style');s.id='del-frame';s.textContent=FCSS;d.head.appendChild(s);var all=d.querySelectorAll('*');for(var i=0;i<all.length;i++)fixEl(all[i]);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1){fixEl(n);var q=n.querySelectorAll('*');for(var j=0;j<q.length;j++)fixEl(q[j])}})})}).observe(d.body,{childList:true,subtree:true})}catch(e){}}
+function startFrames(){if(location.pathname.replace(/\/$/,'')!=='/edlc')return;var fs=document.querySelectorAll('iframe[srcdoc]');for(var i=0;i<fs.length;i++){(function(f){themeFrame(f);f.addEventListener('load',function(){themeFrame(f)})})(fs[i])}}
+function boot(){init();startNorm();startFrames()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script> <!-- DEL-THEME:end --> <!-- DEL-FAVICONS:2026-11-04 --> <script>
+(function(){
+var pages=["389381709","375860409","375837509","342540309","266742609","241988709","264285109","268724409","312274909","318228009","318228109","344436709","207491009","228135109","242714409","246614309","275043409","275237109","311991409","335271909","247145009","289107809","300676509","308431709","336191009","289608609"];
+function syncIcons(){var page=document.getElementById("allrecords");if(!page||pages.indexOf(page.getAttribute("data-tilda-page-id"))<0)return;
+document.querySelectorAll("link[rel~=icon],link[rel=apple-touch-icon]").forEach(function(el){el.remove()});
+var icons=[{"rel":"icon","type":"image/png","sizes":"32x32","media":"(prefers-color-scheme: light)","href":"https://static.tildacdn.com/tila3637-3735-4338-b830-663335343038/del-light-32.png"},{"rel":"icon","type":"image/png","sizes":"32x32","media":"(prefers-color-scheme: dark)","href":"https://static.tildacdn.com/tila3730-3363-4333-a264-363362636666/del-dark-32.png"},{"rel":"icon","type":"image/svg+xml","sizes":"any","href":"https://static.tildacdn.com/tila6232-3532-4666-b433-643262636166/del-adaptive.svg"},{"rel":"apple-touch-icon","sizes":"180x180","href":"https://static.tildacdn.com/tila6566-3762-4263-b230-616533346333/del-light-180.png"},{"rel":"icon","type":"image/png","sizes":"192x192","href":"https://static.tildacdn.com/tila3137-6436-4732-b265-666664313861/del-light-192.png"}];icons.forEach(function(attrs){var link=document.createElement("link");Object.keys(attrs).forEach(function(k){link.setAttribute(k,attrs[k])});link.setAttribute("data-del-favicon","2026-11-04");document.head.appendChild(link)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",syncIcons,{once:true});else syncIcons();
+})();
+</script> <!-- /DEL-FAVICONS --> <!-- DEL functional audit: shared language navigation, 2026-11-06 --> <script>
+(function(){
+ var requestedLanguage=new URLSearchParams(location.search).get('lang');
+ if(!/^(ru|en)$/.test(requestedLanguage||''))requestedLanguage=/^#(ru|en)$/.test(location.hash)?location.hash.slice(1):null;
+ var key='del-preferred-language',busy=false;
+ function buttons(){return Array.from(document.querySelectorAll('button')).filter(function(b){return /^(RU|EN)$/.test(b.textContent.trim())})}
+ function language(){return document.documentElement.lang==='en'?'en':'ru'}
+ function accessibleLabels(){
+  var en=language()==='en';
+  [['#burger,.gh-burger','Menu','Меню'],['#toTop,#tw-back-top','Back to top','Наверх'],['#pdnClose','Close','Закрыть'],['.gh-links','Sections','Разделы'],['.gh-panel,#dspanel','Search','Поиск'],['.gh-panel input,#dsq','Search','Поиск'],['.gh-panel select,#dss','Search scope','Где искать'],['#pdn','Privacy and Personal Data Policy','Политика конфиденциальности и обработки персональных данных']].forEach(function(a){document.querySelectorAll(a[0]).forEach(function(el){el.setAttribute('aria-label',en?a[1]:a[2])})});
+ }
+ function links(){
+  var lang=language();
+  document.querySelectorAll('a[href]').forEach(function(a){
+   var raw=a.getAttribute('href');if(!raw||raw[0]==='#'||!/^https?:|^\//.test(raw))return;
+   try{var u=new URL(raw,location.href);if(u.origin!==location.origin)return;
+    if(u.pathname===location.pathname&&u.hash)return;
+    u.searchParams.set('lang',lang);a.setAttribute('href',u.pathname+u.search+u.hash);
+   }catch(e){}
+  });accessibleLabels();
+ }
+ function apply(lang){
+  if(busy)return;busy=true;
+  var target=buttons().find(function(b){return b.textContent.trim()===lang.toUpperCase()&&b.getClientRects().length});
+  if(target&&target.getAttribute('aria-pressed')!=='true')target.click();
+  if(target)try{localStorage.setItem(key,lang)}catch(e){}
+  links();busy=false;
+ }
+ function boot(){
+  var explicit=requestedLanguage||new URLSearchParams(location.search).get('lang');
+  if(!/^(ru|en)$/.test(explicit||''))explicit=/^#(ru|en)$/.test(location.hash)?location.hash.slice(1):null;
+  var stored;try{stored=localStorage.getItem(key)}catch(e){}
+  apply(explicit||(/^(ru|en)$/.test(stored||'')?stored:language()));
+  document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&/^(RU|EN)$/.test(b.textContent.trim())){var lang=b.textContent.trim().toLowerCase();try{localStorage.setItem(key,lang)}catch(e){}setTimeout(links,0)}});
+  new MutationObserver(links).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0)});else setTimeout(boot,0);
+})();
+</script>
+<style id="del-twin-search-preview">a:is(.gh-i,.dsi)[href^="/agglomeration-twin"]:not([href*="#"])>.m::after{content:"";display:block;width:76px;height:51px;margin:6px 0 0 auto;background:white url(https://cdn.jsdelivr.net/gh/rav11l/agglomeration-twin@316be4baab7e1f2a1fb54ab9612d053e4f5c77d0/site/twin-map-search-v0.3.5.png) center/contain no-repeat;border-radius:3px}@media(max-width:480px){a:is(.gh-i,.dsi)[href^="/agglomeration-twin"]:not([href*="#"])>.m::after{width:60px;height:40px}}</style>
