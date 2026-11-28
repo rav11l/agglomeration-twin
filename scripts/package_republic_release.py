@@ -3,13 +3,14 @@ import hashlib
 import json
 from pathlib import Path
 import zipfile
+from build_release_html import build_offline
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def package():
     manifest=json.loads((ROOT/'release_manifest.json').read_text(encoding='utf-8'))
-    generated=['site/tatarstan_twin_2026-11-26.html',
+    generated=[build_offline().relative_to(ROOT).as_posix(),
                'site/tatarstan_overview_2026-11-26.png',
                'outputs/republic/enrichment.json',
                'outputs/republic/vacancies_registry_2026-11-26.csv']

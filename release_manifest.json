@@ -1,5 +1,5 @@
 {
-  "version": "0.3.4",
+  "version": "0.3.5",
   "files": [
     ".gitignore",
     ".zenodo.json",
@@ -55,6 +55,7 @@
     "requirements.txt",
     "run_all.sh",
     "scripts/balance.py",
+    "scripts/build_release_html.py",
     "scripts/build_republic.py",
     "scripts/build_republic_embed.py",
     "scripts/build_southeast.py",
@@ -93,6 +94,7 @@
     "site/sitewide_audit_2026-11-26.json",
     "site/tilda_metadata.json",
     "site/twin_data.html",
+    "tests/agglomeration_belts.cjs",
     "tests/laishevo.test.mjs",
     "tests/republic_locale.cjs",
     "tests/site_syntax.cjs"

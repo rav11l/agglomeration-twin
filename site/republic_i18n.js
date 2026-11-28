@@ -1,6 +1,14 @@
 /* Curated UI translations. Source vacancy records retain their original language.
  * Locale changes never change IDs, option values, data or model parameters. */
 const REPUBLIC_TRANSLATIONS = `
+Казанская агломерация · первый пояс|||Kazan agglomeration · first belt
+Камская агломерация · первый пояс|||Kama agglomeration · first belt
+Альметьевская агломерация · первый пояс|||Almetyevsk agglomeration · first belt
+Казанская · соседние районы (второй пояс)|||Kazan · neighbouring districts (second belt)
+Камская · соседние районы (второй пояс)|||Kama · neighbouring districts (second belt)
+Альметьевская · соседние районы (второй пояс)|||Almetyevsk · neighbouring districts (second belt)
+Вне трёх агломераций|||Outside the three agglomerations
+Цветной контур — муниципалитет первого пояса. Второй пояс — соседние территории для сравнения. Камский мастер-план охватывает часть Мамадышского района. Точная граница этой части на карте отсутствует.|||Coloured outlines show first-belt municipalities. Second belts are neighbouring comparison areas. The Kama master plan covers part of Mamadysh District. Its subdistrict boundary is unavailable on this map.
 Административная работа, секретариат, АХО|||Administration and office support
 Банки, кредит, страхование, пенсионное обеспечение|||Banking, credit, insurance and pensions
 Безопасность, службы охраны|||Security and guarding
@@ -45,13 +53,9 @@ Digital Economy Lab · все материалы|||Digital Economy Lab · all ma
 Одна территория — несколько связей|||One territory, several connections
 В расчёте конкуренции участвуют все 45 муниципалитетов. Фильтры карты помогают изучить агломерацию, сохраняя общий рынок труда в модели.|||All 45 municipalities are included in the competition model. Map filters let you explore an agglomeration while retaining the republic-wide labour market in the calculation.
 Работа, вакансии и жильё во всех 45 МО|||Employment, vacancies and housing in all 45 municipalities
-43 района, Казань и Набережные Челны · версия 0.3.2 · данные собраны 26 ноября 2026 года|||43 districts, Kazan and Naberezhnye Chelny · version 0.3.2 · data collected 26 November 2026
+43 района, Казань и Набережные Челны · версия 0.3.5 · данные собраны 26 ноября 2026 года|||43 districts, Kazan and Naberezhnye Chelny · version 0.3.5 · data collected 26 November 2026
 Карта и профиль муниципалитета|||Municipality map and profile
 Карта Татарстана|||Map of Tatarstan
-Казанская: первый и второй пояса|||Kazan: first and second belts
-Камская: первый и второй пояса|||Kama: first and second belts
-Альметьевская: первый и второй пояса|||Almetyevsk: first and second belts
-Вне поясов трёх агломераций|||Outside the three agglomerations’ belts
 Вся республика|||Whole republic
 Территория|||Area
 Все подписи|||All labels
@@ -221,7 +225,7 @@ Digital Economy Lab · все материалы|||Digital Economy Lab · all ma
 Альметьевская|||Almetyevsk agglomeration
 Росстат|||Rosstat
 Двойник|||Twin
-Версия 0.3.2 · вся республика|||Version 0.3.2 · whole republic
+Версия 0.3.5 · вся республика|||Version 0.3.5 · whole republic
 Версия|||Version
 27 ноября 2026|||27 November 2026
 минутах|||minutes
