@@ -1,6 +1,11 @@
 /* Curated UI translations. Source vacancy records retain their original language.
  * Locale changes never change IDs, option values, data or model parameters. */
 const REPUBLIC_TRANSLATIONS = `
+Культура · расстояние|||Culture · distance
+км до ближайшего объекта|||km to nearest mapped object
+Расстояние по прямой от центроида МО до ближайшей из 20 геоточек; 10 точек каталога, 4 точки ЮНЕСКО, 4 театра и 2 филармонии|||Straight-line distance from municipality polygon centroid to nearest of 20 geolocated points; 10 catalog points, 4 UNESCO points, 4 theatres and 2 philharmonic venues
+Культура · население в доступности|||Culture · population within reach
+Население 2024; сумма по МО в пределах одностороннего OSRM-порога до муниципалитета ближайшего объекта|||2024 population summed across municipalities within the one-way OSRM threshold to the nearest mapped site municipality
 Казанская агломерация · первый пояс|||Kazan agglomeration · first belt
 Камская агломерация · первый пояс|||Kama agglomeration · first belt
 Альметьевская агломерация · первый пояс|||Almetyevsk agglomeration · first belt
