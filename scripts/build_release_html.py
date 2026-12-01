@@ -25,6 +25,7 @@ def build_offline():
     page = page.replace(module, module[:start] + local_data + module[end:])
     page = re.sub(r'<link\b[^>]*href="https://fonts\.[^"]*"[^>]*>', '', page)
     fonts = (site / 'republic_fonts.css').read_text(encoding='utf-8')
+    fonts += (site / 'fonts/publication.css').read_text(encoding='utf-8')
     twin = (site / 'twin_data.html').read_text(encoding='utf-8')
     title = json.loads((site / 'tilda_metadata.json').read_text(encoding='utf-8'))['ru']['title']
     html = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" '

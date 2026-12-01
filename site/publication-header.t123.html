@@ -1,0 +1,191 @@
+<template data-del-publication-theme><link rel="stylesheet" media="screen" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Jost:wght@400;600&amp;display=swap"><style>/* ---- shared header (inner pages) ---- */
+.gh-bar{background:#0E1A28;color:#E9E2D3;font:400 12px/1 Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.gh-bar .gh-w{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
+.gh-bar a{color:#E9E2D3;text-decoration:none}.gh-bar a:hover{color:#fff}
+.gh-w{max-width:1080px;margin:0 auto;padding-left:28px;padding-right:28px;box-sizing:border-box}
+.gh{position:sticky;top:0;z-index:9990;background:rgba(247,244,238,.95);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid #E2DACA;font-family:Jost,system-ui,sans-serif;color:#142233}
+.gh *{box-sizing:border-box}
+.gh .gh-nav{position:relative;display:flex;align-items:center;gap:24px;height:66px}
+.gh .gh-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#142233;white-space:nowrap}
+.gh .gh-brand svg{width:23px;height:23px;fill:#142233;flex:none}
+.gh .gh-bn{display:block;font:600 19px/1.1 "Cormorant Garamond",Georgia,serif}
+.gh .gh-bs{display:block;font:400 12.5px/1.25 Jost,sans-serif;color:#5A564E}
+.gh .gh-links{display:flex;gap:18px;margin-left:auto}
+.gh .gh-links a{font-size:14px;color:#5A564E;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.gh .gh-links a:hover{color:#142233;border-color:#142233}
+.gh .gh-sb{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid #E2DACA;background:#fff;color:#142233;font:400 14px Jost,sans-serif;cursor:pointer;border-radius:2px;flex:none}
+.gh .gh-sb:hover,.gh .gh-sb[aria-expanded="true"]{border-color:#142233}
+.gh .gh-sb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.gh .gh-lang{display:flex;border:1px solid #E2DACA;border-radius:2px;overflow:hidden;flex:none}
+.gh .gh-lang button{font:400 12.5px Jost,sans-serif;letter-spacing:.06em;padding:6px 10px;border:0;background:transparent;color:#5A564E;cursor:pointer}
+.gh .gh-lang button[aria-pressed="true"]{background:#142233;color:#fff}
+.gh .gh-burger{display:none;width:40px;height:38px;border:1px solid #E2DACA;background:#fff;border-radius:2px;flex:none;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.gh .gh-burger span{display:block;width:18px;height:1.5px;background:#142233}
+[data-ghl]:not([data-ghl="en"]) .gh-en,[data-ghl="en"] .gh-ru{display:none !important}
+.gh .gh-panel{position:absolute;right:28px;top:calc(100% + 1px);width:min(580px,calc(100vw - 32px));background:#fff;border:1px solid #E2DACA;box-shadow:0 18px 50px rgba(14,26,40,.16);text-align:left}
+.gh .gh-panel[hidden]{display:none}
+.gh .gh-pbar{display:flex;border-bottom:1px solid #E2DACA}
+.gh .gh-pbar select{border:0;border-right:1px solid #E2DACA;background:#F7F4EE;font:400 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7A6232;padding:0 10px}
+.gh .gh-pbar input{flex:1;min-width:0;border:0;font:400 16px Jost,sans-serif;padding:14px;color:#142233;background:transparent}
+.gh .gh-pbar input:focus,.gh .gh-pbar select:focus{outline:2px solid #A88A4E;outline-offset:-2px}
+.gh .gh-res{max-height:min(460px,60vh);overflow-y:auto;padding:6px}
+.gh .gh-g{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7A6232;padding:10px 12px 4px}
+.gh .gh-i{display:flex;gap:14px;align-items:baseline;padding:8px 12px;text-decoration:none;color:#142233}
+.gh .gh-i:hover,.gh .gh-i:focus{background:#F7F4EE;outline:none}
+.gh .gh-i b{display:block;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.gh .gh-i mark{background:#EFE6D2;color:inherit}
+.gh .gh-i small{display:block;font-size:13px;color:#5A564E}
+.gh .gh-i .m{margin-left:auto;font-size:12px;color:#5A564E;white-space:nowrap}
+.gh .gh-empty{padding:16px 12px;color:#5A564E}
+@media(max-width:1180px){.gh .gh-sb .gh-sl{display:none}.gh .gh-sb{width:40px;justify-content:center;padding:0}}
+@media(max-width:960px){.gh .gh-links{display:none;position:absolute;left:0;right:0;top:100%;background:#F7F4EE;border-bottom:1px solid #E2DACA;flex-direction:column;gap:0;padding:8px 28px 14px;margin:0}.gh .gh-links.open{display:flex}.gh .gh-links a{padding:10px 0;font-size:16px}.gh .gh-burger{display:flex;margin-left:auto}.gh .gh-nav{gap:12px}.gh .gh-sb{margin-left:0}}
+@media(max-width:600px){.gh-w{padding-left:18px;padding-right:18px}.gh .gh-nav{gap:10px}.gh .gh-panel{right:12px;width:calc(100vw - 24px)}.gh .gh-bs{display:none}}
+@media(max-width:440px){.gh-w{padding-left:14px;padding-right:14px}.gh .gh-nav{gap:6px}.gh .gh-brand{gap:8px}.gh .gh-bn{font-size:16px}}
+[data-del-old-masthead]{display:none!important}
+html.del-publication-header{scroll-padding-top:76px}
+html.del-publication-header body{margin:0}
+.del-publication-header #dgl-tw .top .switch{display:none!important}
+#dgl-tw .del-crumbs{font:400 14px/1.55 Jost,"Segoe UI",sans-serif;letter-spacing:0;color:#5a564e}
+#dgl-tw .del-crumbs a{color:#142233;border:0;text-decoration:none}
+#dgl-tw .del-crumbs a:hover{text-decoration:underline}
+.del-publication-header #dgl-tw .top .kicker{font:600 12px/1.5 Jost,"Segoe UI",sans-serif;letter-spacing:.16em;color:#142233}
+.del-publication-header #dgl-tw .top{border-color:#e2daca}
+@media(max-width:1199px){.del-publication-header #dgl-tw .twnav{top:66px}.del-publication-header{scroll-padding-top:126px}}
+@media print{.gh,.gh-bar{display:none!important}}</style></template>
+<script>(function(){
+var styleTemplate=document.currentScript.previousElementSibling;
+function install(){
+var route=location.pathname.replace(/\/+$/,'');
+var twin=document.getElementById('dgl-tw');
+var paper10=document.querySelector('article.wp10');
+var paper11=/^\/wp-2026-11(?:-en)?$/.test(route);
+if(!twin && !paper10 && !paper11)return;
+if(document.querySelector('header.gh[data-publication-header]'))return;
+var home='https://digitaleconomylab.ru/';
+function pageLang(){
+ if(twin)return twin.dataset.lang==='en'?'en':'ru';
+ if(paper11)return route.endsWith('-en')?'en':'ru';
+ return document.documentElement.getAttribute('data-wp10-lang') || paper10.lang || 'ru';
+}
+function changeLanguage(lang){
+ if(twin){var button=document.getElementById('tw-b-'+lang);if(button)button.click();return;}
+ if(lang===pageLang())return;
+ var dest=new URL(location.href);
+ if(paper11){dest.pathname='/wp-2026-11'+(lang==='en'?'-en':'');dest.searchParams.delete('lang');}
+ else{dest.searchParams.set('lang',lang);}
+ dest.hash='';
+ location.assign(dest.href);
+}
+function articleNav(){
+ document.querySelectorAll('.wp10 > .wp-city,.wp10 > .wp-sitehead').forEach(function(el){el.hidden=true;el.setAttribute('data-del-old-masthead','');});
+ if(!paper11)return;
+ // The RU and EN editions are separate records. Identify their old header by its links.
+ var title=Array.from(document.querySelectorAll('h1')).find(function(h){return /пшениц|wheat/i.test(h.textContent)}) || document.querySelector('h1');
+ if(!title)return;
+ var before=Array.from(document.querySelectorAll('a[href]')).filter(function(a){
+  return !a.closest('.gh,.gh-bar') && !!(a.compareDocumentPosition(title)&Node.DOCUMENT_POSITION_FOLLOWING);
+ });
+ before.filter(function(a){return /^(telegram|телеграм)$/i.test(a.textContent.trim()) || /digital economy lab/i.test(a.textContent);}).forEach(function(a){
+  var node=a;
+  while(node && node!==document.body && !node.contains(title)){
+   var txt=node.textContent.replace(/\s+/g,' ').trim();
+   var city=/^(казань|kazan)\s*(telegram|телеграм)$/i.test(txt);
+   var legacyNav=node.querySelectorAll('a').length>=5 && /Digital Economy Lab/i.test(txt) && /Инструменты|Instruments|Tools/i.test(txt);
+   if(city || legacyNav){node.hidden=true;node.setAttribute('data-del-old-masthead','');break;}
+   node=node.parentElement;
+  }
+ });
+}
+function twinBreadcrumb(){
+ if(!twin)return;
+ var old=twin.querySelector('.backtop');
+ if(!old || old.querySelector('.del-crumbs'))return;
+ old.innerHTML='<span data-ru><a href="'+home+'">← Главная</a> / <a href="'+home+'#tools">Инструменты</a> / Двойник агломераций</span><span data-en><a href="'+home+'?lang=en">← Home</a> / <a href="'+home+'?lang=en#tools">Instruments</a> / Agglomeration twin</span>';
+ old.classList.add('del-crumbs');old.setAttribute('role','navigation');
+ old.setAttribute('aria-label',pageLang()==='en'?'Breadcrumb':'Путь к странице');
+}
+var STAR='M100.00,5.00 L114.54,64.89 L146.67,53.33 L135.11,85.46 L184.00,100.00 L135.11,114.54 L149.50,149.50 L114.54,135.11 L100.00,190.00 L85.46,135.11 L54.75,145.25 L64.89,114.54 L14.00,100.00 L64.89,85.46 L51.92,51.92 L85.46,64.89 Z M100.00,94.00 C91.00,83.80 93.35,69.52 96.50,62.72 Q98.25,66.12 100.00,68.84 Q101.75,66.12 103.50,62.72 C106.65,69.52 109.00,83.80 100.00,94.00 Z M106.00,100.00 C116.20,91.00 130.48,93.35 137.28,96.50 Q133.88,98.25 131.16,100.00 Q133.88,101.75 137.28,103.50 C130.48,106.65 116.20,109.00 106.00,100.00 Z M100.00,106.00 C109.00,116.20 106.65,130.48 103.50,137.28 Q101.75,133.88 100.00,131.16 Q98.25,133.88 96.50,137.28 C93.35,130.48 91.00,116.20 100.00,106.00 Z M94.00,100.00 C83.80,109.00 69.52,106.65 62.72,103.50 Q66.12,101.75 68.84,100.00 Q66.12,98.25 62.72,96.50 C69.52,93.35 83.80,91.00 94.00,100.00 Z';
+var D=[
+["i", "WP-2026-11 · Как пшеница Татарстана выходит к морю", "WP-2026-11 · How Tatarstan’s Wheat Reaches the Sea", "Волго-Дон · экспорт пшеницы", "Volga-Don · wheat exports", "/wp-2026-11", "28.11.2026"],
+["s","Серия working papers","Working Paper Series","Рабочие доклады лаборатории","Working papers of the lab","/wp",""],
+["i","WP-2026-06 · Кто первым реагирует на ключевую ставку","WP-2026-06 · Who responds first to the key rate?","Ранние сигналы трансмиссии в открытых высокочастотных данных","Early signals of monetary transmission in open high-frequency data","/wp-2026-06","16.10.2026"],
+["i","WP-2026-02 · Проверяемость решений о предоставлении публичной земли под жилищное строительство","WP-2026-02 · Verifiability of public-land allocation decisions for housing construction","Пилотный аудит десяти крупных городов России","A pilot audit of ten major Russian cities","/wp-2026-02",""],
+["i","WP-2026-01 · Разрыв цен первичного и вторичного рынков жилья как надзорный индикатор","WP-2026-01 · The primary–secondary housing price gap as a supervisory indicator","Композиционная составляющая и границы интерпретации","Composition effects and limits of interpretation","/wp-2026-01",""],
+
+['i','WP-2026-10 · Общество доступного развития','WP-2026-10 · A society of accessible development','Модульная интеграция и человеческие возможности в Евразии','Modular integration and human capabilities in Eurasia','/wp-2026-10',''],
+['s','Инструменты','Instruments','Расчёты в браузере, с методикой и границами','In-browser calculators with methods and limits','/#tools',''],
+['s','Исследования и публикации','Research and publications','Рабочие доклады, препринты, колонки','Working papers, preprints, columns','/#research',''],
+['s','Выступления','Talks','Доклады и конференции','Conference talks','/#talks',''],
+['s','Работа с институтами','Work with institutions','Программы','Programmes','/#programs',''],
+['s','Об авторе','About','Равиль Ахтямов','Ravil Akhtyamov','/#about',''],
+['s','Наследие и цифра','Heritage and digital','Наследие','Heritage','/#heritage',''],
+['t','Двойник агломераций','Agglomeration twin','45 муниципалитетов · Лаишево: заселение, второй пояс, летний пик, железная дорога','45 municipalities · Laishevo: settlement, second belt, summer peak, railway','/agglomeration-twin',''],
+['t','Стресс-тест НПФ по приказу ОД-1591','Pension fund stress test (order OD-1591)','Расчёт целиком в браузере','Runs fully in the browser','/stress-check','v0.1'],
+['t','Переток платёжного остатка: три метрики','Float migration: three metrics','Два контура расчётов, 282-ФЗ','Two settlement circuits, Law 282-FZ','/float-metrics',''],
+['t','Проверка ипотечного оффера','Mortgage offer check','Сходимость заявленных условий','Consistency of stated terms','/offer-check',''],
+['t','EDLC — «цифровой контракт» на транспортном коридоре','EDLC — the “digital contract” on a trade corridor','Демо к докладу в ЦЭМИ РАН','Demo for the CEMI RAS talk','/edlc',''],
+['t','Как оценить LLM для банка — чек-лист','How to evaluate an LLM for a bank — checklist','Аудит ИИ-агентов в кредитном процессе','Auditing AI agents in lending','/llm-check',''],
+['t','282-ФЗ: календарь норм до 2029 года','Law 282-FZ: timeline to 2029','Подготовка к двум контурам','Preparing for two settlement circuits','/282-calendar',''],
+['t','KHWAREZM-100','KHWAREZM-100','Бенчмарк с ограничением по доступу','Access-bounded benchmark','/khwarezm-100',''],
+['i','Open Finance Brasil','Open Finance Brasil','Неразрешимые кредитные заявки: согласие 57–64 %, а не 90 %','Unresolvable credit applications: consent 57–64%, not 90%','https://doi.org/10.5281/zenodo.23497116','20.10.2026'],
+['i','WP-2026-09 · Данные онлайн-платформ как индикаторы рынка труда','WP-2026-09 · Online platform data as labour-market indicators','Дедупликация, вес ABW, калибровка, hh.индекс','Deduplication, ABW weight, calibration, hh.index','/wp-2026-09','29.10.2026'],
+['i','WP-2026-08 · Нейтральны ли валютные операции по бюджетному правилу','WP-2026-08 · Are fiscal-rule FX operations neutral?','Реакция курса на 32 объявления Минфина','Rouble response to 32 MinFin announcements','/wp-2026-08','19.10.2026'],
+['i','WP-2026-07 · Налог на непроданные квартиры в Татарстане','WP-2026-07 · A tax on unsold flats in Tatarstan','Нагрузка на застройщиков, поступления, аналоги','Developer burden, revenue, regional analogues','/wp-2026-07',''],
+['i','WP-2026-05 · Иллюзия затратной подушки','WP-2026-05 · The cost-cushion illusion','Почему дешёвая земля не снижает цену','Why cheap land does not lower prices','/wp-2026-05',''],
+['i','WP-2026-04 · Капитализация ипотечной субсидии в цене жилья','WP-2026-04 · Mortgage subsidy capitalisation in house prices','Оценка по 79 центрам субъектов','Estimates for 79 regional capitals','/wp-2026-04',''],
+['i','WP-2026-03 · Игро-теоретические основы ценового разрыва','WP-2026-03 · Game-theoretic foundations of the price gap','Асимметрия, земля, дизайн политики','Asymmetry, land, policy design','/wp-2026-03',''],
+['i','Тратят похоже или тратят вместе','Spending alike or spending together','Сеть 1 904 муниципалитетов по данным СберИндекса','Network of 1,904 municipalities, SberIndex data','/sberindex-clusters',''],
+['i','Региональные панели СберИндекса','SberIndex regional panels','Серия','Series','/sberindex-regions',''],
+['i','4 % — всегда в следующем году','4% — always next year','Горизонт цели по инфляции','Inflation target horizon','/inflation-target-horizon',''],
+['i','Нейтральны ли валютные операции Минфина?','Are MinFin FX operations neutral?','Колонка','Column','/minfin-fx-neutrality',''],
+['i','Early Detection of Pension-Sponsor Distress from Public Filings','Early Detection of Pension-Sponsor Distress from Public Filings','Препринт arXiv:2610.14120','Preprint arXiv:2610.14120','https://arxiv.org/abs/2610.14120',''],
+['i','The Harness as the Only Mutable Surface','The Harness as the Only Mutable Surface','Препринт arXiv:2610.10629','Preprint arXiv:2610.10629','https://arxiv.org/abs/2610.10629',''],
+['i','Обрыв вместо наклона','A cliff instead of a slope','Стресс-тесты Банка России и работа НПФ · Вестник финтеха','Bank of Russia stress tests and pension funds · Vestnik','https://vesfinteh.ru/analitika/npf-stress-test-cbr/','']
+];
+var G={s:['Разделы','Sections'],t:['Инструменты','Instruments'],i:['Инсайты и публикации','Insights and papers']};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bi(ru,en){return '<span class="gh-ru">'+ru+'</span><span class="gh-en">'+en+'</span>'}
+function init(){
+ document.querySelectorAll('body > header.gh,body > .gh-bar').forEach(function(el){el.remove();});
+ articleNav();twinBreadcrumb();
+ document.documentElement.classList.add('del-publication-header');
+ document.head.append(styleTemplate.content.cloneNode(true));
+ 
+ var bar=document.createElement('div');bar.className='gh-bar';
+ bar.innerHTML='<div class="gh-w"><span>'+bi('Казань','Kazan')+'</span><a href="https://t.me/digitaleconomylab">Telegram</a></div>';
+ var h=document.createElement('header');h.className='gh';h.setAttribute('data-publication-header','');h.setAttribute('data-lang','ru');h.setAttribute('data-ghl','ru');bar.setAttribute('data-ghl','ru');
+ var links=[['#tools','Инструменты','Instruments'],['#research','Исследования','Research'],['#talks','Выступления','Talks'],['#programs','Программы','Programmes'],['#about','Об авторе','About'],['#heritage','Наследие','Heritage']].map(function(l){return '<a href="/'+l[0]+'">'+bi(l[1],l[2])+'</a>'}).join('');
+ var hasEn=true;
+ h.innerHTML='<div class="gh-w gh-nav"><a class="gh-brand" href="/"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-12 100 100)"><path fill-rule="evenodd" d="'+STAR+'"/></g></svg><span><span class="gh-bn">Digital Economy Lab</span><span class="gh-bs">'+bi('Равиль Ахтямов','Ravil Akhtyamov')+'</span></span></a>'
+ +'<nav class="gh-links" aria-label="Разделы">'+links+'</nav>'
+ +'<button class="gh-sb" type="button" aria-expanded="false" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="gh-sl">'+bi('Поиск','Search')+'</span></button>'
+ +(hasEn?'<div class="gh-lang" role="group" aria-label="Language"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>':'')
+ +'<button class="gh-burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>'
+ +'<div class="gh-panel" hidden role="dialog" aria-label="Поиск"><div class="gh-pbar"><select aria-label="Где искать"><option value="all">Везде</option><option value="s">Разделы</option><option value="t">Инструменты</option><option value="i">Инсайты</option></select><input type="search" autocomplete="off" aria-label="Поиск"></div><div class="gh-res"></div></div></div>';
+ document.body.insertBefore(h,document.body.firstChild);document.body.insertBefore(bar,h);
+ var btn=h.querySelector('.gh-sb'),panel=h.querySelector('.gh-panel'),q=panel.querySelector('input'),sel=panel.querySelector('select'),res=panel.querySelector('.gh-res'),nav=h.querySelector('.gh-links'),bg=h.querySelector('.gh-burger');
+ function E(){return h.getAttribute('data-lang')==='en'}
+ function hl(t,qq){var i=qq?t.toLowerCase().indexOf(qq):-1;if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+qq.length))+'</mark>'+esc(t.slice(i+qq.length))}
+ function labels(){var e=E(),o=sel.options;q.placeholder=e?'Search the lab':'Поиск по лаборатории';o[0].text=e?'All':'Везде';o[1].text=e?'Sections':'Разделы';o[2].text=e?'Instruments':'Инструменты';o[3].text=e?'Insights':'Инсайты';btn.setAttribute('aria-label',e?'Search':'Поиск');panel.setAttribute('aria-label',btn.getAttribute('aria-label'));q.setAttribute('aria-label',btn.getAttribute('aria-label'));bg.setAttribute('aria-label',e?'Menu':'Меню');nav.setAttribute('aria-label',e?'Sections':'Разделы')}
+function searchNorm(s){return String(s).toLowerCase().replace(/[–—]/g,'-').replace(/wp[\s-]*(?:20\d{2}[\s-]*)?0?(\d{1,2})\b/g,function(_,n){return 'wp'+Number(n)}).replace(/\s+/g,' ').trim()}
+function searchHref(h){if(h.charAt(0)==='/'&&h.charAt(1)!=='/'){var u=new URL(h,home);u.searchParams.set('lang',E()?'en':'ru');if(u.pathname==='/wp-2026-11'){if(E())u.pathname+='-en';u.searchParams.delete('lang')}return u.href}return h}
+ function render(){var e=E()?1:0,qq=q.value.trim().toLowerCase(),sc=sel.value,out='',n=0;['s','t','i'].forEach(function(g){if(sc!=='all'&&sc!==g)return;var it=D.filter(function(d){return d[0]===g&&(!qq||searchNorm(d.slice(1,6).join(' ')).indexOf(searchNorm(qq))>=0)});it=it.slice(0,(qq||sc!=='all')?30:3);if(!it.length)return;out+='<div class="gh-g">'+G[g][e]+'</div>';it.forEach(function(d){n++;out+='<a class="gh-i" href="'+esc(searchHref(d[5]))+'"><span><b>'+hl(d[1+e],qq)+'</b><small>'+esc(d[3+e])+'</small></span><span class="m">'+esc(d[6])+'</span></a>'})});res.innerHTML=n?out:'<div class="gh-empty">'+(e?'Nothing found.':'Ничего не нашлось.')+'</div>'}
+ function openP(){panel.hidden=false;btn.setAttribute('aria-expanded','true');labels();render();setTimeout(function(){q.focus()},0)}
+ function closeP(){panel.hidden=true;btn.setAttribute('aria-expanded','false')}
+ btn.addEventListener('click',function(ev){ev.stopPropagation();if(panel.hidden)openP();else closeP()});
+ q.addEventListener('input',render);sel.addEventListener('change',render);
+ panel.addEventListener('click',function(ev){ev.stopPropagation();if(ev.target.closest&&ev.target.closest('.gh-i'))closeP()});
+ document.addEventListener('click',function(){if(!panel.hidden)closeP();if(nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+ panel.addEventListener('keydown',function(ev){if(ev.key==='Escape'){closeP();btn.focus()}});
+ bg.addEventListener('click',function(ev){ev.stopPropagation();var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o?'true':'false')});
+ function setLang(l,fromPage){document.documentElement.setAttribute('lang',l);h.setAttribute('data-lang',l);h.setAttribute('data-ghl',l);bar.setAttribute('data-ghl',l);[].forEach.call(h.querySelectorAll('.gh-lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')});labels();if(!panel.hidden)render();Array.from(nav.querySelectorAll('a')).concat(h.querySelector('.gh-brand')).forEach(function(a){var u=new URL(a.getAttribute('href'),home);u.searchParams.set('lang',l);a.href=u.href;});
+ if(!fromPage)changeLanguage(l);}
+ [].forEach.call(h.querySelectorAll('.gh-lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+ setLang(pageLang(),true);
+ if(twin)new MutationObserver(function(){if(pageLang()!==h.dataset.lang)setLang(pageLang(),true);}).observe(twin,{attributes:true,attributeFilter:['data-lang']});
+}
+init();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true,capture:true});
+else install();
+})();</script>
