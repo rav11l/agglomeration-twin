@@ -1,5 +1,10 @@
 # 0.3.7 — 2026-12-01
 
+## 0.3.8 — 2026-12-01
+
+Updated bilingual industrial-park HTML research (2 maps, 4 charts, 38 sources), corrected rent-savings example and Master employee-series note, bilingual order-map UI/guide and sidebar research navigation. HTML-only public reading controls; synchronized twin styling and reproducible archive. No separate WP12 page. See INDUSTRIAL_PARKS.md.
+
+
 В выпуск добавлена «Карта одного заказа» для шести районов Юго-Востока: 30 направленных поездок, сравнение двух площадок, два примера смены, распределение производственных операций и учёт плана и факта. Пояснение «Как читать карту» входит в HTML и PDF. Времена относятся к районным центрам; примеры кооперации и найма иллюстративны.
 
 # 0.3.6 — 2026-11-30

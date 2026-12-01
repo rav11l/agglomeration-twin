@@ -1,0 +1,21 @@
+<style>
+html.del-publication-header #dgl-tw :is(#tw-cl, #tw-order-map, #tw-order-map-guide, #tw-eco) {
+  scroll-margin-top: 12px;
+}
+</style> <script>
+(function () {
+  function placeOrderMap() {
+    const pilot = document.querySelector('#dgl-tw #tw-eco');
+    const map = document.getElementById('tw-order-map');
+    const guide = document.getElementById('tw-order-map-guide');
+    if (!pilot || !map || !guide) return;
+    if (map.nextElementSibling === guide && guide.nextElementSibling === pilot) return;
+    pilot.before(map, guide);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', placeOrderMap, { once: true });
+  } else {
+    placeOrderMap();
+  }
+})();
+</script>

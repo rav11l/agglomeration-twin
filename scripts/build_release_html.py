@@ -23,6 +23,11 @@ def build_offline():
     end = module.index('      if(D.version', start)
     local_data = "      const D=JSON.parse(document.getElementById('twin-data').textContent);\n"
     page = page.replace(module, module[:start] + local_data + module[end:])
+    research = {lang: (site / f'order-map/research/research-embed-{lang}.html').read_text(encoding='utf-8') for lang in ['ru', 'en']}
+    research_cache = json.dumps(research, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    if page.count('cache={};') != 1:
+        raise ValueError('Expected exactly one bilingual research cache')
+    page = page.replace('cache={};', 'cache=' + research_cache + ';')
     page = re.sub(r'<link\b[^>]*href="https://fonts\.[^"]*"[^>]*>', '', page)
     fonts = (site / 'republic_fonts.css').read_text(encoding='utf-8')
     fonts += (site / 'fonts/publication.css').read_text(encoding='utf-8')
