@@ -1,0 +1,612 @@
+{
+  "as_of": "2026-12-01",
+  "currency": "RUB",
+  "prices": "nominal unless scenario",
+  "regional_years": [
+    {
+      "year": 2022,
+      "residents": 1562,
+      "created_jobs": 55700,
+      "revenue_billion": 375.4,
+      "source": 1
+    },
+    {
+      "year": 2023,
+      "residents_lower_bound_exclusive": 1600,
+      "created_jobs_lower_bound_exclusive": 65300,
+      "turnover_estimate_billion": 496.8085106382979,
+      "derivation": "2024 turnover / (1 + official rounded growth)",
+      "sources": [
+        2,
+        3
+      ]
+    },
+    {
+      "year": 2024,
+      "residents": 1725,
+      "created_jobs": 70885,
+      "turnover_billion": 560.4,
+      "average_employed_in_region": 2036300,
+      "sources": [
+        3,
+        4
+      ]
+    },
+    {
+      "year": 2025,
+      "accredited_parks": 97,
+      "new_accreditations": 5,
+      "turnover_billion": null,
+      "source": 16
+    },
+    {
+      "date": "2026-11-30",
+      "residents": 1945,
+      "jobs_rounded": 86600,
+      "parks": 118,
+      "residents_growth_percent": 8.5,
+      "jobs_growth_percent": -1.1,
+      "sources": [
+        11,
+        13
+      ]
+    }
+  ],
+  "master": {
+    "columns": [
+      "year",
+      "revenue_billion",
+      "residents",
+      "workers",
+      "floor_area_thousand_m2_historical_series",
+      "taxes_billion"
+    ],
+    "rows": [
+      [
+        2005,
+        0.8,
+        46,
+        541,
+        45,
+        null
+      ],
+      [
+        2010,
+        7.3,
+        151,
+        2227,
+        201,
+        null
+      ],
+      [
+        2015,
+        28.8,
+        257,
+        4891,
+        269,
+        null
+      ],
+      [
+        2020,
+        133.6,
+        302,
+        11638,
+        538,
+        13.1
+      ],
+      [
+        2021,
+        228.1,
+        295,
+        12156,
+        802,
+        22.3
+      ],
+      [
+        2022,
+        148.8,
+        288,
+        12295,
+        840,
+        10.6
+      ],
+      [
+        2023,
+        179.9,
+        290,
+        12580,
+        909,
+        18.7
+      ],
+      [
+        2024,
+        202.5,
+        280,
+        13290,
+        1185,
+        20.8
+      ],
+      [
+        2025,
+        150.2,
+        275,
+        13183,
+        1220,
+        16.8
+      ]
+    ],
+    "source": 7
+  },
+  "khimgrad": {
+    "columns": [
+      "year",
+      "revenue_billion",
+      "residents_or_companies",
+      "workers_or_jobs"
+    ],
+    "rows": [
+      [
+        2023,
+        80.3,
+        370,
+        10500
+      ],
+      [
+        2024,
+        96.4,
+        370,
+        10868
+      ],
+      [
+        2025,
+        115.7,
+        366,
+        10500
+      ]
+    ],
+    "notes": {
+      "2023": "workers, rounded",
+      "2024": "jobs",
+      "2025": "366 production companies; jobs strictly greater than 10500"
+    },
+    "sources": [
+      2,
+      8,
+      9
+    ]
+  },
+  "firm": {
+    "inn": "1657123963",
+    "scope": "entire legal entity",
+    "columns": [
+      "year",
+      "revenue_billion",
+      "average_headcount",
+      "net_income_million"
+    ],
+    "rows": [
+      [
+        2021,
+        1.79,
+        143,
+        76.53
+      ],
+      [
+        2022,
+        2.23,
+        170,
+        151.82
+      ],
+      [
+        2023,
+        2.87,
+        183,
+        210.02
+      ],
+      [
+        2024,
+        3.21,
+        209,
+        151.79
+      ],
+      [
+        2025,
+        3.051616,
+        227,
+        122.98
+      ]
+    ],
+    "source": 25
+  },
+  "occupancy": {
+    "as_of": "2026-11-30",
+    "universe_coverage": "selected low occupancy cases only; unobserved parks are missing",
+    "source": 12,
+    "rows": [
+      [
+        "Альта",
+        15.9
+      ],
+      [
+        "Яшел Парк Шемордан",
+        26.5
+      ],
+      [
+        "Азнакай",
+        30.5
+      ],
+      [
+        "Производственная база",
+        31.5
+      ],
+      [
+        "Альметьевский",
+        33
+      ],
+      [
+        "Норма",
+        33
+      ],
+      [
+        "Центр",
+        null
+      ]
+    ]
+  },
+  "budgets": {
+    "program14": {
+      "date": "2024-11-07",
+      "federal_raised_million": 3664.9,
+      "regional_allocated_million": 2198.4,
+      "source": 15
+    },
+    "program1119": {
+      "year": 2025,
+      "total_financing_billion": 59.8,
+      "federal_transfer_billion": 48.688,
+      "source": 16
+    },
+    "four_projects": {
+      "year": 2027,
+      "status": "planned",
+      "total_approx_billion": 1.2,
+      "federal_approx_billion": 0.56,
+      "source": 17
+    }
+  },
+  "southeast": {
+    "municipal_centres": [
+      "Альметьевск",
+      "Азнакаево",
+      "Бугульма",
+      "Лениногорск",
+      "Бавлы",
+      "Уруссу"
+    ],
+    "travel_minutes": [
+      [
+        null,
+        58,
+        54,
+        48,
+        84,
+        109
+      ],
+      [
+        58,
+        null,
+        40,
+        56,
+        69,
+        53
+      ],
+      [
+        54,
+        40,
+        null,
+        32,
+        31,
+        61
+      ],
+      [
+        47,
+        55,
+        31,
+        null,
+        60,
+        90
+      ],
+      [
+        84,
+        68,
+        31,
+        61,
+        null,
+        40
+      ],
+      [
+        109,
+        53,
+        61,
+        91,
+        40,
+        null
+      ]
+    ],
+    "vintage": "2026-10",
+    "source": 22,
+    "counts_without_and_with_ten_minutes": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "scenario": {
+    "real_discount_rate": 0.05,
+    "years": 10,
+    "annual_norm_rubles_per_extra_fte_year": 200000,
+    "columns": [
+      "alternative",
+      "initial_outlay_million",
+      "annual_outlay_million",
+      "net_new_fte"
+    ],
+    "rows": [
+      [
+        "Действующий цех и рейс на смену",
+        3,
+        1.2,
+        8
+      ],
+      [
+        "Свободный корпус в парке",
+        12,
+        0.8,
+        14
+      ],
+      [
+        "Новая очередь на участке",
+        45,
+        1.4,
+        25
+      ]
+    ],
+    "equation": "A=(1-(1+r)^(-T))/r; unit_cost=(K+O*A)/(N*A)"
+  },
+  "sources": [
+    {
+      "id": 1,
+      "title": "Кабинет министров РТ. Итоги 2022 года, ответ по сельским промпаркам, с. 142.",
+      "url": "https://prav.tatarstan.ru/file/pub/pub_3705021.pdf#page=142"
+    },
+    {
+      "id": 2,
+      "title": "Минэкономики РТ. Итоги 2023 года, с. 36–37. Сеть, «Химград», «Мастер».",
+      "url": "https://mert.tatarstan.ru/file/mert/File/Сборник об итогах деятельности Министерства экономики Республики Татарстан за 2023 год.pdf#page=37"
+    },
+    {
+      "id": 3,
+      "title": "Минэкономики РТ. Итоговая коллегия за 2024 год, слайд 105.",
+      "url": "https://mert.tatarstan.ru/file/mert/File/Свод 21.02 01.00 ФИНАЛ (2 вар) (1).pdf#page=105"
+    },
+    {
+      "id": 4,
+      "title": "Республика Татарстан. Среднегодовая численность занятых за 2024 год, с. 5.",
+      "url": "https://pravo.tatarstan.ru/file/npa/2025-06/1636635/npa_1636636.pdf#page=5"
+    },
+    {
+      "id": 5,
+      "title": "АО «КИП „Мастер“». История создания и выбора территории завода «Ремдизель».",
+      "url": "https://www.kipmaster.ru/about/history/"
+    },
+    {
+      "id": 6,
+      "title": "Кабинет министров РТ. Постановление от 02.08.2006 № 389 о площадке «Тасма-Холдинг».",
+      "url": "https://tatarstan-gov.ru/doc/10766"
+    },
+    {
+      "id": 7,
+      "title": "АО «КИП „Мастер“». Показатели 2005–2025 годов, слайды 3–4.",
+      "url": "https://www.kipmaster.ru/upload/iblock/bd4/55l4fl81o13xgh02twjszhydobqhx0hh.pdf#page=3"
+    },
+    {
+      "id": 8,
+      "title": "А. Гиззатуллин. Формат light industrial. Казань и Чирчик, слайды 2–6, 10.",
+      "url": "https://lightindustrial.ru/pdf/2025_LI6_gizatullin.pdf#page=3"
+    },
+    {
+      "id": 9,
+      "title": "А. Грушин, «Химград». Итоги 2025 года в интервью «Татар-информ», 06.02.2026.",
+      "url": "https://www.tatar-inform.ru/news/vyrucka-rezidentov-ximgrada-v-2025-godu-vyrosla-na-20-do-1157-mlrd-rublei-6016052"
+    },
+    {
+      "id": 10,
+      "title": "«БИЗНЕС Online». Районные промпарки. Кукмор, Буинск и другие, 13.07.2023.",
+      "url": "https://www.business-gazeta.ru/article/600253"
+    },
+    {
+      "id": 11,
+      "title": "Минэкономики РТ. Заседание 30.11.2026. Кадр с числом резидентов и рабочих мест.",
+      "url": "https://stcdn.business-online.ru/v3/26-12-01/photo_2026-12-01_00-02-27_2026_12_01_07_44_59.jpg"
+    },
+    {
+      "id": 12,
+      "title": "Минэкономики РТ. То же заседание. Кадр с таблицей низкой заполняемости.",
+      "url": "https://stcdn.business-online.ru/v3/26-12-01/photo_2026-12-01_00-02-28_2026_12_01_07_44_59.jpg"
+    },
+    {
+      "id": 13,
+      "title": "«БИЗНЕС Online». Репортаж 01.12.2026, контекст ноябрьских слайдов.",
+      "url": "https://www.business-gazeta.ru/article/717102"
+    },
+    {
+      "id": 14,
+      "title": "АИР РТ. Оценка загрузки сети. Сообщение «Татар-информ», 13.11.2026.",
+      "url": "https://www.tatar-inform.ru/news/minullina-soobshhila-o-zagruzennosti-promparkov-tatarstana-na-65-6048915"
+    },
+    {
+      "id": 15,
+      "title": "Минэкономики РТ. Инфраструктура 14 парков. Бюджеты и результаты, 07.11.2024.",
+      "url": "https://mert.tatarstan.ru/index.htm/news/2357999.htm"
+    },
+    {
+      "id": 16,
+      "title": "Кабинет министров РТ. Отчёт за 2025 год, с. 167 и раздел о механизме № 1119.",
+      "url": "https://mpt.tatarstan.ru/file/mpt/File/Доклад Кабинета Министров РТ.pdf"
+    },
+    {
+      "id": 17,
+      "title": "Итоги федерального отбора. Четыре проекта Татарстана на 2027 год, 25.09.2026.",
+      "url": "https://svo.business-gazeta.ru/print/712113"
+    },
+    {
+      "id": 18,
+      "title": "ФНС, Татарстан. Региональные основания и сроки применения ставок УСН.",
+      "url": "https://www.nalog.gov.ru/rn16/taxation/taxes/usn/"
+    },
+    {
+      "id": 19,
+      "title": "Закон РТ от 24.11.2026 № 76-ЗРТ, статьи 1–2.",
+      "url": "https://rt-online.ru/news/zakon-respubliki-tatarstan-76-zrt-ot-24-noiabria-2026-goda-551570"
+    },
+    {
+      "id": 20,
+      "title": "НК РФ, ст. 145. Порог освобождения от НДС и момент его утраты.",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_28165/8f399ec989074fdad875f9a672a1b091ea9bf05c/"
+    },
+    {
+      "id": 21,
+      "title": "Федеральный закон от 30.11.2026 № 363-ФЗ, статья 2, пункт 118 и переходные положения.",
+      "url": "https://publication.pravo.gov.ru/document/0001202611300083"
+    },
+    {
+      "id": 22,
+      "title": "Digital Economy Lab. Двойник агломераций Татарстана. Архив версии 0.3.7.",
+      "url": "https://doi.org/10.5281/zenodo.24717543"
+    },
+    {
+      "id": 23,
+      "title": "Индустриальный парк «Ворсино». Транспортный узел и инфраструктура.",
+      "url": "https://indpark.vorsino.com/"
+    },
+    {
+      "id": 24,
+      "title": "Kalundborg Symbiosis. Ресурсные обмены предприятий в Калуннборге.",
+      "url": "https://www.symbiosis.dk/en/kalundborg-symbiose/"
+    },
+    {
+      "id": 25,
+      "title": "ООО «ВР-Пласт», ИНН 1657123963. Бухгалтерская отчётность, прибыль и среднесписочная численность.",
+      "url": "https://b2b.house/company/OOO-VR---PLAST_268850dd-31c0-4a02-94d9-edef3f304900/"
+    },
+    {
+      "id": 26,
+      "title": "«Клерк». ООО «ВР-Пласт». Регистрация и сверка показателей по данным ФНС и Росстата.",
+      "url": "https://www.klerk.ru/tool/ocompany/1121690080577/"
+    },
+    {
+      "id": 27,
+      "title": "Минэкономики РТ. Оборот и заполняемость по итогам 2024 года, 21.02.2025.",
+      "url": "https://mert.tatarstan.ru/index.htm/news/2388501.htm"
+    },
+    {
+      "id": 28,
+      "title": "Минэкономики РТ. Доля промышленного выпуска по итогам I квартала 2025 года.",
+      "url": "https://mert.tatarstan.ru/index.htm/news/2432816.htm"
+    },
+    {
+      "id": 29,
+      "title": "Исполком Казани. Программа поддержки МСП на 2027–2029 годы, исходные данные за 2025 год.",
+      "url": "https://base.garant.ru/415182339/89300effb84a59912210b23abe10a68f/"
+    },
+    {
+      "id": 30,
+      "title": "Busso, Gregory & Kline. Assessing the Incidence and Efficiency of a Prominent Place Based Policy. AER, 2013.",
+      "url": "https://doi.org/10.1257/aer.103.2.897"
+    },
+    {
+      "id": 31,
+      "title": "Минфин РТ. Налоговые поступления по шести объектам за девять месяцев 2026 года, сообщение «Коммерсанта».",
+      "url": "https://www.kommersant.ru/doc/9144268"
+    },
+    {
+      "id": 32,
+      "title": "«БИЗНЕС Online». Позиция ТПП РТ о возможных причинах ухода бизнеса, 30.11.2026.",
+      "url": "https://m.business-gazeta.ru/news/717081"
+    },
+    {
+      "id": 33,
+      "title": "Доклад председателя Правительства РТ. Данные за 2025 год по ОЭЗ, ТОР и паркам вместе.",
+      "url": "https://www.kommersant.ru/doc/8589561"
+    },
+    {
+      "id": 34,
+      "title": "ФНС. УСН, минимальный налог при объекте «доходы минус расходы».",
+      "url": "https://www.nalog.gov.ru/rn10/taxation/taxes/usn/"
+    },
+    {
+      "id": 35,
+      "title": "Исполком Лаишевского района. Постановление № 2473 от 25.12.2025, раздел 3.3.3, перечень промышленных парков и раздел об инвестиционной инфраструктуре.",
+      "url": "https://pravo.tatarstan.ru/file/npa/2026-01/1775130/npa_1775131.pdf#page=15"
+    }
+  ],
+  "laishevo": {
+    "as_of_document": "2025-12-25",
+    "source": 35,
+    "columns": [
+      "site",
+      "residents",
+      "mean_personnel"
+    ],
+    "rows": [
+      [
+        "«Никольское»",
+        3,
+        3
+      ],
+      [
+        "«Сокуры»",
+        19,
+        400
+      ],
+      [
+        "«Кирби»",
+        2,
+        63
+      ],
+      [
+        "«Фарммедполис»",
+        10,
+        234
+      ],
+      [
+        "Индустриальный парк «Иннополис»",
+        8,
+        564
+      ]
+    ],
+    "scope": "five parks in Laishevo district; reference period for personnel not explicit in the municipal table",
+    "turnover_2024_billion": 19.0
+  }
+}
