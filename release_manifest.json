@@ -1,5 +1,5 @@
 {
-  "version": "0.3.6",
+  "version": "0.3.7",
   "files": [
     ".gitignore",
     ".zenodo.json",
@@ -84,6 +84,12 @@
     "site/culture_extension.html",
     "site/laishevo-extension.html",
     "site/laishevo-standalone.html",
+    "site/order-map/README.md",
+    "site/order-map/index.html",
+    "site/order-map/leninogorsk-60min.png",
+    "site/order-map/tilda-t123.html",
+    "site/order-map/working-paper.html",
+    "site/order-map/working-paper.pdf",
     "site/public_browser_check_2026-11-26.json",
     "site/publication_mobile_qa_2026-11-26.json",
     "site/republic.css",

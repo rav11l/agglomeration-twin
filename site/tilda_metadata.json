@@ -1,10 +1,10 @@
 {
   "ru": {
     "title": "Двойник агломераций Татарстана | Digital Economy Lab",
-    "description": "Открытые данные и сценарии для 45 муниципалитетов Татарстана: население, работа, жильё, транспорт и культурный слой с 20 точками. Версия 0.3.6."
+    "description": "Двойник 45 муниципалитетов Татарстана. «Карта одного заказа»: доступность двух площадок, поездка на смену и результаты районов. Версия 0.3.7."
   },
   "en": {
     "title": "Tatarstan Agglomeration Twin | Digital Economy Lab",
-    "description": "Open data and scenarios for all 45 municipalities of Tatarstan: population, jobs, housing, transport and a cultural layer with 20 sites. Version 0.3.6."
+    "description": "Digital twin of 45 Tatarstan municipalities. The production order map compares two sites, shift travel and district outcomes. Version 0.3.7."
   }
 }
