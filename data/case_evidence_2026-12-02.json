@@ -1,0 +1,146 @@
+[
+ [
+  "Дорога",
+  "В матрице есть шесть сёл юго-востока и все 24 города РТ. Для каждого направления рассчитано время в обе стороны.",
+  "The road matrix covers six south-eastern villages and all 24 towns and cities of Tatarstan, with separate outward and return times.",
+  "Цель, вид транспорта и число фактических поездок по каждой паре.",
+  "Trip purpose, mode and observed volumes for each pair.",
+  "#tw-settlement-links"
+ ],
+ [
+  "Дорога и расписание",
+  "Октябрьский срез между центрами даёт 47/48 и 55/56 мин. Новый расчёт по указанным точкам даёт 47/48 и 57/57 мин. Для Лениногорска опубликованы отправления автостанции.",
+  "The October centre-to-centre snapshot gives 47/48 and 55/56 min. The December point-to-point run gives 47/48 and 57/57. Leninogorsk publishes station departures.",
+  "Проходная, начало и конец смены, обратное отправление в нужный день.",
+  "Gate, start and end of the shift, and a dated return service.",
+  "https://leninogorsk.tatarstan.ru/file/pub/pub_886372.pdf"
+ ],
+ [
+  "Дорога и вакансии",
+  "Октябрьский включён в дорожную матрицу отдельным городом. Срез вакансий двойника охватывает Татарстан.",
+  "Oktyabrsky is a separate node in the road matrix. The vacancy snapshot covers Tatarstan.",
+  "Сопоставимые вакансии и зарплаты в Башкортостане, расписания через границу.",
+  "Comparable vacancies and pay in Bashkortostan, plus cross-border timetables.",
+  "#tw-settlement-links"
+ ],
+ [
+  "Площадки",
+  "В исследовании промпарков указаны «Альта» и «Азнакай». Есть дороги к муниципальным центрам и базовая занятость.",
+  "The industrial park study identifies Alta and Aznakay. Centre-to-centre road times and baseline employment are available.",
+  "Подтверждённые мощности цехов, коммерческие предложения и найм по заказу.",
+  "Confirmed plant capacity, quotations and hires attributable to the order.",
+  "#tw-order-research"
+ ],
+ [
+  "Учебный расчёт",
+  "Насосный узел — пример распределения операций между тремя районами. В двойнике есть базовые показатели районов.",
+  "The pump assembly illustrates how three districts could split the work. District baselines are available.",
+  "Спецификация, исполнители, сроки, цена и документ об исполнении реального заказа.",
+  "Specification, suppliers, lead times, price and evidence of delivery.",
+  "#tw-order-map"
+ ],
+ [
+  "Вакансии и приём",
+  "На 26.11.2026 учтено 1 731 объявление в Набережных Челнах, 401 в Елабужском и 1 280 в Нижнекамском районе. Колледж Челнов опубликовал план приёма по программам на 2026 год.",
+  "The 26 Nov snapshot includes 1,731 postings in Chelny, 401 in Yelabuzhsky District and 1,280 in Nizhnekamsky District. The Chelny college publishes planned intake by programme.",
+  "Свободные места, совместимое расписание практики и доля выпускников, работающих по специальности через шесть месяцев.",
+  "Unfilled places, placement timetables and employment in the field six months after graduation.",
+  "https://nchpk.ru/abitur/kontrolnye-tsifry-prijoma"
+ ],
+ [
+  "Строящееся жильё",
+  "Выгрузка ЕИСЖС от 27.10.2026 включает 314 объектов в РТ, из них 164 в Казани и 6 в Лаишевском районе.",
+  "The 27 Oct housing register snapshot contains 314 projects in Tatarstan, including 164 in Kazan and six in Laishevsky District.",
+  "Фактические даты заселения по очередям, доступные школьные места и сроки подключения.",
+  "Move-in dates by phase, available school places and connection dates.",
+  "https://github.com/rav11l/agglomeration-twin/blob/main/data/eisgs_rt_under_construction_2026-10-27.csv"
+ ],
+ [
+  "Расписание",
+  "Есть девять строк станций с поездами, прибывающими в Казань к 09:30, и расчётное автомобильное время.",
+  "Nine station records list trains arriving in Kazan by 09:30 alongside modelled driving times.",
+  "Полное вечернее расписание, посадки по остановкам, пересадка и смета перевозчика.",
+  "Evening services, boardings by stop, interchange time and operator costs.",
+  "https://github.com/rav11l/agglomeration-twin/blob/main/data/rail_to_kazan_by_0930.csv"
+ ],
+ [
+  "Жильё и генплан",
+  "Есть адреса строек и утверждённый генплан Большекабанского поселения с планируемыми объектами водоснабжения и водоотведения.",
+  "Construction sites and the adopted Bolshekabanskoye plan identify proposed water and wastewater facilities.",
+  "Резерв воды, водоотведения и электрической мощности по точке подключения на одну дату, обязательства и сроки операторов.",
+  "Dated spare water, sewer and electrical capacity at each connection, with operator commitments and dates.",
+  "https://base.garant.ru/413621700/"
+ ],
+ [
+  "График выездов",
+  "Минздрав РТ публикует график мобильных поликлиник на 2026 год. Его можно сверить с дорожным временем.",
+  "The regional health ministry publishes the 2026 mobile-clinic schedule. It can be compared with driving time.",
+  "Конкретная остановка для села, доступные часы приёма, обратный транспорт и фактическая явка.",
+  "Confirmed village stop, available appointments, return transport and attendance.",
+  "https://minzdrav.tatarstan.ru/polez_inf.htm"
+ ],
+ [
+  "Площадки",
+  "Есть 20 геоточек с источниками: 10 по каталогу, 4 компонента ЮНЕСКО, 4 театра и 2 филармонии.",
+  "Twenty sourced locations cover ten catalogue entries, four UNESCO components, four theatres and two philharmonic venues.",
+  "Время окончания события, вечерний обратный рейс и обезличенная география зрителей.",
+  "Event end time, return service and aggregate audience origins.",
+  "https://github.com/rav11l/agglomeration-twin/blob/main/data/culture_facilities_2026-11-28.csv"
+ ],
+ [
+  "Муниципальные показатели",
+  "Двойник показывает население, зарплату и динамику расходов по муниципалитетам.",
+  "The twin contains municipal population, pay and spending trends.",
+  "Обращения по населённым пунктам, дни обслуживания, загрузка и затраты стационарного и выездного вариантов.",
+  "Requests by settlement, opening days, utilisation and cost of fixed and mobile services.",
+  "#tw-s-scat"
+ ],
+ [
+  "Сценарий",
+  "В модуле Лаишево есть реестр из 16 источников и девять комбинаций спроса и транспортных решений.",
+  "The Laishevo module lists 16 sources and nine demand and transport scenarios.",
+  "Суточные и сезонные подсчёты посетителей, пассажиров и автомобилей в пиковые даты.",
+  "Daily and seasonal visitor, passenger and traffic counts on peak dates.",
+  "https://github.com/rav11l/agglomeration-twin/blob/main/data/laishevo_sources.csv"
+ ],
+ [
+  "Сведения ЕГРН",
+  "На 26.03.2025 Росреестр РТ сообщал о 6 зонах затопления и 18 зонах подтопления в ЕГРН. Это датированный перечень для проверки.",
+  "On 26 Mar 2025 the regional registry reported six flood zones and eighteen groundwater-flooding zones in the register.",
+  "Полигон зоны, геометрия подъезда и запасного пути, отметки и обследование объекта. Пересечение в двойнике ещё не рассчитано.",
+  "Zone polygons, primary and alternative approach geometry, levels and a site survey. The overlay has not been calculated.",
+  "https://rosreestr.tatarstan.ru/index.htm/news/2399458.htm"
+ ],
+ [
+  "Отправки",
+  "В четырёх сообщениях установлены погрузка и заявленное направление. На карте отмечены Саконы, Круглое Поле и Свияжский узел.",
+  "Four dispatch reports establish loading and declared direction. The map identifies Sakony, Krugloye Pole and the Sviyazhsk hub.",
+  "Парные тарифы для одной недели и одной партии, фактические сроки, минимальный объём и подтверждение приёмки.",
+  "Paired quotes for the same week and lot, actual transit time, minimum lot size and receipt.",
+  "https://digitaleconomylab.ru/wp-2026-11"
+ ],
+ [
+  "Жильё и кадастр",
+  "Есть выборка из 129 наблюдений о жилье, координаты станций и кадастровые агрегаты. Интервал ценовой премии включает ноль.",
+  "There are 129 housing observations, station coordinates and cadastral aggregates. The price-premium interval includes zero.",
+  "Пассажирское время до и после ввода, фактические платежи и сопоставимые участки.",
+  "Passenger times before and after opening, actual payments and comparable sites.",
+  "https://github.com/rav11l/agglomeration-twin/blob/main/data/hedonic_sample.csv"
+ ],
+ [
+  "Сценарий финансирования",
+  "В двойнике можно сопоставить правила распределения расходов. Данные по пассажирам и расходам конкретного общего маршрута в выпуске отсутствуют.",
+  "Cost-sharing rules can be compared. There are no observed costs and passenger origins for a specific joint service in this release.",
+  "Годовая смета, фактические поездки по району происхождения и условия договора.",
+  "Annual budget, actual journeys by district of origin and contract terms.",
+  "#tw-s-cost"
+ ],
+ [
+  "Базовый период",
+  "В двойнике есть помесячная динамика поясов за 2023–2024 годы. Она задаёт исходный уровень.",
+  "Monthly belt indicators for 2023–24 provide a baseline.",
+  "Дата запуска, сопоставимая территория и тот же показатель через 6 и 12 месяцев. Оценка эффекта пока невозможна.",
+  "Opening date, comparison area and consistently defined 6- and 12-month outcomes; the effect remains unestimated.",
+  "#tw-s-ratio"
+ ]
+]
