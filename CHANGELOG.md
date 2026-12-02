@@ -1,3 +1,7 @@
+# 0.3.9-r2 — 2026-12-02
+
+Evidence and missing inputs for 18 cases, a 36-node directed road matrix, named bus routes, updated logistics nodes and a numbered cultural directory. Public site version 0.3.9.
+
 # 0.3.9 — 2026-12-02
 
 Bilingual introduction and 18 spatial planning cases in six topics. Adds page and GEO navigation, search metadata and Article JSON-LD. Observational data retain their original dates.

@@ -1,6 +1,8 @@
 # Двойник агломераций Татарстана · v0.3.9
 
-18 кейсов показывают, как использовать двойник 45 муниципалитетов Татарстана для выбора площадки, маршрута, очереди жилья или места оказания услуги. У каждого вопроса указаны территория, данные и способ проверки. [Аннотация](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-annotation) · [English](https://digitaleconomylab.ru/agglomeration-twin?lang=en#tw-annotation) · [GEO](https://digitaleconomylab.ru/geo) · [Архив версий](https://doi.org/10.5281/zenodo.23725482).
+[Матрица 36 населённых пунктов](data/settlement_routes_2026-12-02.json) · [Проверка 18 кейсов](data/case_evidence_2026-12-02.json) · [Реестры маршрутов](data/settlement_bus_sources.json). Карта культуры содержит 20 геоточек с нумерованным каталогом. Архивная редакция 0.3.9-r2.
+
+18 кейсов показывают, как использовать двойник 45 муниципалитетов Татарстана для выбора площадки, маршрута, очереди жилья или места оказания услуги. У каждого вопроса указаны территория, данные и способ проверки. [Аннотация](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-annotation) · [English](https://digitaleconomylab.ru/agglomeration-twin?lang=en#tw-annotation) · [GEO](https://digitaleconomylab.ru/geo) · [DOI 0.3.9](https://doi.org/10.5281/zenodo.24743643) · [Архив версий](https://doi.org/10.5281/zenodo.23725482).
 
 
 Previous release: **v0.3.8** (1 December 2026), DOI **10.5281/zenodo.24730341**. Updated bilingual industrial-park research is part of the existing twin; see [INDUSTRIAL_PARKS.md](INDUSTRIAL_PARKS.md).

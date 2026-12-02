@@ -1,5 +1,5 @@
 {
-  "version": "0.3.9",
+  "version": "0.3.9-r2",
   "files": [
     ".gitignore",
     ".zenodo.json",
@@ -16,6 +16,7 @@
     "README.md",
     "data/agglomerations.json",
     "data/brighton_road_comparison.json",
+    "data/case_evidence_2026-12-02.json",
     "data/complex_scheme_224_targets.csv",
     "data/culture_facilities_2026-11-28.csv",
     "data/districts_input.csv",
@@ -37,6 +38,8 @@
     "data/republic/sources.json",
     "data/republic/vacancies_2026-11-26.json.gz",
     "data/scenario_params.json",
+    "data/settlement_bus_sources.json",
+    "data/settlement_routes_2026-12-02.json",
     "data/southeast/baseline_2024.csv",
     "data/wp7_alignment_2026-11-26.json",
     "outputs/clusters.csv",
@@ -111,6 +114,7 @@
     "site/republic_template.html",
     "site/sitewide_audit_2026-11-26.json",
     "site/tilda_metadata.json",
+    "site/twin-version.sitewide.html",
     "site/twin_data.html",
     "tests/agglomeration_belts.cjs",
     "tests/laishevo.test.mjs",
