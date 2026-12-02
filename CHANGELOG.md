@@ -1,3 +1,7 @@
+# 0.3.9 — 2026-12-02
+
+Bilingual introduction and 18 spatial planning cases in six topics. Adds page and GEO navigation, search metadata and Article JSON-LD. Observational data retain their original dates.
+
 # 0.3.7 — 2026-12-01
 
 ## 0.3.8 — 2026-12-01

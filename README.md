@@ -1,6 +1,9 @@
-# Двойник агломераций Татарстана · v0.3.7
+# Двойник агломераций Татарстана · v0.3.9
 
-Current release: **v0.3.8** (1 December 2026), DOI **10.5281/zenodo.24730341**. Updated bilingual industrial-park research is part of the existing twin; see [INDUSTRIAL_PARKS.md](INDUSTRIAL_PARKS.md).
+18 кейсов показывают, как использовать двойник 45 муниципалитетов Татарстана для выбора площадки, маршрута, очереди жилья или места оказания услуги. У каждого вопроса указаны территория, данные и способ проверки. [Аннотация](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-annotation) · [English](https://digitaleconomylab.ru/agglomeration-twin?lang=en#tw-annotation) · [GEO](https://digitaleconomylab.ru/geo) · [Архив версий](https://doi.org/10.5281/zenodo.23725482).
+
+
+Previous release: **v0.3.8** (1 December 2026), DOI **10.5281/zenodo.24730341**. Updated bilingual industrial-park research is part of the existing twin; see [INDUSTRIAL_PARKS.md](INDUSTRIAL_PARKS.md).
 
 ## Карта одного заказа
 
