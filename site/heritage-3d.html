@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Археология в 3D · Двойник агломераций Татарстана</title>
+  <style>
+    html{color-scheme:light;background:#fbfaf7;color:#17212c;font:16px/1.55 Inter,system-ui,sans-serif}
+    body{margin:0}.hg-top,#tw-heritage-collection:not([data-ready]){max-width:1120px;margin:auto;padding:18px clamp(14px,3vw,36px);box-sizing:border-box}
+    .hg-top{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .hg-top nav{display:flex;gap:12px}a{color:#1d4564} a:focus-visible{outline:3px solid #557e9b}
+    #tw-heritage-collection[data-ready]{margin-top:0}
+  </style>
+</head>
+<body>
+  <header class="hg-top">
+    <a id="hg-back" href="https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-culture">← Двойник агломераций Татарстана</a>
+    <nav aria-label="Язык / Language"><a lang="ru" href="?lang=ru">Русский</a><a lang="en" href="?lang=en">English</a></nav>
+  </header>
+  <main>
+    <div id="tw-heritage-collection">
+      <h1>Археология в 3D / Archaeology in 3D</h1>
+      <ul>
+        <li><a href="https://doi.org/10.5281/zenodo.10281415">Именьковское городище / Imenkovo hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10335838">Городище у села Ташкирмень / Tashkirmen hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10255798">Городище «Гремячий Ключ» / Gremyachiy Klyuch hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10240772">Луковское городище / Lukovskoe hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10331514">Надгробие из Молвина / Molvino gravestone</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10378276">Сорочьегорское городище / Sorochyi Gory hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10221371">Маклашеевское городище / Maklasheevo hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10301434">Валы Танкеевского II городища / Ramparts of Tankeevka II hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10302649">Чуру-Барышевское городище / Churu-Baryshevo hillfort</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.10346855">Гуннский котёл / Hunnic cauldron</a></li>
+      </ul>
+      <p>uckah · Objaverse 1.0 / Sketchfab · Zenodo · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </div>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en';
+      document.title = 'Archaeology in 3D · Tatarstan Agglomeration Twin';
+      const back = document.getElementById('hg-back');
+      back.href = 'https://digitaleconomylab.ru/agglomeration-twin?lang=en#tw-culture';
+      back.textContent = '← Tatarstan Agglomeration Twin';
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/gh/rav11l/agglomeration-twin@574188a493a78474127b67404bc97b229537d91d/site/heritage-3d.js" defer></script>
+</body>
+</html>
