@@ -6,6 +6,7 @@
   template.innerHTML = `<section id="tw-heritage-collection" class="hg-ru" aria-labelledby="hg-title">
 <style>
 #tw-heritage-collection{max-width:1120px;margin:32px auto;padding:clamp(14px,3vw,36px);box-sizing:border-box;background:#fbfaf7;color:#17212c;font:16px/1.55 Inter,system-ui,sans-serif}
+#tw-heritage-collection{scroll-margin-top:116px}
 #tw-heritage-collection *{box-sizing:border-box}
 #tw-heritage-collection.hg-ru [lang=en],#tw-heritage-collection.hg-en [lang=ru],#tw-heritage-collection [hidden]{display:none!important}
 #tw-heritage-collection h2,#tw-heritage-collection h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;color:#17212c;letter-spacing:normal}
@@ -148,6 +149,29 @@
   const gallery = template.content.firstElementChild;
   mount.replaceWith(gallery);
   gallery.dataset.ready = 'true';
+
+  function newGalleryLink() {
+    const link = document.createElement('a');
+    link.href = '#' + gallery.id;
+    link.innerHTML = '<span lang="ru" data-ru>Археология в 3D</span><span lang="en" data-en>Archaeology in 3D</span>';
+    return link;
+  }
+  const gallerySelector = 'a[href="#tw-heritage-collection"]';
+  const nav = document.getElementById('tw-nav');
+  const cultureEntry = nav?.querySelector('a[href="#tw-culture"]');
+  if (cultureEntry && !nav.querySelector(gallerySelector)) {
+    const link = newGalleryLink();
+    link.dataset.t = gallery.id;
+    const heritageEntry = cultureEntry.parentElement.querySelector('a[href="#tw-heritage"]');
+    (heritageEntry || cultureEntry).after(link);
+  }
+  const cultureSection = document.getElementById('tw-culture');
+  const cultureHeading = cultureSection?.querySelector('h2');
+  if (cultureHeading && !cultureSection.querySelector(gallerySelector)) {
+    const line = document.createElement('p');
+    line.append(newGalleryLink());
+    cultureHeading.after(line);
+  }
   const territory = gallery.querySelector('select');
   const cards = Array.from(gallery.querySelectorAll('article'));
   const query = new URLSearchParams(location.search);
