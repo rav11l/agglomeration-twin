@@ -7,6 +7,7 @@
 <style>
 #tw-heritage-collection{max-width:1120px;margin:32px auto;padding:clamp(14px,3vw,36px);box-sizing:border-box;background:#fbfaf7;color:#17212c;font:16px/1.55 Inter,system-ui,sans-serif}
 #tw-heritage-collection{scroll-margin-top:116px}
+#dgl-tw .wrap > #tw-heritage-collection{width:100%;min-width:0;max-width:none;margin:0;padding:16px;background:var(--card,#fff);border:1px solid var(--line,#deded7);border-radius:4px}
 #tw-heritage-collection *{box-sizing:border-box}
 #tw-heritage-collection.hg-ru [lang=en],#tw-heritage-collection.hg-en [lang=ru],#tw-heritage-collection [hidden]{display:none!important}
 #tw-heritage-collection h2,#tw-heritage-collection h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;color:#17212c;letter-spacing:normal}
@@ -32,13 +33,13 @@
   <div class="hg-controls" hidden>
     <label for="hg-territory"><span lang="ru">Территория</span><span lang="en">Location</span></label>
     <select id="hg-territory">
-      <option value="all" data-ru="Вся подборка" data-en="Entire collection">Вся подборка</option>
-        <option value="lai" data-ru="Лаишевский район" data-en="Laishevsky District">Лаишевский район</option>
-        <option value="zel" data-ru="Зеленодольский район" data-en="Zelenodolsky District">Зеленодольский район</option>
-        <option value="ryb" data-ru="Рыбно-Слободский район" data-en="Rybno-Slobodsky District">Рыбно-Слободский район</option>
-        <option value="spa" data-ru="Спасский район" data-en="Spassky District">Спасский район</option>
-        <option value="apa" data-ru="Апастовский район" data-en="Apastovsky District">Апастовский район</option>
-        <option value="museum" data-ru="Чебоксары · музей" data-en="Cheboksary · museum">Чебоксары · музей</option>
+      <option value="all" data-label-ru="Вся подборка" data-label-en="Entire collection">Вся подборка</option>
+        <option value="lai" data-label-ru="Лаишевский район" data-label-en="Laishevsky District">Лаишевский район</option>
+        <option value="zel" data-label-ru="Зеленодольский район" data-label-en="Zelenodolsky District">Зеленодольский район</option>
+        <option value="ryb" data-label-ru="Рыбно-Слободский район" data-label-en="Rybno-Slobodsky District">Рыбно-Слободский район</option>
+        <option value="spa" data-label-ru="Спасский район" data-label-en="Spassky District">Спасский район</option>
+        <option value="apa" data-label-ru="Апастовский район" data-label-en="Apastovsky District">Апастовский район</option>
+        <option value="museum" data-label-ru="Чебоксары · музей" data-label-en="Cheboksary · museum">Чебоксары · музей</option>
     </select>
     <span class="hg-count" aria-live="polite"></span>
   </div>
@@ -156,29 +157,54 @@
     link.innerHTML = '<span lang="ru" data-ru>Археология в 3D</span><span lang="en" data-en>Archaeology in 3D</span>';
     return link;
   }
-  const gallerySelector = 'a[href="#tw-heritage-collection"]';
-  const nav = document.getElementById('tw-nav');
-  const cultureEntry = nav?.querySelector('a[href="#tw-culture"]');
-  if (cultureEntry && !nav.querySelector(gallerySelector)) {
-    const link = newGalleryLink();
-    link.dataset.t = gallery.id;
-    const heritageEntry = cultureEntry.parentElement.querySelector('a[href="#tw-heritage"]');
-    (heritageEntry || cultureEntry).after(link);
+  const linkSelector = 'a[href="#tw-heritage-collection"]';
+
+  function connectToPage() {
+    const layout = document.querySelector('#dgl-tw > .wrap');
+    const culture = layout?.querySelector('#tw-culture');
+    const heading = culture?.querySelector('h2');
+    const nav = document.getElementById('tw-nav');
+    const entry = nav?.querySelector('a[href="#tw-culture"]');
+    if (!heading || !entry) return false;
+
+    // Use the same content column and mobile gutter as the other twin sections.
+    if (culture.nextElementSibling !== gallery) culture.after(gallery);
+
+    function ensureMenuEntry() {
+      if (nav.querySelector(linkSelector)) return;
+      const cultureLink = nav.querySelector('a[href="#tw-culture"]');
+      if (!cultureLink) return;
+      const link = newGalleryLink();
+      link.dataset.t = gallery.id;
+      const heritage = cultureLink.parentElement.querySelector('a[href="#tw-heritage"]');
+      (heritage || cultureLink).after(link);
+    }
+    ensureMenuEntry();
+    new MutationObserver(ensureMenuEntry).observe(nav, {childList:true, subtree:true});
+    if (!culture.querySelector(linkSelector)) {
+      const line = document.createElement('p');
+      line.append(newGalleryLink());
+      heading.after(line);
+    }
+    if (location.hash === '#' + gallery.id) {
+      requestAnimationFrame(() => {
+        if (location.hash === '#' + gallery.id) gallery.scrollIntoView({block:'start'});
+      });
+    }
+    return true;
   }
-  const cultureSection = document.getElementById('tw-culture');
-  const cultureHeading = cultureSection?.querySelector('h2');
-  if (cultureHeading && !cultureSection.querySelector(gallerySelector)) {
-    const line = document.createElement('p');
-    line.append(newGalleryLink());
-    cultureHeading.after(line);
+
+  if (!connectToPage() && (document.getElementById('dgl-tw') || gallery.closest('.t-rec'))) {
+    const waiting = new MutationObserver(() => {
+      if (connectToPage()) waiting.disconnect();
+    });
+    waiting.observe(document.body, {childList:true, subtree:true});
   }
   const territory = gallery.querySelector('select');
   const cards = Array.from(gallery.querySelectorAll('article'));
   const query = new URLSearchParams(location.search);
-  const english = (query.get('lang') || document.documentElement.lang || 'ru').toLowerCase().startsWith('en');
+  let english = (query.get('lang') || document.documentElement.lang || 'ru').toLowerCase().startsWith('en');
   const label = (ru, en) => english ? en : ru;
-  gallery.className = label('hg-ru','hg-en');
-  for (const option of territory.options) option.textContent = label(option.dataset.ru,option.dataset.en);
   let activeCard = null;
   let viewerModule;
   function loadViewer() {
@@ -209,11 +235,8 @@
   }
   for (const card of cards) {
     const poster = card.querySelector('img');
-    if (english) poster.alt = poster.dataset.altEn;
+    poster.dataset.altRu = poster.alt;
     const button = card.querySelector('button');
-    button.dataset.initial = label('Открыть 3D','Open 3D') + ' · ' +
-      (Number(card.dataset.bytes) / 1e6).toLocaleString(label('ru-RU','en-GB'), {maximumFractionDigits:1}) + label(' МБ',' MB');
-    button.textContent = button.dataset.initial;
     button.hidden = false;
     button.setAttribute('aria-expanded','false');
     let generation = 0;
@@ -249,6 +272,31 @@
     });
   }
   territory.addEventListener('change',applyFilter);
+  function renderLanguage() {
+    gallery.className = label('hg-ru','hg-en');
+    for (const option of territory.options) option.textContent = label(option.dataset.labelRu,option.dataset.labelEn);
+    for (const card of cards) {
+      const poster = card.querySelector('img');
+      poster.alt = label(poster.dataset.altRu,poster.dataset.altEn);
+      const button = card.querySelector('button');
+      button.dataset.initial = label('Открыть 3D','Open 3D') + ' · ' +
+        (Number(card.dataset.bytes) / 1e6).toLocaleString(label('ru-RU','en-GB'), {maximumFractionDigits:1}) + label(' МБ',' MB');
+      if (activeCard !== card) button.textContent = button.dataset.initial;
+      else {
+        const viewer = card.querySelector('model-viewer');
+        if (viewer) viewer.setAttribute('alt',poster.alt);
+        button.textContent = viewer?.loaded ? label('Вернуться к снимку','Show still image') : label('Отменить загрузку','Cancel loading');
+      }
+    }
+    applyFilter();
+  }
+  renderLanguage();
+  new MutationObserver(() => {
+    const next = document.documentElement.lang.toLowerCase().startsWith('en');
+    if (next !== english) {
+      english = next;
+      renderLanguage();
+    }
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   gallery.querySelector('.hg-controls').hidden = false;
-  applyFilter();
 })();
