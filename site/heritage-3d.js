@@ -6,7 +6,7 @@
   template.innerHTML = `<section id="tw-heritage-collection" class="hg-ru" aria-labelledby="hg-title">
 <style>
 #tw-heritage-collection{max-width:1120px;margin:32px auto;padding:clamp(14px,3vw,36px);box-sizing:border-box;background:#fbfaf7;color:#17212c;font:16px/1.55 Inter,system-ui,sans-serif}
-#tw-heritage-collection{scroll-margin-top:116px}
+#tw-heritage-collection,#tw-heritage-churu-baryshevo{scroll-margin-top:116px}
 #dgl-tw .wrap > #tw-heritage-collection{width:100%;min-width:0;max-width:none;margin:0;padding:16px;background:var(--card,#fff);border:1px solid var(--line,#deded7);border-radius:4px}
 #tw-heritage-collection *{box-sizing:border-box}
 #tw-heritage-collection.hg-ru [lang=en],#tw-heritage-collection.hg-en [lang=ru],#tw-heritage-collection [hidden]{display:none!important}
@@ -124,7 +124,7 @@
         <p class="hg-links"><a href="https://doi.org/10.5281/zenodo.10301434" target="_blank" rel="noopener noreferrer">Zenodo ↗</a> <a href="https://zenodo.org/api/records/10301434/files/ffe94b40b1db489696c9d49ad1dac232.glb/content" target="_blank" rel="noopener noreferrer"><span lang="ru">Скачать GLB</span><span lang="en">Download GLB</span></a></p>
       </div>
     </article>
-    <article data-zone="apa" data-id="10302649" data-file="6b85c20e8a0d4b4fa6fc699912aaabc3.glb" data-bytes="86958016">
+    <article id="tw-heritage-churu-baryshevo" tabindex="-1" data-zone="apa" data-id="10302649" data-file="6b85c20e8a0d4b4fa6fc699912aaabc3.glb" data-bytes="86958016">
       <div class="hg-media"><img loading="lazy" width="640" height="360" src="https://zenodo.org/api/records/10302649/files/thumb0.jpeg/content" alt="Чуру-Барышевское городище" data-alt-en="Churu-Baryshevo hillfort"></div>
       <div class="hg-caption">
         <p class="hg-district"><span lang="ru">Апастовский район</span><span lang="en">Apastovsky District</span></p>
@@ -158,6 +158,57 @@
     return link;
   }
   const linkSelector = 'a[href="#tw-heritage-collection"]';
+  const hillfort = gallery.querySelector('#tw-heritage-churu-baryshevo');
+
+  function revealLinkedHillfort() {
+    if (location.hash !== '#' + hillfort.id) return;
+    if (hillfort.hidden) {
+      territory.value = hillfort.dataset.zone;
+      applyFilter();
+    }
+    hillfort.scrollIntoView({block:'start'});
+    hillfort.focus({preventScroll:true});
+  }
+
+  function whenAvailable(parent, find, connect) {
+    const current = find();
+    if (current) { connect(current); return; }
+    const waiting = new MutationObserver(() => {
+      const node = find();
+      if (node) {
+        waiting.disconnect();
+        connect(node);
+      }
+    });
+    waiting.observe(parent, {childList:true, subtree:true});
+  }
+
+  function connectMapProfile() {
+    whenAvailable(document.body, () => document.getElementById('tw-republic-2026')?.shadowRoot, map => {
+      whenAvailable(map, () => map.getElementById('profile'), profile => {
+        function updateHillfort() {
+          const box = profile.querySelector('#record-detail');
+          if (!box?.querySelector('#start-hill')) return;
+          const language = map.querySelector('[data-republic-lang][aria-pressed="true"]')?.dataset.republicLang;
+          const en = language ? language === 'en' : document.documentElement.lang.startsWith('en');
+          const locationNote = document.createElement('p');
+          locationNote.textContent = en
+            ? 'The marker shows the village of Churu-Baryshevo in Apastovsky District.'
+            : 'Метка показывает село Чуру-Барышево в Апастовском районе.';
+          const link = document.createElement('a');
+          link.href = '#' + hillfort.id;
+          link.textContent = en ? 'Open the hillfort in the 3D gallery' : 'Открыть городище в 3D-галерее';
+          link.addEventListener('click', event => {
+            if (location.hash === link.hash && event.button === 0 && !event.ctrlKey &&
+                !event.metaKey && !event.shiftKey && !event.altKey) revealLinkedHillfort();
+          });
+          box.replaceChildren(locationNote, link);
+        }
+        updateHillfort();
+        new MutationObserver(updateHillfort).observe(profile, {childList:true, subtree:true});
+      });
+    });
+  }
 
   function connectToPage() {
     const layout = document.querySelector('#dgl-tw > .wrap');
@@ -171,13 +222,20 @@
     if (culture.nextElementSibling !== gallery) culture.after(gallery);
 
     function ensureMenuEntry() {
+      nav.querySelector('a[data-added-section="tw-heritage"][href="#tw-heritage"]')?.remove();
+      const mapLink = nav.querySelector('a[href="#tw-republic-2026"]');
+      if (mapLink) {
+        for (const [selector, title] of [['[data-ru]', 'Карта Татарстана · 45 МО'], ['[data-en]', 'Tatarstan map · 45 municipalities']]) {
+          const span = mapLink.querySelector(selector);
+          if (span && span.textContent !== title) span.textContent = title;
+        }
+      }
       if (nav.querySelector(linkSelector)) return;
       const cultureLink = nav.querySelector('a[href="#tw-culture"]');
       if (!cultureLink) return;
       const link = newGalleryLink();
       link.dataset.t = gallery.id;
-      const heritage = cultureLink.parentElement.querySelector('a[href="#tw-heritage"]');
-      (heritage || cultureLink).after(link);
+      cultureLink.after(link);
     }
     ensureMenuEntry();
     new MutationObserver(ensureMenuEntry).observe(nav, {childList:true, subtree:true});
@@ -186,11 +244,11 @@
       line.append(newGalleryLink());
       heading.after(line);
     }
-    if (location.hash === '#' + gallery.id) {
-      requestAnimationFrame(() => {
-        if (location.hash === '#' + gallery.id) gallery.scrollIntoView({block:'start'});
-      });
-    }
+    connectMapProfile();
+    requestAnimationFrame(() => {
+      if (location.hash === '#' + gallery.id) gallery.scrollIntoView({block:'start'});
+      else revealLinkedHillfort();
+    });
     return true;
   }
 
@@ -291,6 +349,8 @@
     applyFilter();
   }
   renderLanguage();
+  window.addEventListener('hashchange', revealLinkedHillfort);
+  revealLinkedHillfort();
   new MutationObserver(() => {
     const next = document.documentElement.lang.toLowerCase().startsWith('en');
     if (next !== english) {
