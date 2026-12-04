@@ -1,5 +1,28 @@
 # Культурный слой цифрового двойника
 
+## Археология в 3D
+
+Девять памятников в пяти районах Татарстана и один предмет из музея в Чебоксарах. Выберите объект, чтобы вращать модель и приближать детали. Рядом с каждой моделью приведены размер загрузки и ссылка на оригинал.
+
+| Район или место хранения | Объект | Интерактивная модель | Источник |
+|---|---|---|---|
+| Лаишевский | Именьковское городище | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10281415%2Ffiles%2F4029a45bb13b4a94bcad3264092627ea.glb%2Fcontent) · 74,1 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10281415) |
+| Лаишевский | Городище у села Ташкирмень | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10335838%2Ffiles%2F3cf5dcc970f24ab7b84ae8ba877b0851.glb%2Fcontent) · 20,2 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10335838) |
+| Лаишевский | Городище «Гремячий Ключ» | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10255798%2Ffiles%2Fd3f9f30b348f4614ba38aeeee762e885.glb%2Fcontent) · 21,4 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10255798) |
+| Зеленодольский | Луковское городище | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10240772%2Ffiles%2Fe3ef1f3753e84db29957abc6eae37f38.glb%2Fcontent) · 71,1 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10240772) |
+| Зеленодольский | Надгробие из Молвина | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10331514%2Ffiles%2Fda6dd9f25f934ec3875bc5e42a8d428c.glb%2Fcontent) · 7,1 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10331514) |
+| Рыбно-Слободский | Сорочьегорское городище | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10378276%2Ffiles%2F574268dcfe7d4a09962d4ff1cb00dbe1.glb%2Fcontent) · 45,2 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10378276) |
+| Спасский | Маклашеевское городище | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10221371%2Ffiles%2Fe6ccc8ec725f46ae93cdc18204e83318.glb%2Fcontent) · 69,5 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10221371) |
+| Спасский | Валы Танкеевского II городища | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10301434%2Ffiles%2Fffe94b40b1db489696c9d49ad1dac232.glb%2Fcontent) · 10,7 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10301434) |
+| Апастовский | Чуру-Барышевское городище | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10302649%2Ffiles%2F6b85c20e8a0d4b4fa6fc699912aaabc3.glb%2Fcontent) · 87,0 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10302649) |
+| Чебоксары, музей | Гуннский котёл | [Смотреть в 3D](https://gltf-viewer.donmccurdy.com/#model=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F10346855%2Ffiles%2F2ba291186b30455691ba74b16bd6f427.glb%2Fcontent) · 13,4 МБ | [Zenodo](https://doi.org/10.5281/zenodo.10346855) |
+
+Автор моделей — **uckah**. Архив Zenodo, коллекция Objaverse 1.0 / Sketchfab. [Лицензия CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Для надгробия из Молвина источники расходятся. Автор модели указывает XIV век. Татарский эпиграфический каталог датирует одноимённое надгробие 1528 годом. Совпадение объектов требует проверки. [Описание модели](https://doi.org/10.5281/zenodo.10331514) · [Эпиграфический каталог](https://tatarstones.ru/)
+
+[Вернуться к разделу «Культура» на карте двойника](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-culture)
+
 ## Статус данных
 
 Версия 0.3.6 · 30 ноября 2026 года. Культурная выборка на интерактивной карте расширена с 14 до 20 геоточек: 10 записей каталога Таткультресурсцентра, 4 точки ЮНЕСКО, 4 театра и 2 площадки филармоний. В наборе указаны тип, адрес, статус учреждения и доступность по источникам; физическое состояние зданий не обследовалось.
