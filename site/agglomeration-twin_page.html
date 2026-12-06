@@ -918,7 +918,7 @@ function drawCultureGroups(svg, visibleSet, bounds) {
     if(px!==group.x || py!==group.y) svg.append(svgEl('line',{x1:group.x,y1:group.y,x2:px,y2:py,stroke:'#306c66','stroke-width':scale*1.4,'pointer-events':'none'}));
     const pin=svgEl('g',{class:'culture-pin',tabindex:0,role:'button','aria-label':number+' · '+name+' · '+L('геоточек','points')+' '+sites.length,transform:'translate('+px+' '+py+')'});
     const title=svgEl('title'); title.textContent=pin.getAttribute('aria-label'); pin.append(title);
-    pin.append(svgEl('circle',{r:radius*1.45,fill:'transparent'}),svgEl('circle',{r:radius,class:'pin-ring',fill:isCulture?'#412037':'#09665f',stroke:'#fff','stroke-width':scale*1.9}));
+    pin.append(svgEl('circle',{r:radius*1.45,fill:'transparent'}),svgEl('circle',{r:radius,class:'pin-ring',fill:layer.startsWith('culture_')?'#412037':'#09665f',stroke:'#fff','stroke-width':scale*1.9}));
     const label=svgEl('text',{'text-anchor':'middle',y:scale*3.9,style:'fill:white;stroke:none;font:bold '+(scale*12)+'px system-ui;pointer-events:none'});label.textContent=number; pin.append(label);
     if(sites.length>1) {
       const badge=svgEl('circle',{cx:radius*.86,cy:-radius*.81,r:scale*5.8,fill:'#f9e2a4',stroke:'#fff','stroke-width':scale});
