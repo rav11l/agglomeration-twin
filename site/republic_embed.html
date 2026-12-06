@@ -103,12 +103,13 @@ function equalizePlan(){const base=computeModel(tau,Array(N).fill(0)),q=Array(N)
 function potential(i){return D.profiles.reduce((s,r,j)=>s+((i===j?10:Math.max(D.times[i][j],D.times[j][i])+penalty)<=threshold?r.employees:0),0)}
 function catchment(i){return D.profiles.reduce((s,r,j)=>s+((i===j?10:Math.max(D.times[i][j],D.times[j][i])+penalty)<=threshold?r.population:0),0)}
 const culturePalette=[[252,228,197],[248,181,143],[236,120,109],[189,70,107],[100,35,71]];
-function cultureAccessColor(v,min,max){
- const position=(max===min?0.5:(v-min)/(max-min))*(culturePalette.length-1);
- const start=Math.min(Math.floor(position),culturePalette.length-2);
- return 'rgb('+culturePalette[start].map((channel,i)=>Math.round(channel+(culturePalette[start+1][i]-channel)*(position-start))).join(',')+')';
+const distancePalette=[[241,199,191],[205,161,164],[170,128,141],[135,93,120],[104,65,94],[74,35,68]];
+function cultureAccessColor(v,min,max,palette=culturePalette){
+ const position=(max===min?0.5:(v-min)/(max-min))*(palette.length-1);
+ const start=Math.min(Math.floor(position),palette.length-2);
+ return 'rgb('+palette[start].map((channel,i)=>Math.round(channel+(palette[start+1][i]-channel)*(position-start))).join(',')+')';
 }
-function color(v,min,max){if(layer==='culture_access')return cultureAccessColor(v,min,max);const q=max===min?.5:(v-min)/(max-min),a=[230,233,238],b=[20,34,51];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*q)).join(',')})`}
+function color(v,min,max){if(layer==='culture_distance')return cultureAccessColor(v,min,max,distancePalette);if(layer==='culture_access')return cultureAccessColor(v,min,max);const q=max===min?.5:(v-min)/(max-min),a=[230,233,238],b=[20,34,51];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*q)).join(',')})`}
 function svgEl(tag,attrs={}){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e}
 const cultureGroups = [...new Set(CULTURE_SITES.map(site => site.muni))].sort().map((slug, i) => {
   const sites = CULTURE_SITES.filter(site => site.muni === slug);
@@ -166,7 +167,7 @@ function drawCultureGroups(svg, visibleSet, bounds) {
     if(px!==group.x || py!==group.y) svg.append(svgEl('line',{x1:group.x,y1:group.y,x2:px,y2:py,stroke:'#306c66','stroke-width':scale*1.4,'pointer-events':'none'}));
     const pin=svgEl('g',{class:'culture-pin',tabindex:0,role:'button','aria-label':number+' · '+name+' · '+L('геоточек','points')+' '+sites.length,transform:'translate('+px+' '+py+')'});
     const title=svgEl('title'); title.textContent=pin.getAttribute('aria-label'); pin.append(title);
-    pin.append(svgEl('circle',{r:radius*1.45,fill:'transparent'}),svgEl('circle',{r:radius,class:'pin-ring',fill:layer==='culture_access'?'#412037':'#09665f',stroke:'#fff','stroke-width':scale*1.9}));
+    pin.append(svgEl('circle',{r:radius*1.45,fill:'transparent'}),svgEl('circle',{r:radius,class:'pin-ring',fill:isCulture?'#412037':'#09665f',stroke:'#fff','stroke-width':scale*1.9}));
     const label=svgEl('text',{'text-anchor':'middle',y:scale*3.9,style:'fill:white;stroke:none;font:bold '+(scale*12)+'px system-ui;pointer-events:none'});label.textContent=number; pin.append(label);
     if(sites.length>1) {
       const badge=svgEl('circle',{cx:radius*.86,cy:-radius*.81,r:scale*5.8,fill:'#f9e2a4',stroke:'#fff','stroke-width':scale});
@@ -184,7 +185,7 @@ function drawMap(){const visible=visibleIndices(),set=new Set(visible),l=LAYERS.
  drawCultureGroups(svg,set,{x,y,w,h});
  $('map-subtitle').textContent=l.date;$('legend-min').textContent=fmt(lo,layer==='ratio'?1:0);$('legend-max').textContent=fmt(hi,layer==='ratio'?1:0);const accessLayer=layer==='culture_access';
  $('legend-unit').textContent=accessLayer?L('Население в пределах '+threshold+' минут на машине','Population within '+threshold+' minutes by car'):l.unit;
- $('legend-min').parentElement.querySelector('.gradient').style.background=accessLayer?'linear-gradient(90deg,'+culturePalette.map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')':'';$('visible-count').textContent=visible.length+' из 45 МО';$('focus-map').textContent=focusMap?'Показать весь выбранный охват':'Приблизить выбранный район';$('map-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===layer)));$('overlay-legend').innerHTML='<span class=overlay-key><i class="overlay-line kazan"></i>'+L('Казанская','Kazan agglomeration')+'</span><span class=overlay-key><i class="overlay-line kama"></i>'+L('Камская','Kama agglomeration')+'</span><span class=overlay-key><i class="overlay-line almet"></i>'+L('Альметьевская','Almetyevsk agglomeration')+'</span>';
+ $('legend-min').parentElement.querySelector('.gradient').style.background=isCulture?'linear-gradient(90deg,'+(accessLayer?culturePalette:distancePalette).map(rgb=>'rgb('+rgb.join(',')+')').join(',')+')':'';$('visible-count').textContent=visible.length+' из 45 МО';$('focus-map').textContent=focusMap?'Показать весь выбранный охват':'Приблизить выбранный район';$('map-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===layer)));$('overlay-legend').innerHTML='<span class=overlay-key><i class="overlay-line kazan"></i>'+L('Казанская','Kazan agglomeration')+'</span><span class=overlay-key><i class="overlay-line kama"></i>'+L('Камская','Kama agglomeration')+'</span><span class=overlay-key><i class="overlay-line almet"></i>'+L('Альметьевская','Almetyevsk agglomeration')+'</span>';
  $('threshold-name').textContent=isCulture?L('Порог времени до объекта','Drive-time threshold'):L('Порог доступности','Accessibility threshold');
  $('threshold-help').textContent=isCulture?L('Одностороннее время на машине от центров МО до муниципалитета объекта. Внутри МО — условная база 10 минут.','One-way driving time between municipality centres. Within a municipality the model uses a 10-minute base.'):L('В обоих направлениях на машине между центрами МО.','Driving time between municipality centres in both directions.');
  $('map-foot').innerHTML=isCulture?L('Номер связывает метку с каталогом ниже. Малый светлый кружок показывает число геоточек в группе. Нажмите на номер, чтобы увидеть площадки, адреса и источники.','Numbers match the directory below. A small pale badge counts points in a group. Select a number to see venues, addresses and sources.'):'© участники OpenStreetMap · ODbL. Районы и городские округа показаны раздельно. Для маленького контура используйте список справа.';}
