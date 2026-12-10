@@ -1,0 +1,49 @@
+
+<style>
+#tw-access {--a-ink:#19232b;--a-muted:#44565b;--a-line:#d6e1dd;scroll-margin-top:90px;color:var(--a-ink)}
+#tw-access .a-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+#tw-access label {display:flex;flex-direction:column;gap:5px;font-weight:600;min-width:0}
+#tw-access :is(input,select,button) {box-sizing:border-box;max-width:100%;min-height:42px;font:inherit;padding:7px 9px;border:1px solid #809793;border-radius:7px;background:#fff;color:inherit}
+#tw-access .a-check {display:flex;flex-direction:row;align-items:center;gap:8px;margin-block:12px}
+#tw-access .a-check input {min-height:0}
+#tw-access .a-output {margin-block:14px;padding:12px 15px;background:#edf5f2;border-radius:8px}
+#tw-access .a-scroll {overflow-x:auto}
+#tw-access table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#tw-access th,#tw-access td {padding:7px 9px;text-align:left;border-bottom:1px solid var(--a-line);vertical-align:top}
+#tw-access details {margin-block:12px}
+#tw-access summary {cursor:pointer;font-weight:600}
+#tw-access .a-note {color:var(--a-muted);font-size:.9em}
+#tw-access [hidden]{display:none!important}
+</style>
+<section id="tw-access" class="panel">
+<h2 data-a="title">Транспорт и потоки</h2>
+<p data-a="intro"></p>
+<h3 data-a="round"></h3>
+<form id="ta-trip">
+<div class="a-grid">
+<label><span data-a="from"></span><select id="ta-from"></select></label>
+<label><span data-a="to"></span><select id="ta-to"></select></label>
+<label><span data-a="start"></span><input id="ta-start" type="time" value="05:50" required></label>
+<label><span data-a="deadline"></span><input id="ta-deadline" type="time" value="09:00" required></label>
+<label><span data-a="return"></span><input id="ta-return" type="time" value="13:00" required></label>
+<label><span data-a="stay"></span><input id="ta-stay" type="number" min="0" max="720" value="60" required></label>
+<label><span data-a="mode"></span><select id="ta-mode"><option value="all" data-a="all"></option><option value="rail" data-a="rail"></option><option value="bus" data-a="bus"></option></select></label>
+</div>
+<label class="a-check"><input id="ta-estimates" type="checkbox" checked><span data-a="estimates"></span></label>
+<button type="submit" data-a="calculate"></button>
+</form>
+<div class="a-output" id="ta-trip-result" aria-live="polite"></div>
+<p class="a-note" data-a="method"></p>
+<details><summary data-a="busBoard"></summary><div class="a-scroll" id="ta-board"></div></details>
+<p class="a-note" id="ta-sources"></p>
+<h3 data-a="flowTitle"></h3>
+<p data-a="flowIntro"></p>
+<label><span data-a="load"></span><input id="ta-file" type="file" accept=".json,application/json"></label>
+<p class="a-note" id="ta-import-status" role="status"></p>
+<details><summary data-a="schemaTitle"></summary><p class="a-note" data-a="schemaText"></p><pre id="ta-schema" class="a-scroll"></pre></details>
+<div class="a-grid">
+<label><span data-a="from"></span><select id="ta-flow-from"></select></label>
+<label><span data-a="to"></span><select id="ta-flow-to"></select></label>
+</div>
+<div class="a-output" id="ta-flow-result" aria-live="polite"></div>
+</section>

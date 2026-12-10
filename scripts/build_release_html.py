@@ -3,6 +3,7 @@ import gzip
 import json
 import re
 from pathlib import Path
+from build_accessibility import insert, module_html
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -11,6 +12,8 @@ def build_offline():
     site = ROOT / 'site'
     version = json.loads((ROOT / 'release_manifest.json').read_text(encoding='utf-8'))['version']
     page = (site / 'agglomeration-twin_page.html').read_text(encoding='utf-8')
+    if '<!-- twin-accessibility:start -->' in page:
+        page = insert(page, module_html())
     module = (site / 'republic_embed.html').read_text(encoding='utf-8').strip()
     if page.count(module) != 1:
         raise ValueError('The site snapshot must include the current map exactly once.')
