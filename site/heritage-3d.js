@@ -6,7 +6,7 @@
   template.innerHTML = `<section id="tw-heritage-collection" class="hg-ru" aria-labelledby="hg-title">
 <style>
 #tw-heritage-collection{max-width:1120px;margin:32px auto;padding:clamp(14px,3vw,36px);box-sizing:border-box;background:#fbfaf7;color:#17212c;font:16px/1.55 Inter,system-ui,sans-serif}
-#tw-heritage-collection,#tw-heritage-churu-baryshevo{scroll-margin-top:116px}
+#tw-heritage-collection,#tw-heritage-churu-baryshevo,#tw-heritage-isakovskoe{scroll-margin-top:116px}
 #dgl-tw .wrap > #tw-heritage-collection{width:100%;min-width:0;max-width:none;margin:0;padding:16px;background:var(--card,#fff);border:1px solid var(--line,#deded7);border-radius:4px}
 #tw-heritage-collection *{box-sizing:border-box}
 #tw-heritage-collection.hg-ru [lang=en],#tw-heritage-collection.hg-en [lang=ru],#tw-heritage-collection [hidden]{display:none!important}
@@ -29,7 +29,7 @@
 #tw-heritage-collection :focus-visible{outline:3px solid #557e9b;outline-offset:2px}
 </style>
   <h2 id="hg-title"><span lang="ru">Археология в 3D</span><span lang="en">Archaeology in 3D</span></h2>
-  <p><span lang="ru">Девять памятников в пяти районах Татарстана и один музейный предмет в Чебоксарах. Выберите район, чтобы рассмотреть рельеф укреплений или детали предмета.</span><span lang="en">Explore nine sites and monuments in five districts of Tatarstan and one museum object in Cheboksary. Select a location to examine earthworks or the surface of an artefact.</span></p>
+  <p><span lang="ru">Десять памятников в пяти районах Татарстана и один музейный предмет в Чебоксарах. Выберите район, чтобы рассмотреть рельеф укреплений или детали предмета.</span><span lang="en">Explore ten sites and monuments in five districts of Tatarstan and one museum object in Cheboksary. Select a location to examine earthworks or the surface of an artefact.</span></p>
   <div class="hg-controls" hidden>
     <label for="hg-territory"><span lang="ru">Территория</span><span lang="en">Location</span></label>
     <select id="hg-territory">
@@ -94,6 +94,17 @@
         <p class="hg-links"><a href="https://doi.org/10.5281/zenodo.10331514" target="_blank" rel="noopener noreferrer">Zenodo ↗</a> <a href="https://zenodo.org/api/records/10331514/files/da6dd9f25f934ec3875bc5e42a8d428c.glb/content" target="_blank" rel="noopener noreferrer"><span lang="ru">Скачать GLB</span><span lang="en">Download GLB</span></a> <a href="https://tatarstones.ru/" target="_blank" rel="noopener noreferrer"><span lang="ru">Каталог надгробий</span><span lang="en">Gravestones catalogue</span></a></p>
       </div>
     </article>
+    <article id="tw-heritage-isakovskoe" tabindex="-1" data-zone="zel" data-id="10380350" data-file="efe0c4c33cc74ca2a36d644c4934f102.glb" data-bytes="10700000">
+      <div class="hg-media"><img loading="lazy" width="640" height="360" src="https://zenodo.org/api/records/10380350/files/thumb0.jpeg/content" alt="Исаковское городище" data-alt-en="Isakovskoe hillfort"></div>
+      <div class="hg-caption">
+        <p class="hg-district"><span lang="ru">Зеленодольский район</span><span lang="en">Zelenodolsky District</span></p>
+        <h3><span lang="ru">Исаковское городище</span><span lang="en">Isakovskoe hillfort</span></h3>
+        <p><span lang="ru">Городище на высоком мысу над Свиягой. Археологи описали вал и ров с северной стороны, а также культурные слои разных эпох, в том числе бронзового и раннего железного веков.</span><span lang="en">A hillfort on a high promontory above the Sviyaga River. Archaeologists recorded a rampart and ditch on its northern side and deposits from several periods, including the Bronze Age and Early Iron Age.</span></p>
+        <button type="button" class="hg-view" hidden><span lang="ru">Открыть 3D</span><span lang="en">Open 3D</span> · 10.7 MB</button>
+        <p class="hg-links"><a href="https://doi.org/10.5281/zenodo.10380350" target="_blank" rel="noopener noreferrer">Zenodo ↗</a> <a href="https://zenodo.org/api/records/10380350/files/efe0c4c33cc74ca2a36d644c4934f102.glb/content" target="_blank" rel="noopener noreferrer"><span lang="ru">Скачать GLB</span><span lang="en">Download GLB</span></a> <a href="https://okn.tatarstan.ru/file/pub/pub_5027771.pdf#page=26" target="_blank" rel="noopener noreferrer"><span lang="ru">Описание памятника</span><span lang="en">Site description</span></a></p>
+        <p class="hg-district"><span lang="ru">Модель и снимок: stranagorodov2020, проект «Страна городов», 2021.</span><span lang="en">Model and image: stranagorodov2020, The Country of Rich Cities project, 2021.</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+      </div>
+    </article>
     <article data-zone="ryb" data-id="10378276" data-file="574268dcfe7d4a09962d4ff1cb00dbe1.glb" data-bytes="45173640">
       <div class="hg-media"><img loading="lazy" width="640" height="360" src="https://zenodo.org/api/records/10378276/files/thumb0.jpeg/content" alt="Сорочьегорское городище" data-alt-en="Sorochyi Gory hillfort"></div>
       <div class="hg-caption">
@@ -145,7 +156,7 @@
       </div>
     </article>
   </div>
-  <p class="hg-byline"><span lang="ru">Модели и изображения — uckah. Архив Zenodo, коллекция Objaverse 1.0 / Sketchfab.</span><span lang="en">Models and images by uckah. Zenodo archive, Objaverse 1.0 / Sketchfab collection.</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+  <p class="hg-byline"><span lang="ru">Модели и изображения: uckah и stranagorodov2020. Архив Zenodo, коллекция Objaverse 1.0 / Sketchfab.</span><span lang="en">Models and images by uckah and stranagorodov2020. Zenodo archive, Objaverse 1.0 / Sketchfab collection.</span> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
 </section>`;
   const gallery = template.content.firstElementChild;
   mount.replaceWith(gallery);
@@ -161,13 +172,14 @@
   const hillfort = gallery.querySelector('#tw-heritage-churu-baryshevo');
 
   function revealLinkedHillfort() {
-    if (location.hash !== '#' + hillfort.id) return;
-    if (hillfort.hidden) {
-      territory.value = hillfort.dataset.zone;
+    const linkedSite = cards.find(card => card.id && location.hash === '#' + card.id);
+    if (!linkedSite) return;
+    if (linkedSite.hidden) {
+      territory.value = linkedSite.dataset.zone;
       applyFilter();
     }
-    hillfort.scrollIntoView({block:'start'});
-    hillfort.focus({preventScroll:true});
+    linkedSite.scrollIntoView({block:'start'});
+    linkedSite.focus({preventScroll:true});
   }
 
   function whenAvailable(parent, find, connect) {
