@@ -1,0 +1,148 @@
+<style>
+  #tw-bkk-scenarios{--bkk-blue:#173e78;--bkk-line:#dfd9d0;--bkk-paper:#fbfaf7;max-width:1080px;margin:30px auto;padding:22px 18px;box-sizing:border-box;background:var(--bkk-paper);color:#202832;font:15px/1.55 Inter,system-ui,sans-serif;scroll-margin-top:90px}
+  #tw-bkk-scenarios [hidden]{display:none!important}
+  #tw-bkk-scenarios h2{margin:0 0 12px;color:var(--bkk-blue);font:600 clamp(25px,4vw,38px)/1.15 "Source Serif 4",Georgia,serif}
+  #tw-bkk-scenarios p{margin:8px 0}
+  #tw-bkk-scenarios .bkk-scroll{overflow-x:auto;margin:16px 0}
+  #tw-bkk-scenarios table{width:100%;min-width:725px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  #tw-bkk-scenarios td,#tw-bkk-scenarios th{padding:9px 8px;text-align:left;border-bottom:1px solid var(--bkk-line);vertical-align:top}
+  #tw-bkk-scenarios th{color:var(--bkk-blue)}#tw-bkk-scenarios td{white-space:nowrap}
+  #tw-bkk-scenarios details{border-top:1px solid var(--bkk-line);padding:10px 0;margin-top:8px}
+  #tw-bkk-scenarios summary{cursor:pointer;color:var(--bkk-blue);font-weight:600}
+  #tw-bkk-scenarios a{color:var(--bkk-blue);text-decoration:underline;text-underline-offset:.14em}
+  #tw-bkk-scenarios .bkk-links,#tw-bkk-scenarios .bkk-controls{display:flex;flex-wrap:wrap;gap:10px 16px}
+  #tw-bkk-scenarios .bkk-controls label{display:grid;gap:4px;font-weight:600}
+  #tw-bkk-scenarios .bkk-controls input{box-sizing:border-box;width:125px;border:1px solid #7d8a9c;border-radius:4px;padding:6px;background:#fff;color:#202832;font:inherit}
+  #tw-bkk-scenarios .bkk-controls input:focus-visible,#tw-bkk-scenarios :focus-visible{outline:2px solid var(--bkk-blue);outline-offset:3px}
+</style>
+<section id="tw-bkk-scenarios" aria-labelledby="bkk-heading-ru">
+  <div data-bkk-language="ru" lang="ru">
+    <h2 id="bkk-heading-ru">Большое Казанское кольцо через Волгу</h2>
+    <p>Сравниваем усиление переправы с одним мостом от Тихорецкой и с двумя мостами через район Юдино. В 2030 году по условному графику действует только улучшенная переправа. Мосты начинают работать в 2036 и 2042 годах, полный эффект наступает на третий год после начала каждого этапа, считая год запуска.</p>
+    <p id="bkk-units-ru">Млрд ₽ в ценах 2024 года. В стоимости показаны нижняя, центральная и верхняя оценки. В скобках — чувствительность годового ВРП к времени поездки и туристическому спросу. Накопленный прирост складывается с 2028 года без дисконтирования.</p>
+    <div class="bkk-scroll" role="region" aria-labelledby="bkk-heading-ru" tabindex="0">
+      <table aria-describedby="bkk-units-ru">
+        <thead><tr><th scope="col">Сценарий</th><th scope="col">Капитальные затраты</th><th scope="col">За 2030 год</th><th scope="col">Накоплено к 2030</th><th scope="col">За 2050 год</th><th scope="col">Накоплено к 2050</th></tr></thead>
+        <tbody><tr><th scope="row">Переправа и автобусы к причалам</th><td>0,8 / 1,4 / 2,0</td><td>0,042</td><td>0,084</td><td>0,06 (0,02–0,21)</td><td>1,1</td></tr>
+<tr><th scope="row">Мост с Тихорецкой и подходы</th><td>67 / 93 / 118</td><td>0,042</td><td>0,084</td><td>1,16 (0,82–1,81)</td><td>14,7</td></tr>
+<tr><th scope="row">Два моста и правобережная связка</th><td>98 / 140 / 182</td><td>0,042</td><td>0,084</td><td>1,38 (0,92–2,29)</td><td>16,3</td></tr></tbody>
+      </table>
+    </div>
+    <p>В сценарии двух мостов прибавка за 2050 год включает 230 млн ₽ в обрабатывающих производствах, 81 млн ₽ в транспорте и хранении и 241 млн ₽ ВДС от нового туристического спроса. Если оба моста запустить на пять лет позже, накопленный результат к 2050 году снижается с 16,3 до 10,9 млрд ₽.</p>
+    <details>
+      <summary>Трассировки, исходные данные и границы расчёта</summary>
+      <p>На форуме 11 декабря 2026 года обсуждались три трассировки основного перехода: 6,54, 6,56 и 6,95 км. Для второго перехода у Юдино в публикации указано 2,6 км. Проект двух мостов обсуждался уже в октябре 2025 года. Статья также приводит ориентир по доле общественного транспорта к 2050 году: рост с 30% до 45%.</p>
+      <p>Двойник использует 45 муниципалитетов и автомобильное время между центрами. Центральные сокращения — с 58 до 35 минут для Казани и Верхнего Услона и с 52 до 38 минут для Зеленодольска и Верхнего Услона. Новое время, капитальные затраты и даты запуска заданы сценарно. Для оценки разгрузки улиц, потока по мостам и влияния Юго-Западной хорды нужна городская модель поездок. Прибавку по БКК следует пересчитывать в общей транспортной матрице перед включением в республиканский итог.</p>
+      <p>Для затрат применены 8–12 млрд ₽ за км перехода и 2,5–4 млрд ₽ за км подходов. Протяжённость сооружений и подходов условно разделена. Если картография покажет их пересечение, длины нужно уточнить до пересчёта стоимости.</p>
+    </details>
+    <details>
+      <summary>Цена проезда и выручка</summary>
+      <p>В статье указаны 848 и 1 151 автомобиль в час без расшифровки периодов, направлений и вариантов трассы. Для расчёта ниже задано 12 000 оплаченных проездов в сутки. Это допущение для проверки тарифа.</p>
+      <div class="bkk-controls">
+        <label>Проездов в сутки <input type="number" data-bkk-crossings min="1" max="200000" step="1" value="12000"></label>
+        <label>Плата за проезд, ₽ <input type="number" data-bkk-toll min="0" max="10000" step="1" value="200"></label>
+      </div>
+      <p data-bkk-finance aria-live="polite">Валовая выручка 0,876 млрд ₽ в год. Экономия времени при 23 минутах на поездку — 1,679 млн автомобиле-часов, или 1,007 млрд ₽ в год при 600 ₽ за автомобиле-час.</p>
+      <p>Первый мост требует около 8,17 млрд ₽ в год для покрытия капитальных затрат за 24 года при реальной ставке 5% и ежегодном содержании 1,5% от стоимости. При плате 200 ₽ экономия для пользователя уменьшается на эквивалент 20 минут. В проверке без туристического вклада годовой прирост ВДС от доступности в 2050 году снижается с 1,03 до 0,12 млрд ₽. Выручка, стоимость времени и ВРП представлены раздельно. Расчёт тарифа держит поток фиксированным.</p>
+      <p>Статья 37 закона № 257‑ФЗ требует бесплатный альтернативный проезд. Ограничение его длины допускает исключение, если более половины платного участка составляют мосты, тоннели и путепроводы. <a href="https://zakonbaza.com/fz-257-2007/st-37/">Статья 37</a></p>
+    </details>
+    <p class="bkk-links"><a href="https://realnoevremya.ru/articles/412638-kolco-zamknut-cherez-volgu-kak-kazan-perepishet-sudbu-bolshogo-kolca">Материал форума</a><a href="https://github.com/rav11l/agglomeration-twin/blob/main/BKK_SCENARIOS.md">Методика и проверка источников</a><a href="https://raw.githubusercontent.com/rav11l/agglomeration-twin/main/outputs/bkk-scenarios.json">Результаты по годам · JSON</a></p>
+  </div>
+  <div data-bkk-language="en" lang="en" hidden>
+    <h2 id="bkk-heading-en">Kazan Ring across the Volga</h2>
+    <p>Three options cover a better ferry service, one bridge from Tikhoretskaya Street, and a two-bridge ring via Yudino. Under the assumed timetable, the ferry option is the only improvement operating in 2030. The bridges open in 2036 and 2042 and reach their full effect in their third year.</p>
+    <p id="bkk-units-en">RUB billion at 2024 prices. Capital costs show low, central and high estimates. Parentheses show the sensitivity of annual GRP to journey times and tourism demand. Cumulative gains sum annual gains from 2028 without discounting.</p>
+    <div class="bkk-scroll" role="region" aria-labelledby="bkk-heading-en" tabindex="0">
+      <table aria-describedby="bkk-units-en">
+        <thead><tr><th scope="col">Option</th><th scope="col">Capital cost</th><th scope="col">2030 annual gain</th><th scope="col">By 2030</th><th scope="col">2050 annual gain</th><th scope="col">By 2050</th></tr></thead>
+        <tbody><tr><th scope="row">Ferry and feeder buses</th><td>0.8 / 1.4 / 2.0</td><td>0.042</td><td>0.084</td><td>0.06 (0.02–0.21)</td><td>1.1</td></tr>
+<tr><th scope="row">Tikhoretskaya bridge and approaches</th><td>67 / 93 / 118</td><td>0.042</td><td>0.084</td><td>1.16 (0.82–1.81)</td><td>14.7</td></tr>
+<tr><th scope="row">Two bridges and the right-bank link</th><td>98 / 140 / 182</td><td>0.042</td><td>0.084</td><td>1.38 (0.92–2.29)</td><td>16.3</td></tr></tbody>
+      </table>
+    </div>
+    <p>The two-bridge option adds RUB 230 million in manufacturing, RUB 81 million in transport and storage, and RUB 241 million in value added from new visitor demand in 2050. A five-year delay to both bridges brings the cumulative gain by 2050 from RUB 16.3 billion to RUB 10.9 billion.</p>
+    <details>
+      <summary>Alignments, inputs and model coverage</summary>
+      <p>The 11 December 2026 forum report describes three main crossing alignments of 6.54, 6.56 and 6.95 km and a second 2.6 km crossing at Yudino. The two bridges were discussed in October 2025. The report also cites a target to raise public transport's share of journeys from 30% to 45% by 2050.</p>
+      <p>The twin models journey times between the centres of 45 municipalities. Central times fall from 58 to 35 minutes between Kazan and Verkhny Uslon and from 52 to 38 minutes between Zelenodolsk and Verkhny Uslon. The times, capital costs and openings are assumptions. City-level data are needed to estimate street congestion, bridge volumes and the separate Southwest Chord. Recompute the ring alongside the other network projects before including it in the republic-wide gain.</p>
+      <p>Cost assumptions are RUB 8–12 billion per km of crossing and RUB 2.5–4 billion per km of approaches. Crossings and approaches have separate assumed lengths. Detailed alignments are needed to identify any overlap before updating the cost.</p>
+    </details>
+    <details>
+      <summary>Toll and gross revenue</summary>
+      <p>The report quotes 848 and 1,151 vehicles an hour without specifying directions, periods or road options. The calculation below assumes 12,000 paid crossings a day for a tariff illustration.</p>
+      <div class="bkk-controls">
+        <label>Paid crossings per day <input type="number" data-bkk-crossings min="1" max="200000" step="1" value="12000"></label>
+        <label>Toll, RUB <input type="number" data-bkk-toll min="0" max="10000" step="1" value="200"></label>
+      </div>
+      <p data-bkk-finance aria-live="polite">Gross revenue is RUB 0.876 billion per year. Saving 23 minutes per crossing gives 1.679 million vehicle-hours, or RUB 1.007 billion per year at RUB 600 per vehicle-hour.</p>
+      <p>The first bridge would require about RUB 8.17 billion a year to cover capital costs over 24 years at a 5% real rate and annual maintenance equal to 1.5% of capital cost. The RUB 200 toll cuts the effective time gain by the equivalent of 20 minutes. In the accessibility-only check, the 2050 GVA gain falls from RUB 1.03 billion to RUB 0.12 billion. Revenue, time value and GRP are separate measures. The toll illustration holds traffic constant.</p>
+      <p>Article 37 of Federal Law No. 257-FZ requires a free alternative route. An exception to its maximum length applies if more than half of the tolled section consists of bridges, tunnels and overpasses. <a href="https://zakonbaza.com/fz-257-2007/st-37/">Article 37</a></p>
+    </details>
+    <p class="bkk-links"><a href="https://realnoevremya.ru/articles/412638-kolco-zamknut-cherez-volgu-kak-kazan-perepishet-sudbu-bolshogo-kolca">Forum report</a><a href="https://github.com/rav11l/agglomeration-twin/blob/main/BKK_SCENARIOS.md">Method and evidence check</a><a href="https://raw.githubusercontent.com/rav11l/agglomeration-twin/main/outputs/bkk-scenarios.json">Annual results · JSON</a></p>
+  </div>
+</section>
+<script>
+  (() => {
+    "use strict";
+    const finance = {"daily_crossings":12000,"toll_rub":200,"vehicle_hour_rub":600,"years_of_operation":24,"real_discount_rate":0.05,"annual_maintenance_share":0.015,"equivalent_hours_per_day":[10,14],"conditional_daily_range":[8480,16114],"saved_minutes":23.0,"time_saved_hours":1679000.0,"time_value_billion":1.0074,"gross_toll_billion":0.876,"annual_cost_billion":8.169782130300964,"implied_toll_at_fixed_volume":1865.2470617125489,"effective_toll_minutes":20.0,"one_bridge_accessibility_gva_2050_free":1.0274182498441704,"one_bridge_accessibility_gva_2050_at_toll":0.11768938603072657};
+    function mount() {
+      const section = document.getElementById("tw-bkk-scenarios");
+      const host = document.getElementById("dgl-tw");
+      const nav = document.getElementById("tw-nav");
+      if (!section || section.dataset.mounted) return;
+      section.dataset.mounted = "true";
+      const transportLink = nav?.querySelector('a[href="#tw-connectivity-forecast"]');
+      const menuLink = document.createElement("a");
+      menuLink.href = "#tw-bkk-scenarios";
+      menuLink.dataset.t = "tw-bkk-scenarios";
+      transportLink?.after(menuLink);
+
+      function place() {
+        const predecessor = document.getElementById("tw-connectivity-horizons");
+        if (!predecessor || predecessor.nextElementSibling === section) return;
+        predecessor.after(section);
+        if (location.hash === "#tw-bkk-scenarios") section.scrollIntoView({block:"start"});
+      }
+      function translate() {
+        const language = (host?.dataset.lang || new URLSearchParams(location.search).get("lang")) === "en" ? "en" : "ru";
+        section.querySelectorAll("[data-bkk-language]").forEach(group => {
+          group.hidden = group.dataset.bkkLanguage !== language;
+        });
+        section.setAttribute("aria-labelledby", "bkk-heading-" + language);
+        menuLink.textContent = language === "en" ? "Kazan Ring bridges" : "Мосты БКК через Волгу";
+      }
+      for (const group of section.querySelectorAll("[data-bkk-language]")) {
+        const english = group.dataset.bkkLanguage === "en";
+        const crossings = group.querySelector("[data-bkk-crossings]");
+        const toll = group.querySelector("[data-bkk-toll]");
+        const output = group.querySelector("[data-bkk-finance]");
+        const fmt = new Intl.NumberFormat(english ? "en-GB" : "ru-RU", {maximumFractionDigits:3});
+        const number = value => fmt.format(value);
+        group.addEventListener("input", () => {
+          if (!crossings.value || !toll.value || !crossings.validity.valid || !toll.validity.valid) {
+            output.textContent = english ? "Enter a traffic level and toll within the displayed limits."
+              : "Укажите поток от 1 до 200 000 в сутки и плату от 0 до 10 000 ₽.";
+            return;
+          }
+          const flow = crossings.valueAsNumber;
+          const fee = toll.valueAsNumber;
+          const hours = flow * 365 * finance.saved_minutes / 60;
+          const revenue = number(flow * 365 * fee / 1e9);
+          const millionHours = number(hours / 1e6);
+          const value = number(hours * finance.vehicle_hour_rub / 1e9);
+          output.textContent = english
+            ? "Gross revenue is RUB " + revenue + " billion a year. Time savings are " + millionHours +
+              " million vehicle-hours, worth RUB " + value + " billion a year."
+            : "Валовая выручка — " + revenue + " млрд ₽ в год. Экономия — " + millionHours +
+              " млн автомобиле-часов, или " + value + " млрд ₽ за год.";
+        });
+      }
+      translate();
+      place();
+      if (host) new MutationObserver(translate).observe(host, {attributes:true, attributeFilter:["data-lang"]});
+      if (!document.getElementById("tw-connectivity-horizons")) window.addEventListener("load", place, {once:true});
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once:true});
+    else mount();
+  })();
+</script>
