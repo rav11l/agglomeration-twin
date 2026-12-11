@@ -179,6 +179,18 @@ def render(data):
                "Two bridges and the right-bank link")
     }
     groups = data["results"]
+    cumulative = {case: groups["central"][case]["years"]["2050"]["cumulative"] for case in CASES}
+    costs = {case: data["costs"][case][1] for case in CASES}
+    conclusion = {
+        "FERRY_GAIN": (cumulative["ferry"], 1),
+        "FERRY_COST": (costs["ferry"], 1),
+        "ONE_GAIN": (cumulative["one_bridge"], 1),
+        "ONE_COST": (costs["one_bridge"], 1),
+        "TWO_GAIN": (cumulative["two_bridges"], 1),
+        "TWO_COST": (costs["two_bridges"], 1),
+        "EXTRA_GAIN": (cumulative["two_bridges"] - cumulative["one_bridge"], 2),
+        "EXTRA_COST": (costs["two_bridges"] - costs["one_bridge"], 0)
+    }
     markup = (ROOT / "site/bkk-scenarios.template.html").read_text(encoding="utf-8")
     for language, names in cases.items():
         def number(value, places=2):
@@ -202,6 +214,11 @@ def render(data):
         if markup.count(marker) != 1:
             raise ValueError(f"Missing or repeated template marker {marker}")
         markup = markup.replace(marker, "\n".join(rows))
+        for key, (value, digits) in conclusion.items():
+            marker = f"__{key}_{language.upper()}__"
+            if markup.count(marker) != 1:
+                raise ValueError(f"Missing or repeated template marker {marker}")
+            markup = markup.replace(marker, number(value, digits))
     raw = json.dumps(data["finance"], ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     if markup.count("__FINANCE_DATA__") != 1:
         raise ValueError("Missing or repeated finance data marker")
