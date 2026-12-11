@@ -1,3 +1,7 @@
+# 0.4.1 — 2026-12-11
+
+Adds real GRP gains in 2030 and 2050 and cumulative gains from 2027. Includes regional growth inputs, a UK TAG sensitivity check, separate 2027 price comparisons and a countryside map of ten sites. See [the horizon method](CONNECTIVITY_HORIZONS.md).
+
 # 0.4.0 — 2026-12-11
 
 Adds a bilingual transport and output scenario module for 45 municipalities, sectoral gross value added, a reproducible comparison of 31 DEL Macro inflation paths and a map of eight countryside destinations. See [the method and inputs](CONNECTIVITY_FORECAST.md).

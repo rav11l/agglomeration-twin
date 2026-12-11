@@ -1,0 +1,30 @@
+{
+  "version": "0.4.1",
+  "as_of": "2026-12-11",
+  "base_year": 2024,
+  "real_grp_growth_2025_2029": {
+    "2025": 0.029,
+    "2026": 0.02,
+    "2027": 0.01,
+    "2028": 0.02,
+    "2029": 0.019
+  },
+  "long_run": {"central": 0.02, "low": 0.01, "high": 0.03},
+  "phases": [
+    {"case": "connections", "start": 2027, "end": 2028},
+    {"case": "corridors", "start": 2028, "end": 2030},
+    {"case": "network", "start": 2031, "end": 2050}
+  ],
+  "tag_distance_decay": {
+    "A": 1.655, "B": 1.655, "C": 1.097, "D–E": 1.655, "F": 1.562,
+    "G": 1.818, "H": 1.818, "I, R": 1.818, "J": 1.746, "K, M, N": 1.746, "S": 1.818
+  },
+  "sources": {
+    "regional_growth": "https://rt.rbc.ru/tatarstan/freenews/6accb1105bf075ae826186c2",
+    "tag": "https://www.gov.uk/government/publications/tag-unit-a2-4-productivity-impacts",
+    "m12": "https://rt.rbc.ru/tatarstan/freenews/64a542fd9a7947a38fbe2e68",
+    "elizabeth_line": "https://content.tfl.gov.uk/elizabeth-line-post-opening-evaluation-full-report.pdf#page=77",
+    "great_belt": "https://doi.org/10.1016/j.regsciurbeco.2025.104133",
+    "del_macro": "https://digitaleconomylab.ru/wp-2026-12"
+  }
+}

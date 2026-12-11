@@ -1,0 +1,1569 @@
+{
+  "version": "0.4.1",
+  "units": "RUB bn at 2024 prices",
+  "inputs": {
+    "version": "0.4.1",
+    "as_of": "2026-12-11",
+    "base_year": 2024,
+    "real_grp_growth_2025_2029": {
+      "2025": 0.029,
+      "2026": 0.02,
+      "2027": 0.01,
+      "2028": 0.02,
+      "2029": 0.019
+    },
+    "long_run": {
+      "central": 0.02,
+      "low": 0.01,
+      "high": 0.03
+    },
+    "phases": [
+      {
+        "case": "connections",
+        "start": 2027,
+        "end": 2028
+      },
+      {
+        "case": "corridors",
+        "start": 2028,
+        "end": 2030
+      },
+      {
+        "case": "network",
+        "start": 2031,
+        "end": 2050
+      }
+    ],
+    "tag_distance_decay": {
+      "A": 1.655,
+      "B": 1.655,
+      "C": 1.097,
+      "D–E": 1.655,
+      "F": 1.562,
+      "G": 1.818,
+      "H": 1.818,
+      "I, R": 1.818,
+      "J": 1.746,
+      "K, M, N": 1.746,
+      "S": 1.818
+    },
+    "sources": {
+      "regional_growth": "https://rt.rbc.ru/tatarstan/freenews/6accb1105bf075ae826186c2",
+      "tag": "https://www.gov.uk/government/publications/tag-unit-a2-4-productivity-impacts",
+      "m12": "https://rt.rbc.ru/tatarstan/freenews/64a542fd9a7947a38fbe2e68",
+      "elizabeth_line": "https://content.tfl.gov.uk/elizabeth-line-post-opening-evaluation-full-report.pdf#page=77",
+      "great_belt": "https://doi.org/10.1016/j.regsciurbeco.2025.104133",
+      "del_macro": "https://digitaleconomylab.ru/wp-2026-12"
+    }
+  },
+  "base_scenarios": [
+    {
+      "id": "connections",
+      "total": 2.5382738155373885,
+      "manufacturing": 0.4942132311766327,
+      "tourism_gva": 0.08650800000000002,
+      "changed_pairs": 16
+    },
+    {
+      "id": "corridors",
+      "total": 8.508953258134717,
+      "manufacturing": 1.6134666841816503,
+      "tourism_gva": 0.50463,
+      "changed_pairs": 55
+    },
+    {
+      "id": "network",
+      "total": 15.12381585298938,
+      "manufacturing": 2.777319512469012,
+      "tourism_gva": 1.34568,
+      "changed_pairs": 122
+    }
+  ],
+  "paths": {
+    "central": [
+      {
+        "year": 2027,
+        "real_scale": 1.0600758,
+        "adoption": [
+          0.5,
+          0,
+          0
+        ],
+        "total": 1.3453813228124247,
+        "cumulative_total": 1.3453813228124247,
+        "manufacturing": 0.2619517432050769,
+        "cumulative_manufacturing": 0.2619517432050769,
+        "tourism_gva": 0.0458525186532,
+        "cumulative_tourism_gva": 0.0458525186532
+      },
+      {
+        "year": 2028,
+        "real_scale": 1.081277316,
+        "adoption": [
+          1,
+          0.3333333333333333,
+          0
+        ],
+        "total": 4.896564646000018,
+        "cumulative_total": 6.241945968812442,
+        "manufacturing": 0.9377893460013561,
+        "cumulative_manufacturing": 1.199741089206433,
+        "tourism_gva": 0.24424108269271202,
+        "cumulative_tourism_gva": 0.290093601345912
+      },
+      {
+        "year": 2029,
+        "real_scale": 1.1018215850039998,
+        "adoption": [
+          1,
+          0.6666666666666666,
+          0
+        ],
+        "total": 7.182473869938479,
+        "cumulative_total": 13.424419838750921,
+        "manufacturing": 1.366679881445778,
+        "cumulative_manufacturing": 2.566420970652211,
+        "tourism_gva": 0.402446944852221,
+        "cumulative_tourism_gva": 0.692540546198133
+      },
+      {
+        "year": 2030,
+        "real_scale": 1.12385801670408,
+        "adoption": [
+          1,
+          1,
+          0
+        ],
+        "total": 9.562855332915003,
+        "cumulative_total": 22.987275171665924,
+        "manufacturing": 1.8133074677024976,
+        "cumulative_manufacturing": 4.379728438354709,
+        "tourism_gva": 0.5671324709693799,
+        "cumulative_tourism_gva": 1.259673017167513
+      },
+      {
+        "year": 2031,
+        "real_scale": 1.1463351770381616,
+        "adoption": [
+          1,
+          1,
+          0.05
+        ],
+        "total": 10.133254923761093,
+        "cumulative_total": 33.120530095427014,
+        "manufacturing": 1.9162818889546056,
+        "cumulative_manufacturing": 6.296010327309315,
+        "tourism_gva": 0.6266813804211647,
+        "cumulative_tourism_gva": 1.8863543975886778
+      },
+      {
+        "year": 2032,
+        "real_scale": 1.1692618805789248,
+        "adoption": [
+          1,
+          1,
+          0.1
+        ],
+        "total": 10.722645356107863,
+        "cumulative_total": 43.843175451534876,
+        "manufacturing": 2.0226499640697164,
+        "cumulative_manufacturing": 8.31866029137903,
+        "tourism_gva": 0.6883853932626333,
+        "cumulative_tourism_gva": 2.574739790851311
+      },
+      {
+        "year": 2033,
+        "real_scale": 1.1926471181905034,
+        "adoption": [
+          1,
+          1,
+          0.15
+        ],
+        "total": 11.331558103778999,
+        "cumulative_total": 55.17473355531388,
+        "manufacturing": 2.1325062494338507,
+        "cumulative_manufacturing": 10.451166540812881,
+        "tourism_gva": 0.7523068940655921,
+        "cumulative_tourism_gva": 3.3270466849169034
+      },
+      {
+        "year": 2034,
+        "real_scale": 1.2165000605543135,
+        "adoption": [
+          1,
+          1,
+          0.2
+        ],
+        "total": 11.960538303214538,
+        "cumulative_total": 67.13527185852841,
+        "manufacturing": 2.245947726226922,
+        "cumulative_manufacturing": 12.697114267039803,
+        "tourism_gva": 0.8185099007433643,
+        "cumulative_tourism_gva": 4.145556585660268
+      },
+      {
+        "year": 2035,
+        "real_scale": 1.2408300617653998,
+        "adoption": [
+          1,
+          1,
+          0.25
+        ],
+        "total": 12.610145087385986,
+        "cumulative_total": 79.7454169459144,
+        "manufacturing": 2.3630738595919425,
+        "cumulative_manufacturing": 15.060188126631745,
+        "tourism_gva": 0.8870601049306212,
+        "cumulative_tourism_gva": 5.032616690590889
+      },
+      {
+        "year": 2036,
+        "real_scale": 1.2656466630007077,
+        "adoption": [
+          1,
+          1,
+          0.3
+        ],
+        "total": 13.280951927603006,
+        "cumulative_total": 93.02636887351741,
+        "manufacturing": 2.483986659201073,
+        "cumulative_manufacturing": 17.54417478583282,
+        "tourism_gva": 0.9580249133250707,
+        "cumulative_tourism_gva": 5.99064160391596
+      },
+      {
+        "year": 2037,
+        "real_scale": 1.2909595962607219,
+        "adoption": [
+          1,
+          1,
+          0.35
+        ],
+        "total": 13.973546983393753,
+        "cumulative_total": 106.99991585691117,
+        "manufacturing": 2.608790741250732,
+        "cumulative_manufacturing": 20.152965527083552,
+        "tourism_gva": 1.031473490013326,
+        "cumulative_tourism_gva": 7.022115093929286
+      },
+      {
+        "year": 2038,
+        "real_scale": 1.3167787881859363,
+        "adoption": [
+          1,
+          1,
+          0.4
+        ],
+        "total": 14.688533460645086,
+        "cumulative_total": 121.68844931755626,
+        "manufacturing": 2.737593391918697,
+        "cumulative_manufacturing": 22.89055891900225,
+        "tourism_gva": 1.1074767998037818,
+        "cumulative_tourism_gva": 8.129591893733068
+      },
+      {
+        "year": 2039,
+        "real_scale": 1.343114363949655,
+        "adoption": [
+          1,
+          1,
+          0.45
+        ],
+        "total": 15.426529978193118,
+        "cumulative_total": 137.11497929574938,
+        "manufacturing": 2.8705046323168797,
+        "cumulative_manufacturing": 25.76106355131913,
+        "tourism_gva": 1.1861076525898502,
+        "cumulative_tourism_gva": 9.315699546322918
+      },
+      {
+        "year": 2040,
+        "real_scale": 1.3699766512286482,
+        "adoption": [
+          1,
+          1,
+          0.5
+        ],
+        "total": 16.18817094305881,
+        "cumulative_total": 153.3031502388082,
+        "manufacturing": 3.0076372849742237,
+        "cumulative_manufacturing": 28.768700836293352,
+        "tourism_gva": 1.26744074876744,
+        "cumulative_tourism_gva": 10.583140295090358
+      },
+      {
+        "year": 2041,
+        "real_scale": 1.3973761842532213,
+        "adoption": [
+          1,
+          1,
+          0.55
+        ],
+        "total": 16.97410693452786,
+        "cumulative_total": 170.27725717333607,
+        "manufacturing": 3.1491070418849336,
+        "cumulative_manufacturing": 31.917807878178287,
+        "tourism_gva": 1.3515527257310975,
+        "cumulative_tourism_gva": 11.934693020821456
+      },
+      {
+        "year": 2042,
+        "real_scale": 1.4253237079382857,
+        "adoption": [
+          1,
+          1,
+          0.6
+        ],
+        "total": 17.78500509727844,
+        "cumulative_total": 188.0622622706145,
+        "manufacturing": 3.2950325341580826,
+        "cumulative_manufacturing": 35.21284041233637,
+        "tourism_gva": 1.4385222054737938,
+        "cumulative_tourism_gva": 13.37321522629525
+      },
+      {
+        "year": 2043,
+        "real_scale": 1.4538301820970514,
+        "adoption": [
+          1,
+          1,
+          0.65
+        ],
+        "total": 18.621549543765237,
+        "cumulative_total": 206.68381181437974,
+        "manufacturing": 3.4455354033054033,
+        "cumulative_manufacturing": 38.658375815641776,
+        "tourism_gva": 1.5284298433159063,
+        "cumulative_tourism_gva": 14.901645069611156
+      },
+      {
+        "year": 2044,
+        "real_scale": 1.4829067857389924,
+        "adoption": [
+          1,
+          1,
+          0.7
+        ],
+        "total": 19.48444176607259,
+        "cumulative_total": 226.16825358045233,
+        "manufacturing": 3.6007403742049537,
+        "cumulative_manufacturing": 42.25911618984673,
+        "tourism_gva": 1.6213583777895133,
+        "cumulative_tourism_gva": 16.52300344740067
+      },
+      {
+        "year": 2045,
+        "real_scale": 1.5125649214537722,
+        "adoption": [
+          1,
+          1,
+          0.75
+        ],
+        "total": 20.374401057454733,
+        "cumulative_total": 246.54265463790705,
+        "manufacturing": 3.7607753297791637,
+        "cumulative_manufacturing": 46.019891519625894,
+        "tourism_gva": 1.7173926817047382,
+        "cumulative_tourism_gva": 18.240396129105406
+      },
+      {
+        "year": 2046,
+        "real_scale": 1.5428162198828477,
+        "adoption": [
+          1,
+          1,
+          0.8
+        ],
+        "total": 21.292164943785735,
+        "cumulative_total": 267.8348195816928,
+        "manufacturing": 3.9257713874266607,
+        "cumulative_manufacturing": 49.94566290705255,
+        "tourism_gva": 1.8166198144254566,
+        "cumulative_tourism_gva": 20.057015943530864
+      },
+      {
+        "year": 2047,
+        "real_scale": 1.5736725442805046,
+        "adoption": [
+          1,
+          1,
+          0.85
+        ],
+        "total": 22.238489625146993,
+        "cumulative_total": 290.0733092068398,
+        "manufacturing": 4.095862977248145,
+        "cumulative_manufacturing": 54.0415258843007,
+        "tourism_gva": 1.9191290753823214,
+        "cumulative_tourism_gva": 21.976145018913186
+      },
+      {
+        "year": 2048,
+        "real_scale": 1.6051459951661147,
+        "adoption": [
+          1,
+          1,
+          0.9
+        ],
+        "total": 23.21415042778519,
+        "cumulative_total": 313.28745963462495,
+        "manufacturing": 4.2711879221075195,
+        "cumulative_manufacturing": 58.31271380640822,
+        "tourism_gva": 2.025012058851691,
+        "cumulative_tourism_gva": 24.001157077764876
+      },
+      {
+        "year": 2049,
+        "real_scale": 1.637248915069437,
+        "adoption": [
+          1,
+          1,
+          0.95
+        ],
+        "total": 24.21994226667885,
+        "cumulative_total": 337.5074019013038,
+        "manufacturing": 4.451887519570368,
+        "cumulative_manufacturing": 62.76460132597859,
+        "tourism_gva": 2.1343627100296825,
+        "cumulative_tourism_gva": 26.135519787794557
+      },
+      {
+        "year": 2050,
+        "real_scale": 1.6699938933708256,
+        "adoption": [
+          1,
+          1,
+          1
+        ],
+        "total": 25.256680118957146,
+        "cumulative_total": 362.76408202026096,
+        "manufacturing": 4.638106625762888,
+        "cumulative_manufacturing": 67.40270795174148,
+        "tourism_gva": 2.2472773824312524,
+        "cumulative_tourism_gva": 28.38279717022581
+      }
+    ],
+    "low": [
+      {
+        "year": 2027,
+        "real_scale": 1.0600758,
+        "adoption": [
+          0.5,
+          0,
+          0
+        ],
+        "total": 1.3453813228124247,
+        "cumulative_total": 1.3453813228124247,
+        "manufacturing": 0.2619517432050769,
+        "cumulative_manufacturing": 0.2619517432050769,
+        "tourism_gva": 0.0458525186532,
+        "cumulative_tourism_gva": 0.0458525186532
+      },
+      {
+        "year": 2028,
+        "real_scale": 1.081277316,
+        "adoption": [
+          1,
+          0.3333333333333333,
+          0
+        ],
+        "total": 4.896564646000018,
+        "cumulative_total": 6.241945968812442,
+        "manufacturing": 0.9377893460013561,
+        "cumulative_manufacturing": 1.199741089206433,
+        "tourism_gva": 0.24424108269271202,
+        "cumulative_tourism_gva": 0.290093601345912
+      },
+      {
+        "year": 2029,
+        "real_scale": 1.1018215850039998,
+        "adoption": [
+          1,
+          0.6666666666666666,
+          0
+        ],
+        "total": 7.182473869938479,
+        "cumulative_total": 13.424419838750921,
+        "manufacturing": 1.366679881445778,
+        "cumulative_manufacturing": 2.566420970652211,
+        "tourism_gva": 0.402446944852221,
+        "cumulative_tourism_gva": 0.692540546198133
+      },
+      {
+        "year": 2030,
+        "real_scale": 1.1128398008540399,
+        "adoption": [
+          1,
+          1,
+          0
+        ],
+        "total": 9.469101849258973,
+        "cumulative_total": 22.893521688009894,
+        "manufacturing": 1.7955299435093357,
+        "cumulative_manufacturing": 4.361950914161547,
+        "tourism_gva": 0.5615723487049742,
+        "cumulative_tourism_gva": 1.2541128949031073
+      },
+      {
+        "year": 2031,
+        "real_scale": 1.1239681988625803,
+        "adoption": [
+          1,
+          1,
+          0.05
+        ],
+        "total": 9.935537627574673,
+        "cumulative_total": 32.829059315584566,
+        "manufacturing": 1.8788919213019923,
+        "cumulative_manufacturing": 6.240842835463539,
+        "tourism_gva": 0.6144537448746925,
+        "cumulative_tourism_gva": 1.8685666397777998
+      },
+      {
+        "year": 2032,
+        "real_scale": 1.135207880851206,
+        "adoption": [
+          1,
+          1,
+          0.1
+        ],
+        "total": 10.410355211271764,
+        "cumulative_total": 43.23941452685633,
+        "manufacturing": 1.9637415856561513,
+        "cumulative_manufacturing": 8.20458442111969,
+        "tourism_gva": 0.6683366117329348,
+        "cumulative_tourism_gva": 2.5369032515107346
+      },
+      {
+        "year": 2033,
+        "real_scale": 1.146559959659718,
+        "adoption": [
+          1,
+          1,
+          0.15
+        ],
+        "total": 10.893675592880037,
+        "cumulative_total": 54.133090119736366,
+        "manufacturing": 2.050100354105263,
+        "cumulative_manufacturing": 10.254684775224954,
+        "tourism_gva": 0.7232356905538543,
+        "cumulative_tourism_gva": 3.260138942064589
+      },
+      {
+        "year": 2034,
+        "real_scale": 1.1580255592563151,
+        "adoption": [
+          1,
+          1,
+          0.2
+        ],
+        "total": 11.38562134659935,
+        "cumulative_total": 65.51871146633572,
+        "manufacturing": 2.137989923764791,
+        "cumulative_manufacturing": 12.392674698989744,
+        "tourism_gva": 0.779165917290019,
+        "cumulative_tourism_gva": 4.039304859354608
+      },
+      {
+        "year": 2035,
+        "real_scale": 1.1696058148488784,
+        "adoption": [
+          1,
+          1,
+          0.25
+        ],
+        "total": 11.88631664783376,
+        "cumulative_total": 77.40502811416948,
+        "manufacturing": 2.2274322747821,
+        "cumulative_manufacturing": 14.620106973771843,
+        "tourism_gva": 0.8361424249918519,
+        "cumulative_tourism_gva": 4.8754472843464605
+      },
+      {
+        "year": 2036,
+        "real_scale": 1.1813018729973672,
+        "adoption": [
+          1,
+          1,
+          0.3
+        ],
+        "total": 12.395887292958202,
+        "cumulative_total": 89.80091540712769,
+        "manufacturing": 2.318449673827378,
+        "cumulative_manufacturing": 16.93855664759922,
+        "tourism_gva": 0.8941805462559921,
+        "cumulative_tourism_gva": 5.769627830602452
+      },
+      {
+        "year": 2037,
+        "real_scale": 1.1931148917273409,
+        "adoption": [
+          1,
+          1,
+          0.35
+        ],
+        "total": 12.914460719320347,
+        "cumulative_total": 102.71537612644804,
+        "manufacturing": 2.4110646776260833,
+        "cumulative_manufacturing": 19.349621325225304,
+        "tourism_gva": 0.9532958157029159,
+        "cumulative_tourism_gva": 6.722923646305368
+      },
+      {
+        "year": 2038,
+        "real_scale": 1.2050460406446142,
+        "adoption": [
+          1,
+          1,
+          0.4
+        ],
+        "total": 13.442166025480438,
+        "cumulative_total": 116.15754215192847,
+        "manufacturing": 2.5053001365333802,
+        "cumulative_manufacturing": 21.854921461758686,
+        "tourism_gva": 1.0135039724841528,
+        "cumulative_tourism_gva": 7.736427618789521
+      },
+      {
+        "year": 2039,
+        "real_scale": 1.2170965010510604,
+        "adoption": [
+          1,
+          1,
+          0.45
+        ],
+        "total": 13.9791339916918,
+        "cumulative_total": 130.13667614362026,
+        "manufacturing": 2.6011791981510606,
+        "cumulative_manufacturing": 24.456100659909747,
+        "tourism_gva": 1.074820962819444,
+        "cumulative_tourism_gva": 8.811248581608965
+      },
+      {
+        "year": 2040,
+        "real_scale": 1.229267466061571,
+        "adoption": [
+          1,
+          1,
+          0.5
+        ],
+        "total": 14.525497100624841,
+        "cumulative_total": 144.6621732442451,
+        "manufacturing": 2.698725310987441,
+        "cumulative_manufacturing": 27.15482597089719,
+        "tourism_gva": 1.1372629425641927,
+        "cumulative_tourism_gva": 9.948511524173156
+      },
+      {
+        "year": 2041,
+        "real_scale": 1.2415601407221868,
+        "adoption": [
+          1,
+          1,
+          0.55
+        ],
+        "total": 15.081389558337376,
+        "cumulative_total": 159.7435628025825,
+        "manufacturing": 2.797962228160734,
+        "cumulative_manufacturing": 29.952788199057924,
+        "tourism_gva": 1.2008462798075545,
+        "cumulative_tourism_gva": 11.149357803980712
+      },
+      {
+        "year": 2042,
+        "real_scale": 1.2539757421294087,
+        "adoption": [
+          1,
+          1,
+          0.6
+        ],
+        "total": 15.646947315494094,
+        "cumulative_total": 175.39051011807658,
+        "manufacturing": 2.8989140111463945,
+        "cumulative_manufacturing": 32.851702210204316,
+        "tourism_gva": 1.2655875575015267,
+        "cumulative_tourism_gva": 12.41494536148224
+      },
+      {
+        "year": 2043,
+        "real_scale": 1.2665154995507029,
+        "adoption": [
+          1,
+          1,
+          0.65
+        ],
+        "total": 16.22230808883812,
+        "cumulative_total": 191.6128182069147,
+        "manufacturing": 3.0016050335689517,
+        "cumulative_manufacturing": 35.853307243773266,
+        "tourism_gva": 1.3315035761213982,
+        "cumulative_tourism_gva": 13.746448937603638
+      },
+      {
+        "year": 2044,
+        "real_scale": 1.2791806545462099,
+        "adoption": [
+          1,
+          1,
+          0.7
+        ],
+        "total": 16.80761138291747,
+        "cumulative_total": 208.42042958983217,
+        "manufacturing": 3.1060599850388457,
+        "cumulative_manufacturing": 38.95936722881211,
+        "tourism_gva": 1.3986113563579166,
+        "cumulative_tourism_gva": 15.145060293961555
+      },
+      {
+        "year": 2045,
+        "real_scale": 1.291972461091672,
+        "adoption": [
+          1,
+          1,
+          0.75
+        ],
+        "total": 17.402998512069527,
+        "cumulative_total": 225.8234281019017,
+        "manufacturing": 3.2123038750347805,
+        "cumulative_manufacturing": 42.17167110384689,
+        "tourism_gva": 1.4669281418415536,
+        "cumulative_tourism_gva": 16.61198843580311
+      },
+      {
+        "year": 2046,
+        "real_scale": 1.3048921857025888,
+        "adoption": [
+          1,
+          1,
+          0.8
+        ],
+        "total": 18.008612622666334,
+        "cumulative_total": 243.83204072456803,
+        "manufacturing": 3.3203620368321305,
+        "cumulative_manufacturing": 45.49203314067902,
+        "tourism_gva": 1.5364714018992272,
+        "cumulative_tourism_gva": 18.148459837702337
+      },
+      {
+        "year": 2047,
+        "real_scale": 1.3179411075596148,
+        "adoption": [
+          1,
+          1,
+          0.85
+        ],
+        "total": 18.62459871562387,
+        "cumulative_total": 262.4566394401919,
+        "manufacturing": 3.4302601314779233,
+        "cumulative_manufacturing": 48.92229327215694,
+        "tourism_gva": 1.60725883434387,
+        "cumulative_tourism_gva": 19.755718672046207
+      },
+      {
+        "year": 2048,
+        "real_scale": 1.3311205186352109,
+        "adoption": [
+          1,
+          1,
+          0.9
+        ],
+        "total": 19.25110366917829,
+        "cumulative_total": 281.7077431093702,
+        "manufacturing": 3.5420241518129494,
+        "cumulative_manufacturing": 52.46431742396989,
+        "tourism_gva": 1.679308368297216,
+        "cumulative_tourism_gva": 21.435027040343424
+      },
+      {
+        "year": 2049,
+        "real_scale": 1.344431723821563,
+        "adoption": [
+          1,
+          1,
+          0.95
+        ],
+        "total": 19.88827626193223,
+        "cumulative_total": 301.5960193713024,
+        "manufacturing": 3.6556804265415277,
+        "cumulative_manufacturing": 56.11999785051142,
+        "tourism_gva": 1.7526381670461946,
+        "cumulative_tourism_gva": 23.187665207389617
+      },
+      {
+        "year": 2050,
+        "real_scale": 1.3578760410597788,
+        "adoption": [
+          1,
+          1,
+          1
+        ],
+        "total": 20.53626719617434,
+        "cumulative_total": 322.13228656747674,
+        "manufacturing": 3.771255624349497,
+        "cumulative_manufacturing": 59.89125347486092,
+        "tourism_gva": 1.827266630933323,
+        "cumulative_tourism_gva": 25.01493183832294
+      }
+    ],
+    "high": [
+      {
+        "year": 2027,
+        "real_scale": 1.0600758,
+        "adoption": [
+          0.5,
+          0,
+          0
+        ],
+        "total": 1.3453813228124247,
+        "cumulative_total": 1.3453813228124247,
+        "manufacturing": 0.2619517432050769,
+        "cumulative_manufacturing": 0.2619517432050769,
+        "tourism_gva": 0.0458525186532,
+        "cumulative_tourism_gva": 0.0458525186532
+      },
+      {
+        "year": 2028,
+        "real_scale": 1.081277316,
+        "adoption": [
+          1,
+          0.3333333333333333,
+          0
+        ],
+        "total": 4.896564646000018,
+        "cumulative_total": 6.241945968812442,
+        "manufacturing": 0.9377893460013561,
+        "cumulative_manufacturing": 1.199741089206433,
+        "tourism_gva": 0.24424108269271202,
+        "cumulative_tourism_gva": 0.290093601345912
+      },
+      {
+        "year": 2029,
+        "real_scale": 1.1018215850039998,
+        "adoption": [
+          1,
+          0.6666666666666666,
+          0
+        ],
+        "total": 7.182473869938479,
+        "cumulative_total": 13.424419838750921,
+        "manufacturing": 1.366679881445778,
+        "cumulative_manufacturing": 2.566420970652211,
+        "tourism_gva": 0.402446944852221,
+        "cumulative_tourism_gva": 0.692540546198133
+      },
+      {
+        "year": 2030,
+        "real_scale": 1.13487623255412,
+        "adoption": [
+          1,
+          1,
+          0
+        ],
+        "total": 9.656608816571032,
+        "cumulative_total": 23.08102865532195,
+        "manufacturing": 1.8310849918956593,
+        "cumulative_manufacturing": 4.3975059625478705,
+        "tourism_gva": 0.5726925932337856,
+        "cumulative_tourism_gva": 1.2652331394319187
+      },
+      {
+        "year": 2031,
+        "real_scale": 1.1689225195307436,
+        "adoption": [
+          1,
+          1,
+          0.05
+        ],
+        "total": 10.33292017360452,
+        "cumulative_total": 33.41394882892647,
+        "manufacturing": 1.9540402306727613,
+        "cumulative_manufacturing": 6.351546193220631,
+        "tourism_gva": 0.6390294852833657,
+        "cumulative_tourism_gva": 1.9042626247152845
+      },
+      {
+        "year": 2032,
+        "real_scale": 1.2039901951166658,
+        "adoption": [
+          1,
+          1,
+          0.1
+        ],
+        "total": 11.041119264125108,
+        "cumulative_total": 44.45506809305158,
+        "manufacturing": 2.082724807283783,
+        "cumulative_manufacturing": 8.434271000504415,
+        "tourism_gva": 0.7088311675220103,
+        "cumulative_tourism_gva": 2.6130937922372945
+      },
+      {
+        "year": 2033,
+        "real_scale": 1.240109900970166,
+        "adoption": [
+          1,
+          1,
+          0.15
+        ],
+        "total": 11.782510671920685,
+        "cumulative_total": 56.23757876497226,
+        "manufacturing": 2.2173718222838614,
+        "cumulative_manufacturing": 10.651642822788276,
+        "tourism_gva": 0.7822458241582185,
+        "cumulative_tourism_gva": 3.395339616395513
+      },
+      {
+        "year": 2034,
+        "real_scale": 1.277313197999271,
+        "adoption": [
+          1,
+          1,
+          0.2
+        ],
+        "total": 12.558448556846283,
+        "cumulative_total": 68.79602732181854,
+        "manufacturing": 2.3582232058573886,
+        "cumulative_manufacturing": 13.009866028645664,
+        "tourism_gva": 0.8594274121418294,
+        "cumulative_tourism_gva": 4.2547670285373425
+      },
+      {
+        "year": 2035,
+        "real_scale": 1.315632593939249,
+        "adoption": [
+          1,
+          1,
+          0.25
+        ],
+        "total": 13.370338455262688,
+        "cumulative_total": 82.16636577708123,
+        "manufacturing": 2.505530037805272,
+        "cumulative_manufacturing": 15.515396066450936,
+        "tourism_gva": 0.9405358741627147,
+        "cumulative_tourism_gva": 5.195302902700057
+      },
+      {
+        "year": 2036,
+        "real_scale": 1.3551015717574266,
+        "adoption": [
+          1,
+          1,
+          0.3
+        ],
+        "total": 14.219639143882919,
+        "cumulative_total": 96.38600492096414,
+        "manufacturing": 2.6595528787847567,
+        "cumulative_manufacturing": 18.17494894523569,
+        "tourism_gva": 1.0257373592339252,
+        "cumulative_tourism_gva": 6.221040261933982
+      },
+      {
+        "year": 2037,
+        "real_scale": 1.3957546189101495,
+        "adoption": [
+          1,
+          1,
+          0.35
+        ],
+        "total": 15.107864569210628,
+        "cumulative_total": 111.49386949017477,
+        "manufacturing": 2.8205621131889855,
+        "cumulative_manufacturing": 20.995511058424675,
+        "tourism_gva": 1.115204451122662,
+        "cumulative_tourism_gva": 7.336244713056645
+      },
+      {
+        "year": 2038,
+        "real_scale": 1.437627257477454,
+        "adoption": [
+          1,
+          1,
+          0.4
+        ],
+        "total": 16.0365858448285,
+        "cumulative_total": 127.53045533500327,
+        "manufacturing": 2.9888383040665625,
+        "cumulative_manufacturing": 23.984349362491237,
+        "tourism_gva": 1.2091164049014127,
+        "cumulative_tourism_gva": 8.545361117958057
+      },
+      {
+        "year": 2039,
+        "real_scale": 1.4807560752017777,
+        "adoption": [
+          1,
+          1,
+          0.45
+        ],
+        "total": 17.007433318871158,
+        "cumulative_total": 144.53788865387443,
+        "manufacturing": 3.1646725604949233,
+        "cumulative_manufacturing": 27.14902192298616,
+        "tourism_gva": 1.3076593919008779,
+        "cumulative_tourism_gva": 9.853020509858935
+      },
+      {
+        "year": 2040,
+        "real_scale": 1.525178757457831,
+        "adoption": [
+          1,
+          1,
+          0.5
+        ],
+        "total": 18.02209871409603,
+        "cumulative_total": 162.55998736797045,
+        "manufacturing": 3.3483669178353264,
+        "cumulative_manufacturing": 30.497388840821486,
+        "tourism_gva": 1.4110267533558996,
+        "cumulative_tourism_gva": 11.264047263214835
+      },
+      {
+        "year": 2041,
+        "real_scale": 1.570934120181566,
+        "adoption": [
+          1,
+          1,
+          0.55
+        ],
+        "total": 19.08233734304741,
+        "cumulative_total": 181.64232471101786,
+        "manufacturing": 3.540234731311708,
+        "cumulative_manufacturing": 34.03762357213319,
+        "tourism_gva": 1.5194192630455121,
+        "cumulative_tourism_gva": 12.783466526260346
+      },
+      {
+        "year": 2042,
+        "real_scale": 1.618062143787013,
+        "adoption": [
+          1,
+          1,
+          0.6
+        ],
+        "total": 20.189970400893184,
+        "cumulative_total": 201.83229511191104,
+        "manufacturing": 3.740601083370621,
+        "cumulative_manufacturing": 37.77822465550381,
+        "tourism_gva": 1.6330453992384806,
+        "cumulative_tourism_gva": 14.416511925498828
+      },
+      {
+        "year": 2043,
+        "real_scale": 1.6666040081006235,
+        "adoption": [
+          1,
+          1,
+          0.65
+        ],
+        "total": 21.346887338600965,
+        "cumulative_total": 223.179182450512,
+        "manufacturing": 3.949803205294887,
+        "cumulative_manufacturing": 41.7280278607987,
+        "tourism_gva": 1.7521216262662864,
+        "cumulative_tourism_gva": 16.168633551765115
+      },
+      {
+        "year": 2044,
+        "real_scale": 1.7166021283436421,
+        "adoption": [
+          1,
+          1,
+          0.7
+        ],
+        "total": 22.555048319210403,
+        "cumulative_total": 245.73423076972242,
+        "manufacturing": 4.1681909135595765,
+        "cumulative_manufacturing": 45.896218774358275,
+        "tourism_gva": 1.8768726860564462,
+        "cumulative_tourism_gva": 18.045506237821563
+      },
+      {
+        "year": 2045,
+        "real_scale": 1.7681001921939514,
+        "adoption": [
+          1,
+          1,
+          0.75
+        ],
+        "total": 23.816486760051674,
+        "cumulative_total": 269.5507175297741,
+        "manufacturing": 4.396127061435382,
+        "cumulative_manufacturing": 50.292345835793654,
+        "tourism_gva": 2.0075318999703757,
+        "cumulative_tourism_gva": 20.053038137791937
+      },
+      {
+        "year": 2046,
+        "real_scale": 1.82114319795977,
+        "adoption": [
+          1,
+          1,
+          0.8
+        ],
+        "total": 25.13331196385613,
+        "cumulative_total": 294.6840294936302,
+        "manufacturing": 4.633988006361532,
+        "cumulative_manufacturing": 54.92633384215519,
+        "tourism_gva": 2.1443414813016903,
+        "cumulative_tourism_gva": 22.197379619093628
+      },
+      {
+        "year": 2047,
+        "real_scale": 1.8757774938985632,
+        "adoption": [
+          1,
+          1,
+          0.85
+        ],
+        "total": 26.507711841804802,
+        "cumulative_total": 321.191741335435,
+        "manufacturing": 4.882164093627959,
+        "cumulative_manufacturing": 59.808497935783144,
+        "tourism_gva": 2.2875528588029104,
+        "cumulative_tourism_gva": 24.48493247789654
+      },
+      {
+        "year": 2048,
+        "real_scale": 1.93205081871552,
+        "adoption": [
+          1,
+          1,
+          0.9
+        ],
+        "total": 27.94195573166293,
+        "cumulative_total": 349.1336970670979,
+        "manufacturing": 5.141060156924647,
+        "cumulative_manufacturing": 64.94955809270779,
+        "tourism_gva": 2.437427011621032,
+        "cumulative_tourism_gva": 26.92235948951757
+      },
+      {
+        "year": 2049,
+        "real_scale": 1.9900123432769858,
+        "adoption": [
+          1,
+          1,
+          0.95
+        ],
+        "total": 29.438397314254917,
+        "cumulative_total": 378.5720943813528,
+        "manufacturing": 5.41109603633487,
+        "cumulative_manufacturing": 70.36065412904266,
+        "tourism_gva": 2.5942348160353186,
+        "cumulative_tourism_gva": 29.51659430555289
+      },
+      {
+        "year": 2050,
+        "real_scale": 2.0497127135752953,
+        "adoption": [
+          1,
+          1,
+          1
+        ],
+        "total": 30.99947763164393,
+        "cumulative_total": 409.57157201299674,
+        "manufacturing": 5.692707114368475,
+        "cumulative_manufacturing": 76.05336124341113,
+        "tourism_gva": 2.758257404404003,
+        "cumulative_tourism_gva": 32.27485170995689
+      }
+    ]
+  },
+  "tag_style_check": {
+    "base_scenarios": [
+      {
+        "id": "connections",
+        "total": 2.505429122210392,
+        "manufacturing": 0.35741600688723774,
+        "tourism_gva": 0.08650800000000002
+      },
+      {
+        "id": "corridors",
+        "total": 9.231796611786596,
+        "manufacturing": 1.2289774772162598,
+        "tourism_gva": 0.50463
+      },
+      {
+        "id": "network",
+        "total": 17.09257984744161,
+        "manufacturing": 2.181513979755948,
+        "tourism_gva": 1.34568
+      }
+    ],
+    "central_path": [
+      {
+        "year": 2027,
+        "real_scale": 1.0600758,
+        "adoption": [
+          0.5,
+          0,
+          0
+        ],
+        "total": 1.3279723905352394,
+        "cumulative_total": 1.3279723905352394,
+        "manufacturing": 0.189444029716897,
+        "cumulative_manufacturing": 0.189444029716897,
+        "tourism_gva": 0.0458525186532,
+        "cumulative_tourism_gva": 0.0458525186532
+      },
+      {
+        "year": 2028,
+        "real_scale": 1.081277316,
+        "adoption": [
+          1,
+          0.3333333333333333,
+          0
+        ],
+        "total": 5.133419871878093,
+        "cumulative_total": 6.461392262413333,
+        "manufacturing": 0.7005990364112628,
+        "cumulative_manufacturing": 0.8900430661281598,
+        "tourism_gva": 0.24424108269271202,
+        "cumulative_tourism_gva": 0.290093601345912
+      },
+      {
+        "year": 2029,
+        "real_scale": 1.1018215850039998,
+        "adoption": [
+          1,
+          0.6666666666666666,
+          0
+        ],
+        "total": 7.7013738123385185,
+        "cumulative_total": 14.16276607475185,
+        "manufacturing": 1.0340121649918566,
+        "cumulative_manufacturing": 1.9240552311200163,
+        "tourism_gva": 0.402446944852221,
+        "cumulative_tourism_gva": 0.692540546198133
+      },
+      {
+        "year": 2030,
+        "real_scale": 1.12385801670408,
+        "adoption": [
+          1,
+          1,
+          0
+        ],
+        "total": 10.375228630737928,
+        "cumulative_total": 24.53799470548978,
+        "manufacturing": 1.3811961901182492,
+        "cumulative_manufacturing": 3.3052514212382658,
+        "tourism_gva": 0.5671324709693799,
+        "cumulative_tourism_gva": 1.259673017167513
+      },
+      {
+        "year": 2031,
+        "real_scale": 1.1463351770381616,
+        "adoption": [
+          1,
+          1,
+          0.05
+        ],
+        "total": 11.033287820457847,
+        "cumulative_total": 35.57128252594762,
+        "manufacturing": 1.4634164189343217,
+        "cumulative_manufacturing": 4.768667840172587,
+        "tourism_gva": 0.6266813804211647,
+        "cumulative_tourism_gva": 1.8863543975886778
+      },
+      {
+        "year": 2032,
+        "real_scale": 1.1692618805789248,
+        "adoption": [
+          1,
+          1,
+          0.1
+        ],
+        "total": 11.713519286314268,
+        "cumulative_total": 47.28480181226189,
+        "manufacturing": 1.5483729784269895,
+        "cumulative_manufacturing": 6.317040818599577,
+        "tourism_gva": 0.6883853932626333,
+        "cumulative_tourism_gva": 2.574739790851311
+      },
+      {
+        "year": 2033,
+        "real_scale": 1.1926471181905034,
+        "adoption": [
+          1,
+          1,
+          0.15
+        ],
+        "total": 12.416546695676763,
+        "cumulative_total": 59.701348507938654,
+        "manufacturing": 1.6361424337317902,
+        "cumulative_manufacturing": 7.9531832523313675,
+        "tourism_gva": 0.7523068940655921,
+        "cumulative_tourism_gva": 3.3270466849169034
+      },
+      {
+        "year": 2034,
+        "real_scale": 1.2165000605543135,
+        "adoption": [
+          1,
+          1,
+          0.2
+        ],
+        "total": 13.14300979369923,
+        "cumulative_total": 72.84435830163788,
+        "manufacturing": 1.7268033180574125,
+        "cumulative_manufacturing": 9.67998657038878,
+        "tourism_gva": 0.8185099007433643,
+        "cumulative_tourism_gva": 4.145556585660268
+      },
+      {
+        "year": 2035,
+        "real_scale": 1.2408300617653998,
+        "adoption": [
+          1,
+          1,
+          0.25
+        ],
+        "total": 13.893564796964327,
+        "cumulative_total": 86.73792309860221,
+        "manufacturing": 1.8204361807825666,
+        "cumulative_manufacturing": 11.500422751171346,
+        "tourism_gva": 0.8870601049306212,
+        "cumulative_tourism_gva": 5.032616690590889
+      },
+      {
+        "year": 2036,
+        "real_scale": 1.2656466630007077,
+        "adoption": [
+          1,
+          1,
+          0.3
+        ],
+        "total": 14.668884796442548,
+        "cumulative_total": 101.40680789504475,
+        "manufacturing": 1.9171236366895041,
+        "cumulative_manufacturing": 13.41754638786085,
+        "tourism_gva": 0.9580249133250707,
+        "cumulative_tourism_gva": 5.99064160391596
+      },
+      {
+        "year": 2037,
+        "real_scale": 1.2909595962607219,
+        "adoption": [
+          1,
+          1,
+          0.35
+        ],
+        "total": 15.46966016998111,
+        "cumulative_total": 116.87646806502586,
+        "manufacturing": 2.016950416360406,
+        "cumulative_manufacturing": 15.434496804221258,
+        "tourism_gva": 1.031473490013326,
+        "cumulative_tourism_gva": 7.022115093929286
+      },
+      {
+        "year": 2038,
+        "real_scale": 1.3167787881859363,
+        "adoption": [
+          1,
+          1,
+          0.4
+        ],
+        "total": 16.29659900454264,
+        "cumulative_total": 133.1730670695685,
+        "manufacturing": 2.120003417763468,
+        "cumulative_manufacturing": 17.554500221984725,
+        "tourism_gva": 1.1074767998037818,
+        "cumulative_tourism_gva": 8.129591893733068
+      },
+      {
+        "year": 2039,
+        "real_scale": 1.343114363949655,
+        "adoption": [
+          1,
+          1,
+          0.45
+        ],
+        "total": 17.150427528418636,
+        "cumulative_total": 150.32349459798715,
+        "manufacturing": 2.2263717590561085,
+        "cumulative_manufacturing": 19.780871981040832,
+        "tourism_gva": 1.1861076525898502,
+        "cumulative_tourism_gva": 9.315699546322918
+      },
+      {
+        "year": 2040,
+        "real_scale": 1.3699766512286482,
+        "adoption": [
+          1,
+          1,
+          0.5
+        ],
+        "total": 18.03189055364786,
+        "cumulative_total": 168.355385151635,
+        "manufacturing": 2.3361468326333497,
+        "cumulative_manufacturing": 22.117018813674182,
+        "tourism_gva": 1.26744074876744,
+        "cumulative_tourism_gva": 10.583140295090358
+      },
+      {
+        "year": 2041,
+        "real_scale": 1.3973761842532213,
+        "adoption": [
+          1,
+          1,
+          0.55
+        ],
+        "total": 18.941751928874883,
+        "cumulative_total": 187.29713708050988,
+        "manufacturing": 2.4494223604500576,
+        "cumulative_manufacturing": 24.56644117412424,
+        "tourism_gva": 1.3515527257310975,
+        "cumulative_tourism_gva": 11.934693020821456
+      },
+      {
+        "year": 2042,
+        "real_scale": 1.4253237079382857,
+        "adoption": [
+          1,
+          1,
+          0.6
+        ],
+        "total": 19.880795002889524,
+        "cumulative_total": 207.1779320833994,
+        "manufacturing": 2.5662944506463803,
+        "cumulative_manufacturing": 27.13273562477062,
+        "tourism_gva": 1.4385222054737938,
+        "cumulative_tourism_gva": 13.37321522629525
+      },
+      {
+        "year": 2043,
+        "real_scale": 1.4538301820970514,
+        "adoption": [
+          1,
+          1,
+          0.65
+        ],
+        "total": 20.849823099093204,
+        "cumulative_total": 228.02775518249263,
+        "manufacturing": 2.6868616555063762,
+        "cumulative_manufacturing": 29.819597280276998,
+        "tourism_gva": 1.5284298433159063,
+        "cumulative_tourism_gva": 14.901645069611156
+      },
+      {
+        "year": 2044,
+        "real_scale": 1.4829067857389924,
+        "adoption": [
+          1,
+          1,
+          0.7
+        ],
+        "total": 21.849660001143874,
+        "cumulative_total": 249.87741518363651,
+        "manufacturing": 2.811225030780513,
+        "cumulative_manufacturing": 32.630822311057514,
+        "tourism_gva": 1.6213583777895133,
+        "cumulative_tourism_gva": 16.52300344740067
+      },
+      {
+        "year": 2045,
+        "real_scale": 1.5125649214537722,
+        "adoption": [
+          1,
+          1,
+          0.75
+        ],
+        "total": 22.881150450036934,
+        "cumulative_total": 272.75856563367347,
+        "manufacturing": 2.939488196403413,
+        "cumulative_manufacturing": 35.570310507460924,
+        "tourism_gva": 1.7173926817047382,
+        "cumulative_tourism_gva": 18.240396129105406
+      },
+      {
+        "year": 2046,
+        "real_scale": 1.5428162198828477,
+        "adoption": [
+          1,
+          1,
+          0.8
+        ],
+        "total": 23.94516065288526,
+        "cumulative_total": 296.7037262865587,
+        "manufacturing": 3.071757398638917,
+        "cumulative_manufacturing": 38.64206790609984,
+        "tourism_gva": 1.8166198144254566,
+        "cumulative_tourism_gva": 20.057015943530864
+      },
+      {
+        "year": 2047,
+        "real_scale": 1.5736725442805046,
+        "adoption": [
+          1,
+          1,
+          0.85
+        ],
+        "total": 25.042578803667503,
+        "cumulative_total": 321.7463050902262,
+        "manufacturing": 3.2081415736852796,
+        "cumulative_manufacturing": 41.85020947978512,
+        "tourism_gva": 1.9191290753823214,
+        "cumulative_tourism_gva": 21.976145018913186
+      },
+      {
+        "year": 2048,
+        "real_scale": 1.6051459951661147,
+        "adoption": [
+          1,
+          1,
+          0.9
+        ],
+        "total": 26.17431561621988,
+        "cumulative_total": 347.9206207064461,
+        "manufacturing": 3.348752412774041,
+        "cumulative_manufacturing": 45.19896189255916,
+        "tourism_gva": 2.025012058851691,
+        "cumulative_tourism_gva": 24.001157077764876
+      },
+      {
+        "year": 2049,
+        "real_scale": 1.637248915069437,
+        "adoption": [
+          1,
+          1,
+          0.95
+        ],
+        "total": 27.341304869752882,
+        "cumulative_total": 375.26192557619896,
+        "manufacturing": 3.493704428796878,
+        "cumulative_manufacturing": 48.69266632135604,
+        "tourism_gva": 2.1343627100296825,
+        "cumulative_tourism_gva": 26.135519787794557
+      },
+      {
+        "year": 2050,
+        "real_scale": 1.6699938933708256,
+        "adoption": [
+          1,
+          1,
+          1
+        ],
+        "total": 28.544503967180724,
+        "cumulative_total": 403.8064295433797,
+        "manufacturing": 3.64311502449552,
+        "cumulative_manufacturing": 52.335781345851565,
+        "tourism_gva": 2.2472773824312524,
+        "cumulative_tourism_gva": 28.38279717022581
+      }
+    ]
+  },
+  "cpi_2027": {
+    "count": 31,
+    "price_factor": [
+      1.1920399399024126,
+      1.2363985283546224
+    ],
+    "corridors_at_full_effect": [
+      10.143012130459347,
+      10.520457286196034
+    ],
+    "phased_2027": [
+      1.6037482711911513,
+      1.663427487601077
+    ]
+  }
+}
