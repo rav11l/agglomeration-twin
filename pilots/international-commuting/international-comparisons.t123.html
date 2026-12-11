@@ -4,7 +4,7 @@
       --kv-ink: #1c3044; --kv-muted: #4e6070; --kv-line: #cbd6df;
       --kv-accent: #224e70; --kv-paper: #f0f5f8;
       max-width: 1080px; margin: 40px auto; padding: 0 18px;
-      font: 16px/1.55 Inter, system-ui, sans-serif; color: var(--kv-ink);
+      font: 16px/1.55 var(--sans, Inter, system-ui, sans-serif); color: var(--kv-ink);
       scroll-margin-top: 75px;
     }
     #dgl-tw #tw-kazan-valencia { width: 100%; min-width: 0; max-width: none; margin-inline: 0; }
@@ -12,11 +12,11 @@
     #tw-kazan-valencia [hidden] { display: none !important; }
     #tw-kazan-valencia h2 {
       margin: 0 0 12px; color: var(--kv-ink);
-      font: 650 clamp(26px, 4.2vw, 40px)/1.13 Georgia, serif;
+      font: 600 clamp(26px, 4.2vw, 40px)/1.13 "Cormorant Garamond", Georgia, serif;
     }
     #tw-kazan-valencia .kv-case { border-top: 2px solid var(--kv-accent); padding-top: 16px; }
-    #tw-kazan-valencia h3 { margin: 0 0 12px; font: 650 clamp(22px, 3vw, 30px)/1.2 Georgia, serif; }
-    #tw-kazan-valencia h4 { margin: 24px 0 8px; font: 650 21px/1.25 Georgia, serif; }
+    #tw-kazan-valencia h3 { margin: 0 0 12px; font: 600 21px/1.2 var(--serif, "Source Serif 4", Georgia, serif); }
+    #tw-kazan-valencia h4 { margin: 24px 0 8px; font: 700 18px/1.25 var(--serif, "Source Serif 4", Georgia, serif); }
     #tw-kazan-valencia p { max-width: 78ch; margin: 0 0 12px; }
     #tw-kazan-valencia .kv-summary {
       padding: 14px 16px; border-left: 3px solid var(--kv-accent); background: var(--kv-paper);
@@ -190,15 +190,22 @@
       if (twin) {
         new MutationObserver(syncLanguage).observe(twin, {attributes: true, attributeFilter: ['data-lang']});
       }
-      const nav = document.getElementById('tw-nav');
-      if (nav && !nav.querySelector('a[href="#tw-kazan-valencia"]')) {
-        const item = document.createElement('a');
-        item.href = '#tw-kazan-valencia';
-        item.dataset.t = 'tw-kazan-valencia';
-        item.innerHTML = '<span data-ru>Международные сопоставления</span><span data-en>International comparisons</span>';
-        const nearby = nav.querySelector('a[href="#tw-connectivity-horizons"]') || nav.querySelector('a[href="#tw-access"]');
-        if (nearby) nearby.after(item);
-        else nav.append(item);
+      function placeComparisonLink() {
+        const nav = document.getElementById('tw-nav');
+        const lastReference = nav?.querySelector('a[href="#tw-s-tab"]');
+        if (!lastReference) return;
+        let item = nav.querySelector('a[href="#tw-kazan-valencia"]');
+        if (!item) {
+          item = document.createElement('a');
+          item.href = '#tw-kazan-valencia';
+          item.dataset.t = 'tw-kazan-valencia';
+          item.innerHTML = '<span data-ru>Международные сопоставления</span><span data-en>International comparisons</span>';
+        }
+        if (lastReference.nextElementSibling !== item) lastReference.after(item);
+      }
+      placeComparisonLink();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', placeComparisonLink, {once: true});
       }
       window.addEventListener('popstate', syncLanguage);
       new MutationObserver(syncLanguage).observe(document.documentElement, {
