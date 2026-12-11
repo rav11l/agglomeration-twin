@@ -7,6 +7,7 @@
       font: 16px/1.55 Inter, system-ui, sans-serif; color: var(--kv-ink);
       scroll-margin-top: 75px;
     }
+    #dgl-tw #tw-kazan-valencia { width: 100%; min-width: 0; max-width: none; margin-inline: 0; }
     #tw-kazan-valencia * { box-sizing: border-box; }
     #tw-kazan-valencia [hidden] { display: none !important; }
     #tw-kazan-valencia h2 {
@@ -106,14 +107,32 @@
     (() => {
       const pilot = document.getElementById('tw-kazan-valencia');
       if (!pilot) return;
+      const twin = document.getElementById('dgl-tw');
+      const column = twin?.querySelector(':scope > .wrap');
+      if (column && pilot.parentElement !== column) {
+        column.insertBefore(pilot, column.querySelector(':scope > .foot'));
+      }
       function syncLanguage() {
-        const english = new URLSearchParams(location.search).get('lang') === 'en'
-          || (!new URLSearchParams(location.search).has('lang') && document.documentElement.lang === 'en');
+        const lang = twin?.dataset.lang || new URLSearchParams(location.search).get('lang') || document.documentElement.lang;
+        const english = lang === 'en';
         pilot.querySelector('[data-kv-lang="ru"]').hidden = english;
         pilot.querySelector('[data-kv-lang="en"]').hidden = !english;
         pilot.setAttribute('aria-labelledby', english ? 'kv-title-en' : 'kv-title');
       }
       syncLanguage();
+      if (twin) {
+        new MutationObserver(syncLanguage).observe(twin, {attributes: true, attributeFilter: ['data-lang']});
+      }
+      const nav = document.getElementById('tw-nav');
+      if (nav && !nav.querySelector('a[href="#tw-kazan-valencia"]')) {
+        const item = document.createElement('a');
+        item.href = '#tw-kazan-valencia';
+        item.dataset.t = 'tw-kazan-valencia';
+        item.innerHTML = '<span data-ru>Казань — Валенсия</span><span data-en>Kazan–València</span>';
+        const nearby = nav.querySelector('a[href="#tw-connectivity-horizons"]') || nav.querySelector('a[href="#tw-access"]');
+        if (nearby) nearby.after(item);
+        else nav.append(item);
+      }
       window.addEventListener('popstate', syncLanguage);
       new MutationObserver(syncLanguage).observe(document.documentElement, {
         attributes: true, attributeFilter: ['lang']
