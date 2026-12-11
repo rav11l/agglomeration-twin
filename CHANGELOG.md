@@ -1,3 +1,7 @@
+# 0.4.0 — 2026-12-11
+
+Adds a bilingual transport and output scenario module for 45 municipalities, sectoral gross value added, a reproducible comparison of 31 DEL Macro inflation paths and a map of eight countryside destinations. See [the method and inputs](CONNECTIVITY_FORECAST.md).
+
 # 0.3.9-r2 — 2026-12-02
 
 Evidence and missing inputs for 18 cases, a 36-node directed road matrix, named bus routes, updated logistics nodes and a numbered cultural directory. Public site version 0.3.9.

@@ -1,0 +1,40 @@
+{
+  "version": "0.4.0",
+  "base_year": 2024,
+  "grp": 5462.7577,
+  "tourism_spending": 106.8,
+  "tourism_value_added_share": 0.45,
+  "decay_minutes": 45,
+  "local_minutes": 20,
+  "inner_limit": 90,
+  "outer_limit": 120,
+  "elasticity_sensitivity": [0.5, 1.5],
+  "tourism_sensitivity": [0.7, 1.3],
+  "cases": [
+    {"id":"connections", "ru":"Расписания и пересадки", "en":"Timetables and transfers", "time":[0.08,0,0], "tourism":[0.20,0.02,0.45]},
+    {"id":"corridors", "ru":"Опорные коридоры", "en":"Main corridors", "time":[0.20,0.20,0], "tourism":[0.35,0.05,0.60]},
+    {"id":"network", "ru":"Расширенная сеть", "en":"Extended network", "time":[0.30,0.30,0.15], "tourism":[0.50,0.08,0.70]}
+  ],
+  "sectors": [
+    {"code":"A", "ru":"Сельское хозяйство", "en":"Agriculture", "share":0.041, "elasticity":0.008, "origin":"assumption"},
+    {"code":"B", "ru":"Добыча полезных ископаемых", "en":"Mining", "share":0.229, "elasticity":0.004, "origin":"assumption"},
+    {"code":"C", "ru":"Обрабатывающие производства", "en":"Manufacturing", "share":0.189, "elasticity":0.021, "origin":"TAG"},
+    {"code":"D–E", "ru":"Энергетика и водоснабжение", "en":"Energy and water", "share":0.017, "elasticity":0.010, "origin":"assumption"},
+    {"code":"F", "ru":"Строительство", "en":"Construction", "share":0.064, "elasticity":0.034, "origin":"TAG"},
+    {"code":"G", "ru":"Торговля и авторемонт", "en":"Trade and vehicle repair", "share":0.092, "elasticity":0.024, "origin":"TAG proxy"},
+    {"code":"H", "ru":"Транспорт и хранение", "en":"Transport and storage", "share":0.058, "elasticity":0.024, "origin":"TAG proxy"},
+    {"code":"I, R", "ru":"Гостиницы, общепит, культура и досуг", "en":"Hotels, restaurants, culture and recreation", "share":0.016, "elasticity":0.024, "origin":"TAG proxy"},
+    {"code":"J", "ru":"Информация и связь", "en":"Information and communications", "share":0.028, "elasticity":0.083, "origin":"TAG proxy"},
+    {"code":"K, M, N", "ru":"Финансы, наука и деловые услуги", "en":"Finance, science and business services", "share":0.069, "elasticity":0.083, "origin":"TAG proxy"},
+    {"code":"S", "ru":"Прочие услуги", "en":"Other services", "share":0.004, "elasticity":0.024, "origin":"TAG proxy"},
+    {"code":"L, O–Q", "ru":"Недвижимость и социальные отрасли", "en":"Real estate and public services", "share":0.193, "elasticity":null, "origin":"unestimated"}
+  ],
+  "sources": {
+    "accounts":"https://16.rosstat.gov.ru/storage/mediabank/Стат%20справочник_2025.pdf#page=17",
+    "tourism":"https://pravo.tatarstan.ru/file/npa/2025-11/1705335/npa_1705336.pdf#page=3",
+    "elasticity":"https://assets.publishing.service.gov.uk/media/5a804ff5e5274a2e87db9176/webtag-productivity-impacts-tag-unit-a24.pdf#page=28",
+    "macro":"https://digitaleconomylab.ru/del-macro",
+    "inflation_paper":"https://digitaleconomylab.ru/wp-2026-12",
+    "cpi_anchor":"https://rosstat.gov.ru/storage/mediabank/3_16-01-2026.html"
+  }
+}

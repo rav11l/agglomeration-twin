@@ -1,0 +1,227 @@
+<section id="twin-glamping" aria-labelledby="tg-heading">
+  <style>
+  #twin-glamping{--tg-ink:#1c3044;--tg-muted:#4e6070;--tg-line:#cbd6df;--tg-paper:#fbfaf7;--tg-blue:#224e70;max-width:1080px;margin:36px auto;padding:0 18px;color:var(--tg-ink);font:15px/1.55 Inter,system-ui,sans-serif;scroll-margin-top:24px}
+  #twin-glamping *{box-sizing:border-box}#twin-glamping h2{font:650 clamp(26px,4.2vw,40px)/1.12 Georgia,serif;margin:0 0 10px;color:var(--tg-ink)}
+  #twin-glamping p{margin:0 0 14px}#twin-glamping .tg-muted{color:var(--tg-muted)}
+  #twin-glamping .tg-controls{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+  #twin-glamping button{font:inherit;color:var(--tg-ink);cursor:pointer}#twin-glamping button:focus-visible,#twin-glamping a:focus-visible{outline:3px solid #b6672b;outline-offset:3px}
+  #twin-glamping .tg-controls button{padding:7px 13px;border:1px solid var(--tg-line);background:#fff;border-radius:4px;min-height:40px}#twin-glamping .tg-controls [aria-pressed=true]{background:var(--tg-blue);color:#fff;border-color:var(--tg-blue)}
+  #twin-glamping .tg-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(240px,1fr);gap:14px;align-items:start}
+  #twin-glamping .tg-map{position:relative;overflow:hidden;border:1px solid var(--tg-line);background:#edf3f5;border-radius:6px;height:370px}
+  #twin-glamping canvas{width:100%;height:100%;display:block}#twin-glamping .tg-pin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#275a79;color:#fff;box-shadow:0 1px 4px #17283955;padding:0;font-size:12px;font-weight:750;z-index:1}
+  #twin-glamping .tg-pin[aria-pressed=true]{background:#9e422b;z-index:2;box-shadow:0 0 0 4px #9e422b44}#twin-glamping .tg-pin[hidden]{display:none}
+  #twin-glamping .tg-sidebar{min-width:0}#twin-glamping .tg-detail{padding:12px 13px;border:1px solid var(--tg-line);border-radius:6px;background:var(--tg-paper);min-height:143px}
+  #twin-glamping .tg-detail h3{font-size:18px;margin:0 0 4px}#twin-glamping .tg-detail p{margin:0 0 5px}#twin-glamping .tg-links{display:flex;flex-wrap:wrap;gap:6px 13px;margin-top:8px;font-size:13px}
+  #twin-glamping a{color:#1d5274;text-decoration:underline;text-underline-offset:3px}#twin-glamping .tg-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0 0;padding:0;list-style:none}
+  #twin-glamping .tg-list button{width:100%;min-height:40px;background:#fff;border:1px solid var(--tg-line);border-radius:4px;text-align:left;padding:5px 7px;font-size:13px;line-height:1.25}
+  #twin-glamping .tg-list button[aria-pressed=true]{border-color:#9e422b;background:#fff3ec}#twin-glamping .tg-list b{color:#7c3828;margin-right:5px}#twin-glamping .tg-credit{margin:8px 0 0;font-size:12px;color:var(--tg-muted)}
+  @media(max-width:730px){#twin-glamping .tg-layout{grid-template-columns:1fr}#twin-glamping .tg-map{height:320px}}
+  @media(max-width:392px){#twin-glamping{padding:0 10px}#twin-glamping .tg-map{height:287px}}
+  </style>
+  <h2 id="tg-heading">Глэмпинги и загородный отдых</h2>
+  <p class="tg-muted" data-tg="intro">Выберите площадку, чтобы открыть адрес и маршрут. Карта охватывает три агломерации Татарстана.</p>
+  <div class="tg-controls" role="group" aria-label="Направление"></div>
+  <div class="tg-layout">
+    <div class="tg-map" aria-label="Карта объектов"><canvas aria-hidden="true"></canvas></div>
+    <div class="tg-sidebar">
+      <article class="tg-detail" aria-live="polite" aria-atomic="true"></article>
+      <ul class="tg-list" aria-label="Список объектов"></ul>
+    </div>
+  </div>
+  <p class="tg-credit"><span data-tg="credit">Границы муниципалитетов</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+  <noscript><p>Ак Су, Утрау, Мингер, Urman Camp, Геометрия, Lebedino ECO, Тарловка и Бушидо Парк.</p></noscript>
+  <script type="application/json" class="tg-data">__TG_DATA__</script>
+  <script>
+  (() => {
+    const script = document.currentScript;
+    const section = script.closest('#twin-glamping');
+    if (!section || section.dataset.initialized) return;
+    section.dataset.initialized = 'true';
+    const {places, contours, bounds} = JSON.parse(section.querySelector('.tg-data').textContent);
+    const host = document.getElementById('dgl-tw');
+    const query = new URLSearchParams(location.search);
+    const controls = section.querySelector('.tg-controls');
+    const map = section.querySelector('.tg-map');
+    const canvas = map.querySelector('canvas');
+    const detail = section.querySelector('.tg-detail');
+    const list = section.querySelector('.tg-list');
+    const words = {
+      ru:{heading:'Глэмпинги и загородный отдых',short:'Глэмпинги',intro:'Выберите площадку, чтобы открыть адрес и маршрут. Карта охватывает три агломерации Татарстана.',credit:'Границы муниципалитетов',direction:'Направление',map:'Карта объектов',list:'Список объектов',all:'Весь Татарстан',west:'Казанское направление',kama:'Камское направление',south:'Юго-восток',route:'Маршрут',site:'Сайт объекта',description:'Описание',coords:'Источник координат'},
+      en:{heading:'Glamping and countryside stays',short:'Glamping',intro:'Select a place for its address and directions. The map covers Tatarstan’s three agglomerations.',credit:'Municipal boundaries',direction:'Area',map:'Map of places',list:'List of places',all:'All Tatarstan',west:'Kazan area',kama:'Kama area',south:'Southeast',route:'Directions',site:'Website',description:'Details',coords:'Coordinate source'}
+    };
+    const cities = [['Казань','Kazan',55.79,49.12],['Набережные Челны','Naberezhnye Chelny',55.74,52.411],['Альметьевск','Almetyevsk',54.897,52.30]];
+    const paths = contours.map(contour => new Path2D(contour));
+    const language = () => (host?.dataset.lang || query.get('lang')) === 'en' ? 'en' : 'ru';
+    const translate = () => words[language()];
+    const placeName = place => place[language()];
+    const field = (place, name) => place[name + (language() === 'ru' ? 'Ru' : 'En')];
+    const project = (lat, lon) => [lon * Math.cos(55.6 * Math.PI / 180) * 100, -lat * 100];
+    const areas = ['all','west','kama','south'];
+    let area = 'all';
+    let selected = places[0];
+    let menuLink;
+
+    function element(tag, text) {
+      const item = document.createElement(tag);
+      if (text) item.textContent = text;
+      return item;
+    }
+
+    function link(text, url) {
+      const anchor = element('a', text);
+      anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      return anchor;
+    }
+
+    function button(text, name, action) {
+      const node = element('button', text);
+      node.type = 'button';
+      node.setAttribute('aria-label', name);
+      node.addEventListener('click', action);
+      return node;
+    }
+
+    function showPlace(place) {
+      selected = place;
+      const t = translate();
+      const links = element('div');
+      links.className = 'tg-links';
+      const route = `https://yandex.ru/maps/?rtext=~${place.lat}%2C${place.lon}&rtt=auto`;
+      links.append(link(t.route, route), link(place.direct ? t.site : t.description, place.source));
+      if (place.source !== place.coordinateSource) links.append(link(t.coords, place.coordinateSource));
+      detail.replaceChildren(element('h3', placeName(place)), element('p', field(place,'location')), element('p', field(place,'type')), links);
+      section.querySelectorAll('[data-place]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.place === place.id)));
+    }
+
+    const pinButtons = places.map((place, i) => {
+      const pin = button(String(i + 1), placeName(place), () => showPlace(place));
+      pin.className = 'tg-pin';
+      pin.dataset.place = place.id;
+      map.append(pin);
+      return pin;
+    });
+
+    function draw() {
+      const width = map.clientWidth, height = map.clientHeight;
+      if (!width || !height) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      const ctx = canvas.getContext('2d');
+      const shown = places.filter(p => area === 'all' || p.area === area);
+      let [left, top, right, bottom] = bounds;
+      if (area !== 'all') {
+        const city = cities[areas.indexOf(area) - 1];
+        const points = shown.map(p => project(p.lat, p.lon));
+        points.push(project(city[2], city[3]));
+        left = Math.min(...points.map(p=>p[0])) - 18;
+        right = Math.max(...points.map(p=>p[0])) + 18;
+        top = Math.min(...points.map(p=>p[1])) - 16;
+        bottom = Math.max(...points.map(p=>p[1])) + 16;
+      }
+      const scale = Math.min((width - 32) / (right - left), (height - 32) / (bottom - top));
+      const dx = width / 2 - (left + right) / 2 * scale;
+      const dy = height / 2 - (top + bottom) / 2 * scale;
+      ctx.setTransform(scale * ratio, 0, 0, scale * ratio, dx * ratio, dy * ratio);
+      ctx.lineWidth = 1 / scale;
+      ctx.fillStyle = '#f9f7ee';
+      ctx.strokeStyle = '#a9bac5';
+      for (const path of paths) { ctx.fill(path, 'evenodd'); ctx.stroke(path); }
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
+      for (const [ru,en,lat,lon] of cities) {
+        const [px,py] = project(lat,lon);
+        const x = px * scale + dx, y = py * scale + dy;
+        if (x < 8 || y < 10 || x > width - 8 || y > height - 10) continue;
+        const label = language() === 'ru' ? ru : en;
+        ctx.fillStyle = '#52677b';
+        ctx.beginPath(); ctx.arc(x,y,2.8,0,Math.PI*2); ctx.fill();
+        ctx.textAlign = x + ctx.measureText(label).width + 9 > width ? 'right' : 'left';
+        const lx = x + (ctx.textAlign === 'right' ? -6 : 6);
+        ctx.lineWidth = 3; ctx.strokeStyle = '#f8f7ef'; ctx.strokeText(label,lx,y+13);
+        ctx.fillStyle = '#22384d'; ctx.fillText(label,lx,y+13);
+      }
+      const positions = [];
+      for (const [i, place] of places.entries()) {
+        const pin = pinButtons[i];
+        pin.hidden = !shown.includes(place);
+        if (pin.hidden) continue;
+        const [px, py] = project(place.lat, place.lon);
+        const x = px * scale + dx, y = py * scale + dy;
+        let px2 = x, py2 = y;
+        for (let step = 0; positions.some(([a,b]) => Math.hypot(px2-a,py2-b)<29) && step<10; step++) {
+          const angle = step * 2.4;
+          px2 = Math.min(width-16, Math.max(16, x + Math.cos(angle)*(21+step*5)));
+          py2 = Math.min(height-16, Math.max(16, y + Math.sin(angle)*(21+step*5)));
+        }
+        positions.push([px2,py2]);
+        if (px2 !== x || py2 !== y) {
+          ctx.strokeStyle='#657e91'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(px2,py2); ctx.stroke();
+        }
+        pin.style.left = `${px2}px`;
+        pin.style.top = `${py2}px`;
+      }
+    }
+
+    function render() {
+      const t = translate();
+      section.querySelector('#tg-heading').textContent = t.heading;
+      section.querySelector('[data-tg="intro"]').textContent = t.intro;
+      section.querySelector('[data-tg="credit"]').textContent = t.credit;
+      if (menuLink) menuLink.textContent = t.short;
+      controls.setAttribute('aria-label', t.direction);
+      list.setAttribute('aria-label', t.list);
+      map.setAttribute('aria-label', t.map);
+      controls.replaceChildren(...areas.map(key => {
+        const node = button(t[key],t[key], () => {
+          area = key;
+          if (area !== 'all' && selected.area !== area) selected = places.find(place => place.area === area);
+          render();
+          controls.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+        });
+        node.setAttribute('aria-pressed', String(area === key));
+        return node;
+      }));
+      const items = [];
+      for (const [i, place] of places.entries()) {
+        pinButtons[i].setAttribute('aria-label', placeName(place));
+        if (area !== 'all' && place.area !== area) continue;
+        const li = element('li');
+        const node = button('',placeName(place), () => showPlace(place));
+        node.dataset.place = place.id;
+        node.append(element('b',String(i+1)), document.createTextNode(placeName(place)));
+        li.append(node);
+        items.push(li);
+      }
+      list.replaceChildren(...items);
+      showPlace(selected);
+      draw();
+    }
+
+    function integrate() {
+      const sectionAfter = host?.querySelector('#tw-connectivity-forecast') || host?.querySelector('#tw-aggtr');
+      if (sectionAfter) sectionAfter.after(section);
+      const nav = host?.querySelector('#tw-nav');
+      if (nav && !nav.querySelector('a[href="#twin-glamping"]')) {
+        const nearby = nav.querySelector('a[href="#tw-connectivity-forecast"]') || nav.querySelector('a[data-t="tw-aggtr"]');
+        menuLink = element('a', translate().short);
+        menuLink.href = '#twin-glamping';
+        if (nearby) nearby.after(menuLink);
+        else (nav.querySelector('.g:last-child') || nav).append(menuLink);
+        menuLink.addEventListener('click', () => {
+          const menu = nav.closest('details');
+          if (menu && matchMedia('(max-width:1199px)').matches) menu.open = false;
+        });
+      }
+      render();
+      if (location.hash === '#twin-glamping') section.scrollIntoView();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', integrate, {once:true});
+    else integrate();
+    if (host) new MutationObserver(render).observe(host, {attributes:true, attributeFilter:['data-lang']});
+    new ResizeObserver(draw).observe(map);
+  })();
+  </script>
+</section>
