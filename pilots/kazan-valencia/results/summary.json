@@ -1,0 +1,38 @@
+{
+  "valencia": {
+    "pre_dana": {
+      "pearson_raw": {
+        "rho": 0.4472135954999579,
+        "random_labels_fraction": 0.6666666666666666,
+        "allocations": 6
+      },
+      "pearson_excess_vs_spain": {
+        "rho": 0.0,
+        "random_labels_fraction": 1.0,
+        "allocations": 6
+      }
+    },
+    "year_2024": {
+      "pearson_raw": {
+        "rho": -0.4472135954999579,
+        "random_labels_fraction": 0.6666666666666666,
+        "allocations": 6
+      },
+      "pearson_excess_vs_spain": {
+        "rho": 0.0,
+        "random_labels_fraction": 1.0,
+        "allocations": 6
+      }
+    }
+  },
+  "kazan": {
+    "pearson_mom": {
+      "two_way_volume": 0.5,
+      "outbound_share": -0.1
+    },
+    "pearson_yoy": {
+      "two_way_volume": 0.5,
+      "outbound_share": -0.1
+    }
+  }
+}
