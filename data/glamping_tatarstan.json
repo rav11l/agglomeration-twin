@@ -45,6 +45,21 @@
     "direct": true
   },
   {
+    "id": "the-kamsky",
+    "ru": "The Камский",
+    "en": "The Kamsky",
+    "area": "west",
+    "lat": 55.201335,
+    "lon": 49.285763,
+    "locationRu": "Камское Устье, ул. Большая Волга, 4",
+    "locationEn": "Kamskoye Ustye, 4 Bolshaya Volga Street",
+    "typeRu": "Эко-отель с отдельными домиками",
+    "typeEn": "Eco-hotel with standalone cabins",
+    "source": "https://thekamsky.ru/",
+    "coordinateSource": "https://www.visit-tatarstan.com/guides/otkryvaya-tatarstan-avtomarshrut-po-gostepriimnoy-respublike/",
+    "direct": true
+  },
+  {
     "id": "urman",
     "ru": "Urman Camp",
     "en": "Urman Camp",
