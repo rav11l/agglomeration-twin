@@ -1,0 +1,30 @@
+{
+  "valuationYear": 2026,
+  "socialRate": 5,
+  "financialRate": 8,
+  "growthYears": 15,
+  "adoption": [0.3333333333333333, 0.6666666666666666, 1],
+  "stages": {
+    "ferry": {
+      "daily": 900, "minutes": 15, "kilometers": 0, "timePrice": 300, "kmPrice": 0,
+      "fare": 0, "inducedShare": 10, "growth": 1, "external": 0,
+      "life": 25, "construction": [1],
+      "fixedMaintenance": 0.15, "maintenancePct": 0,
+      "renewalPeriod": 12, "renewalPct": 18
+    },
+    "first": {
+      "daily": 12000, "minutes": 23, "kilometers": 10, "timePrice": 600, "kmPrice": 8,
+      "fare": 200, "inducedShare": 15, "growth": 1, "external": 0,
+      "life": 50, "construction": [0.10, 0.20, 0.25, 0.25, 0.20],
+      "fixedMaintenance": 0, "maintenancePct": 1.5,
+      "renewalPeriod": 15, "renewalPct": 10
+    },
+    "second": {
+      "daily": 6000, "minutes": 14, "kilometers": 6, "timePrice": 600, "kmPrice": 8,
+      "fare": 0, "inducedShare": 15, "growth": 1, "external": 0,
+      "life": 50, "construction": [0.15, 0.25, 0.35, 0.25],
+      "fixedMaintenance": 0, "maintenancePct": 1.5,
+      "renewalPeriod": 15, "renewalPct": 10
+    }
+  }
+}
