@@ -95,6 +95,7 @@
     "site/assets/fonts/twin_5.ttf",
     "site/connectivity-forecast.js",
     "site/connectivity-forecast.template.js",
+    "site/connectivity-publication.css",
     "site/culture_extension.html",
     "site/fonts/publication.css",
     "site/geo-annotation.html",
