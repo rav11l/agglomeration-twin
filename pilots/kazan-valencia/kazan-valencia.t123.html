@@ -14,7 +14,9 @@
       margin: 0 0 12px; color: var(--kv-ink);
       font: 650 clamp(26px, 4.2vw, 40px)/1.13 Georgia, serif;
     }
-    #tw-kazan-valencia h3 { margin: 24px 0 8px; font: 650 21px/1.25 Georgia, serif; }
+    #tw-kazan-valencia .kv-case { border-top: 2px solid var(--kv-accent); padding-top: 16px; }
+    #tw-kazan-valencia h3 { margin: 0 0 12px; font: 650 clamp(22px, 3vw, 30px)/1.2 Georgia, serif; }
+    #tw-kazan-valencia h4 { margin: 24px 0 8px; font: 650 21px/1.25 Georgia, serif; }
     #tw-kazan-valencia p { max-width: 78ch; margin: 0 0 12px; }
     #tw-kazan-valencia .kv-summary {
       padding: 14px 16px; border-left: 3px solid var(--kv-accent); background: var(--kv-paper);
@@ -32,76 +34,82 @@
     #tw-kazan-valencia :is(a, [tabindex]):focus-visible { outline: 2px solid var(--kv-accent); outline-offset: 3px; }
   </style>
   <div data-kv-lang="ru" lang="ru">
-    <h2 id="kv-title">Видно ли агломерацию по тратам?</h2>
-    <p class="kv-summary"><strong>Пилот Казань — Валенсия.</strong> Мислата и Патерна входят в одну группу по числу поездок с Валенсией. После вычитания общенациональной динамики потребления связь расходов с ядром в Мислате составила <strong>+0,49</strong>, а в Патерне <strong>−0,43</strong>. Сопоставление охватывает четыре муниципалитета.</p>
-    <h3 id="kv-valencia-ru">Валенсия</h3>
-    <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-valencia-ru">
-      <table aria-labelledby="kv-valencia-ru">
-        <thead><tr><th scope="col">Муниципалитет</th><th scope="col">Группа поездок с ядром</th><th scope="col" class="kv-number">Связь трат</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Мислата</th><td>Свыше 100 тыс. в день</td><td class="kv-number">+0,49</td></tr>
-          <tr><th scope="row">Патерна</th><td>Свыше 100 тыс. в день</td><td class="kv-number">−0,43</td></tr>
-          <tr><th scope="row">Бурхасот</th><td>Следующая группа, свыше 50 тыс.</td><td class="kv-number">−0,17</td></tr>
-          <tr><th scope="row">Торрент</th><td>Следующая группа, свыше 50 тыс.</td><td class="kv-number">+0,24</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="kv-note">Связь трат — корреляция с Валенсией по 21 месяцу, с января 2023 по сентябрь 2024 года, после вычитания динамики Испании. Группы поездок — оценки EMT за апрель 2024 года.</p>
-    <h3 id="kv-kazan-ru">Казань</h3>
-    <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-kazan-ru">
-      <table aria-labelledby="kv-kazan-ru">
-        <thead><tr><th scope="col">Район</th><th scope="col" class="kv-number">Связь трат</th><th scope="col" class="kv-number">Поездки в обе стороны</th><th scope="col" class="kv-number">Доля поездок в Казань</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Зеленодольский</th><td class="kv-number">+0,99</td><td class="kv-number">35 193</td><td class="kv-number">30,2%</td></tr>
-          <tr><th scope="row">Пестречинский</th><td class="kv-number">+0,98</td><td class="kv-number">30 136</td><td class="kv-number">51,9%</td></tr>
-          <tr><th scope="row">Лаишевский</th><td class="kv-number">+0,96</td><td class="kv-number">50 519</td><td class="kv-number">55,3%</td></tr>
-          <tr><th scope="row">Высокогорский</th><td class="kv-number">+0,93</td><td class="kv-number">32 924</td><td class="kv-number">49,9%</td></tr>
-          <tr><th scope="row">Верхнеуслонский</th><td class="kv-number">+0,82</td><td class="kv-number">17 900</td><td class="kv-number">46,7%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="kv-note">Траты по СберИндексу, февраль 2023 — сентябрь 2024. Поездки по опубликованному фрагменту матрицы ИПП РТ за 2022 год. Доля рассчитана среди направлений этого фрагмента, включая поездки внутри района.</p>
-    <p>Зеленодольский район лидирует по синхронности расходов, Лаишевский — по объёму и доле поездок с ядром. Для решений о границах поясов полезно видеть все три показателя рядом.</p>
-    <nav class="kv-links" aria-label="Материалы пилота">
-      <a href="https://github.com/rav11l/agglomeration-twin/blob/main/pilots/kazan-valencia/README.md">Методика и код</a>
-      <a href="https://doi.org/10.5281/zenodo.25087312">Заметка и результаты · Zenodo</a>
-    </nav>
+    <h2 id="kv-title">Международные сопоставления</h2>
+    <article class="kv-case" aria-labelledby="kv-case-ru">
+      <h3 id="kv-case-ru">Казань — Валенсия</h3>
+      <p class="kv-summary">Мислата и Патерна входят в одну группу по числу поездок с Валенсией. После вычитания общенациональной динамики потребления связь расходов с ядром в Мислате составила <strong>+0,49</strong>, а в Патерне <strong>−0,43</strong>. Сопоставление охватывает четыре муниципалитета.</p>
+      <h4 id="kv-valencia-ru">Валенсия</h4>
+      <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-valencia-ru">
+        <table aria-labelledby="kv-valencia-ru">
+          <thead><tr><th scope="col">Муниципалитет</th><th scope="col">Группа поездок с ядром</th><th scope="col" class="kv-number">Связь трат</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Мислата</th><td>Свыше 100 тыс. в день</td><td class="kv-number">+0,49</td></tr>
+            <tr><th scope="row">Патерна</th><td>Свыше 100 тыс. в день</td><td class="kv-number">−0,43</td></tr>
+            <tr><th scope="row">Бурхасот</th><td>Следующая группа, свыше 50 тыс.</td><td class="kv-number">−0,17</td></tr>
+            <tr><th scope="row">Торрент</th><td>Следующая группа, свыше 50 тыс.</td><td class="kv-number">+0,24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kv-note">Связь трат — корреляция с Валенсией по 21 месяцу, с января 2023 по сентябрь 2024 года, после вычитания динамики Испании. Группы поездок — оценки EMT за апрель 2024 года.</p>
+      <h4 id="kv-kazan-ru">Казань</h4>
+      <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-kazan-ru">
+        <table aria-labelledby="kv-kazan-ru">
+          <thead><tr><th scope="col">Район</th><th scope="col" class="kv-number">Связь трат</th><th scope="col" class="kv-number">Поездки в обе стороны</th><th scope="col" class="kv-number">Доля поездок в Казань</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Зеленодольский</th><td class="kv-number">+0,99</td><td class="kv-number">35 193</td><td class="kv-number">30,2%</td></tr>
+            <tr><th scope="row">Пестречинский</th><td class="kv-number">+0,98</td><td class="kv-number">30 136</td><td class="kv-number">51,9%</td></tr>
+            <tr><th scope="row">Лаишевский</th><td class="kv-number">+0,96</td><td class="kv-number">50 519</td><td class="kv-number">55,3%</td></tr>
+            <tr><th scope="row">Высокогорский</th><td class="kv-number">+0,93</td><td class="kv-number">32 924</td><td class="kv-number">49,9%</td></tr>
+            <tr><th scope="row">Верхнеуслонский</th><td class="kv-number">+0,82</td><td class="kv-number">17 900</td><td class="kv-number">46,7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kv-note">Траты по СберИндексу, февраль 2023 — сентябрь 2024. Поездки по опубликованному фрагменту матрицы ИПП РТ за 2022 год. Доля рассчитана среди направлений этого фрагмента, включая поездки внутри района.</p>
+      <p>Зеленодольский район лидирует по синхронности расходов, Лаишевский — по объёму и доле поездок с ядром. Для решений о границах поясов полезно видеть все три показателя рядом.</p>
+      <nav class="kv-links" aria-label="Материалы пилота">
+        <a href="https://github.com/rav11l/agglomeration-twin/blob/main/pilots/kazan-valencia/README.md">Методика и код</a>
+        <a href="https://doi.org/10.5281/zenodo.25087312">Заметка и результаты · Zenodo</a>
+      </nav>
+    </article>
   </div>
   <div data-kv-lang="en" lang="en" hidden>
-    <h2 id="kv-title-en">Can Spending Patterns Reveal an Agglomeration?</h2>
-    <p class="kv-summary"><strong>Kazan–València pilot.</strong> Mislata and Paterna are in the same travel band with València. After subtracting the national consumption trend, spending correlated <strong>+0.49</strong> with València in Mislata and <strong>−0.43</strong> in Paterna. The comparison covers four municipalities.</p>
-    <h3 id="kv-valencia-en">València</h3>
-    <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-valencia-en">
-      <table aria-labelledby="kv-valencia-en">
-        <thead><tr><th scope="col">Municipality</th><th scope="col">Travel band with the core</th><th scope="col" class="kv-number">Spending correlation</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Mislata</th><td>Over 100,000 per day</td><td class="kv-number">+0.49</td></tr>
-          <tr><th scope="row">Paterna</th><td>Over 100,000 per day</td><td class="kv-number">−0.43</td></tr>
-          <tr><th scope="row">Burjassot</th><td>Next band, over 50,000</td><td class="kv-number">−0.17</td></tr>
-          <tr><th scope="row">Torrent</th><td>Next band, over 50,000</td><td class="kv-number">+0.24</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="kv-note">Spending correlations use 21 months from January 2023 to September 2024, after subtracting Spain’s national trend. Travel bands come from EMT’s April 2024 estimates.</p>
-    <h3 id="kv-kazan-en">Kazan</h3>
-    <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-kazan-en">
-      <table aria-labelledby="kv-kazan-en">
-        <thead><tr><th scope="col">District</th><th scope="col" class="kv-number">Spending correlation</th><th scope="col" class="kv-number">Two-way trips</th><th scope="col" class="kv-number">Share to Kazan</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Zelenodolsky</th><td class="kv-number">+0.99</td><td class="kv-number">35,193</td><td class="kv-number">30.2%</td></tr>
-          <tr><th scope="row">Pestrechinsky</th><td class="kv-number">+0.98</td><td class="kv-number">30,136</td><td class="kv-number">51.9%</td></tr>
-          <tr><th scope="row">Laishevsky</th><td class="kv-number">+0.96</td><td class="kv-number">50,519</td><td class="kv-number">55.3%</td></tr>
-          <tr><th scope="row">Vysokogorsky</th><td class="kv-number">+0.93</td><td class="kv-number">32,924</td><td class="kv-number">49.9%</td></tr>
-          <tr><th scope="row">Verkhneuslonsky</th><td class="kv-number">+0.82</td><td class="kv-number">17,900</td><td class="kv-number">46.7%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="kv-note">SberIndex spending changes cover February 2023 to September 2024. Trips come from the published portion of the IPP RT matrix for 2022. The share uses the destinations in that matrix, including trips within each district.</p>
-    <p>Zelenodolsky leads on spending co-movement. Laishevsky leads on trip volume and share. Showing all three measures helps when reviewing agglomeration boundaries.</p>
-    <nav class="kv-links" aria-label="Pilot materials">
-      <a href="https://github.com/rav11l/agglomeration-twin/blob/main/pilots/kazan-valencia/README.md">Method and code</a>
-      <a href="https://doi.org/10.5281/zenodo.25087312">Technical note and results · Zenodo</a>
-    </nav>
+    <h2 id="kv-title-en">International comparisons</h2>
+    <article class="kv-case" aria-labelledby="kv-case-en">
+      <h3 id="kv-case-en">Kazan–València</h3>
+      <p class="kv-summary">Mislata and Paterna are in the same travel band with València. After subtracting the national consumption trend, spending correlated <strong>+0.49</strong> with València in Mislata and <strong>−0.43</strong> in Paterna. The comparison covers four municipalities.</p>
+      <h4 id="kv-valencia-en">València</h4>
+      <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-valencia-en">
+        <table aria-labelledby="kv-valencia-en">
+          <thead><tr><th scope="col">Municipality</th><th scope="col">Travel band with the core</th><th scope="col" class="kv-number">Spending correlation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mislata</th><td>Over 100,000 per day</td><td class="kv-number">+0.49</td></tr>
+            <tr><th scope="row">Paterna</th><td>Over 100,000 per day</td><td class="kv-number">−0.43</td></tr>
+            <tr><th scope="row">Burjassot</th><td>Next band, over 50,000</td><td class="kv-number">−0.17</td></tr>
+            <tr><th scope="row">Torrent</th><td>Next band, over 50,000</td><td class="kv-number">+0.24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kv-note">Spending correlations use 21 months from January 2023 to September 2024, after subtracting Spain’s national trend. Travel bands come from EMT’s April 2024 estimates.</p>
+      <h4 id="kv-kazan-en">Kazan</h4>
+      <div class="kv-table" role="region" tabindex="0" aria-labelledby="kv-kazan-en">
+        <table aria-labelledby="kv-kazan-en">
+          <thead><tr><th scope="col">District</th><th scope="col" class="kv-number">Spending correlation</th><th scope="col" class="kv-number">Two-way trips</th><th scope="col" class="kv-number">Share to Kazan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zelenodolsky</th><td class="kv-number">+0.99</td><td class="kv-number">35,193</td><td class="kv-number">30.2%</td></tr>
+            <tr><th scope="row">Pestrechinsky</th><td class="kv-number">+0.98</td><td class="kv-number">30,136</td><td class="kv-number">51.9%</td></tr>
+            <tr><th scope="row">Laishevsky</th><td class="kv-number">+0.96</td><td class="kv-number">50,519</td><td class="kv-number">55.3%</td></tr>
+            <tr><th scope="row">Vysokogorsky</th><td class="kv-number">+0.93</td><td class="kv-number">32,924</td><td class="kv-number">49.9%</td></tr>
+            <tr><th scope="row">Verkhneuslonsky</th><td class="kv-number">+0.82</td><td class="kv-number">17,900</td><td class="kv-number">46.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kv-note">SberIndex spending changes cover February 2023 to September 2024. Trips come from the published portion of the IPP RT matrix for 2022. The share uses the destinations in that matrix, including trips within each district.</p>
+      <p>Zelenodolsky leads on spending co-movement. Laishevsky leads on trip volume and share. Showing all three measures helps when reviewing agglomeration boundaries.</p>
+      <nav class="kv-links" aria-label="Pilot materials">
+        <a href="https://github.com/rav11l/agglomeration-twin/blob/main/pilots/kazan-valencia/README.md">Method and code</a>
+        <a href="https://doi.org/10.5281/zenodo.25087312">Technical note and results · Zenodo</a>
+      </nav>
+    </article>
   </div>
   <script>
     (() => {
@@ -128,7 +136,7 @@
         const item = document.createElement('a');
         item.href = '#tw-kazan-valencia';
         item.dataset.t = 'tw-kazan-valencia';
-        item.innerHTML = '<span data-ru>Казань — Валенсия</span><span data-en>Kazan–València</span>';
+        item.innerHTML = '<span data-ru>Международные сопоставления</span><span data-en>International comparisons</span>';
         const nearby = nav.querySelector('a[href="#tw-connectivity-horizons"]') || nav.querySelector('a[href="#tw-access"]');
         if (nearby) nearby.after(item);
         else nav.append(item);
