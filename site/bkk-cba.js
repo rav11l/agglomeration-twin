@@ -72,12 +72,15 @@ const bkkLifecycle = (() => {
     }
     const summary = summarize(series, rates);
     return {
-      ...summary, series, trips,
+      ...summary, series, trips, opening: stage.opening,
       trafficThreshold: summary.benefits > 0 ? stage.daily * summary.costs / summary.benefits : null
     };
   }
 
   function combine(first, second, rates) {
+    if (second.opening <= first.opening) {
+      throw new RangeError("The second bridge must open after the first bridge.");
+    }
     const series = new Map(first.series.map(row => [row.year, {...row}]));
     for (const row of second.series) {
       const other = series.get(row.year);

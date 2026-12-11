@@ -1,5 +1,6 @@
 <style>
   #tw-bkk-cba{--cba-blue:#173e78;--cba-line:#dfd9d0;max-width:1080px;margin:24px auto;padding:22px 18px;box-sizing:border-box;border:1px solid var(--cba-line);background:#fbfaf7;color:#202832;font:15px/1.55 Inter,system-ui,sans-serif;scroll-margin-top:90px}
+  #tw-bkk-cba [hidden]{display:none!important}
   #tw-bkk-cba h2{margin:0 0 10px;color:var(--cba-blue);font:600 clamp(24px,4vw,34px)/1.2 "Source Serif 4",Georgia,serif}
   #tw-bkk-cba p{margin:8px 0}
   #tw-bkk-cba fieldset{border:1px solid var(--cba-line);margin:12px 0;padding:12px}
@@ -60,6 +61,7 @@ __BKK_CBA_ENGINE__
       actual: "Поездок в сутки при выбранной доплате без учёта разгона и роста",
       threshold: "Поездок в сутки при нулевой доплате для общественного NPV = 0",
       error: "Проверьте значения в полях. При неполных вводах результаты скрыты.",
+      orderError: "Год запуска второго моста должен быть позже первого. Уточните годы, чтобы увидеть расчёт второго моста и пакета двух мостов.",
       detail: "Как устроен расчёт",
       method: [
         "Горизонт работы переправы — 25 лет, мостов — 50 лет. Базовые капзатраты и график взяты из сценариев БКК. Строительство распределено по годам до открытия. Включены ежегодное содержание и периодический капитальный ремонт. Остаточная стоимость принята равной нулю.",
@@ -89,6 +91,7 @@ __BKK_CBA_ENGINE__
       actual: "Trips per day at the selected charge before ramp-up and growth",
       threshold: "Zero-charge trips per day needed for a social NPV of zero",
       error: "Check the inputs. Results are hidden when inputs are incomplete.",
+      orderError: "The second bridge must open after the first. Adjust the opening years to calculate the second bridge and the combined package.",
       detail: "How the calculation works",
       method: [
         "The ferry operates for 25 years and the bridges for 50. Baseline capital costs and dates come from the Kazan Ring options. Construction spending is phased before opening. Costs include routine maintenance and periodic rehabilitation. Residual value is assumed to be zero.",
@@ -139,21 +142,29 @@ __BKK_CBA_ENGINE__
         stress.hidden = true;
         return;
       }
-      status.textContent = "";
+      const validOrder = settings.stages.second.opening > settings.stages.first.opening;
+      status.textContent = validOrder ? "" : words.orderError;
       output.hidden = false;
-      stress.hidden = false;
       const stage = settings.stages[selected];
-      const outcomes = stages.map(key => bkkLifecycle.evaluate(settings.stages[key], settings));
-      outcomes.push(bkkLifecycle.combine(outcomes[1], outcomes[2], settings));
-      const rows = outcomes.map((row, index) =>
-        `<tr><th scope="row">${words.names[index]}</th>${values(row, number).map(value => `<td>${value}</td>`).join("")}</tr>`);
+      const outcomes = stages.map(key => key === "second" && !validOrder
+        ? null : bkkLifecycle.evaluate(settings.stages[key], settings));
+      outcomes.push(validOrder ? bkkLifecycle.combine(outcomes[1], outcomes[2], settings) : null);
+      const rows = outcomes.map((row, index) => {
+        const cells = row ? values(row, number) : Array(5).fill("—");
+        return `<tr><th scope="row">${words.names[index]}</th>${cells.map(value => `<td>${value}</td>`).join("")}</tr>`;
+      });
       output.querySelector("tbody").innerHTML = rows.join("");
       const current = outcomes[stages.indexOf(selected)];
-      section.querySelector("[data-cba-metrics]").innerHTML =
-        `<dt>${words.actual}</dt><dd>${round.format(current.trips.daily)}</dd><dt>${words.threshold}</dt><dd>${
-          current.trafficThreshold === null ? "—" : round.format(current.trafficThreshold)}</dd>`;
-      section.querySelector("[data-cba-stress]").innerHTML = bkkLifecycle.sensitivity(stage, settings)
-        .map((value, index) => `<dt>${words.shocks[index]}</dt><dd>${number(value)}</dd>`).join("");
+      const metrics = section.querySelector("[data-cba-metrics]");
+      metrics.hidden = !current;
+      stress.hidden = !current;
+      if (current) {
+        metrics.innerHTML =
+          `<dt>${words.actual}</dt><dd>${round.format(current.trips.daily)}</dd><dt>${words.threshold}</dt><dd>${
+            current.trafficThreshold === null ? "—" : round.format(current.trafficThreshold)}</dd>`;
+        section.querySelector("[data-cba-stress]").innerHTML = bkkLifecycle.sensitivity(stage, settings)
+          .map((value, index) => `<dt>${words.shocks[index]}</dt><dd>${number(value)}</dd>`).join("");
+      }
       const ferry = settings.stages.ferry;
       const pilot = 250 * 2 * 250 * ferry.minutes / 60 * ferry.timePrice / 1e6;
       const pilotFormat = new Intl.NumberFormat(language === "ru" ? "ru-RU" : "en-GB", {maximumFractionDigits:1});
