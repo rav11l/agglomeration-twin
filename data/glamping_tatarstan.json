@@ -60,6 +60,21 @@
     "direct": true
   },
   {
+    "id": "maslovka",
+    "ru": "Масловка",
+    "en": "Maslovka",
+    "area": "west",
+    "lat": 55.425977,
+    "lon": 50.017715,
+    "locationRu": "Рыбно-Слободский район, с. Масловка, ул. Пролетарская, 121",
+    "locationEn": "Rybno-Slobodsky district, Maslovka, 121 Proletarskaya Street",
+    "typeRu": "Глэмпинг и эко-отель на берегу Камы",
+    "typeEn": "Glamping and eco-hotel on the Kama",
+    "source": "https://xn--80aaf6adeqw.xn--p1acf/",
+    "coordinateSource": "https://turbazy.ru/list/respublika_tatarstan/maslovka.html",
+    "direct": true
+  },
+  {
     "id": "urman",
     "ru": "Urman Camp",
     "en": "Urman Camp",
