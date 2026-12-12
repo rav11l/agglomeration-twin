@@ -23,6 +23,7 @@
   #tw-bkk-cba summary{cursor:pointer;color:var(--cba-blue);font-weight:600}
   #tw-bkk-cba dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
   #tw-bkk-cba dd{margin:0;font-variant-numeric:tabular-nums}
+__BKK_MOBILE_STYLES__
 </style>
 <section id="tw-bkk-cba" aria-labelledby="bkk-cba-heading">
   <h2 id="bkk-cba-heading">Что окупает связность за весь срок службы</h2>
@@ -151,7 +152,8 @@ __BKK_CBA_ENGINE__
       outcomes.push(validOrder ? bkkLifecycle.combine(outcomes[1], outcomes[2], settings) : null);
       const rows = outcomes.map((row, index) => {
         const cells = row ? values(row, number) : Array(5).fill("—");
-        return `<tr><th scope="row">${words.names[index]}</th>${cells.map(value => `<td>${value}</td>`).join("")}</tr>`;
+        return `<tr role="row"><th role="rowheader" scope="row">${words.names[index]}</th>${cells.map((value, i) =>
+          `<td role="cell" data-label="${words.columns[i + 1]}">${value}</td>`).join("")}</tr>`;
       });
       output.querySelector("tbody").innerHTML = rows.join("");
       const current = outcomes[stages.indexOf(selected)];
@@ -185,8 +187,8 @@ __BKK_CBA_ENGINE__
           input(key, settings[key], 0, 15, 0.1, words[key], "rate")).join("")}</div></fieldset>
         <p data-cba-status role="status"></p>
         <div data-cba-results><p id="bkk-cba-unit">${words.unit}</p>
-          <div class="cba-scroll" role="region" tabindex="0" aria-labelledby="bkk-cba-heading"><table aria-describedby="bkk-cba-unit">
-          <thead><tr>${words.columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead><tbody></tbody></table></div>
+          <div class="cba-scroll" role="region" tabindex="0" aria-labelledby="bkk-cba-heading"><table role="table" aria-describedby="bkk-cba-unit">
+          <thead role="rowgroup"><tr role="row">${words.columns.map(label => `<th role="columnheader" scope="col">${label}</th>`).join("")}</tr></thead><tbody role="rowgroup"></tbody></table></div>
           <dl data-cba-metrics></dl>
         <p>${words.pilot}</p>
         <p data-cba-pilot></p></div>

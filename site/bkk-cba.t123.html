@@ -23,6 +23,58 @@
   #tw-bkk-cba summary{cursor:pointer;color:var(--cba-blue);font-weight:600}
   #tw-bkk-cba dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
   #tw-bkk-cba dd{margin:0;font-variant-numeric:tabular-nums}
+:is(#tw-bkk-scenarios,#tw-bkk-cba){
+  width:100%;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#tw-bkk-cba fieldset,#tw-bkk-cba .cba-toolbar label{
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+#tw-bkk-cba .cba-toolbar select{
+  box-sizing:border-box;
+  inline-size:100%;
+  max-inline-size:100%;
+}
+@media(max-width:700px){
+  :is(#tw-bkk-scenarios,#tw-bkk-cba){padding-inline:12px;margin-block:12px}
+  #tw-bkk-cba .cba-toolbar{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+  #tw-bkk-cba .cba-toolbar button{justify-self:start}
+  #tw-bkk-cba .cba-fields{grid-template-columns:minmax(0,1fr)}
+  #tw-bkk-cba :is(input,select,button),#tw-bkk-scenarios .bkk-controls input{min-block-size:44px;font-size:16px}
+  #tw-bkk-scenarios .bkk-controls label{flex:1 1 190px;min-inline-size:0}
+  #tw-bkk-scenarios .bkk-controls input{inline-size:100%}
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) table{
+    display:block;
+    min-width:0;
+  }
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) thead{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) tbody{display:block}
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) tbody tr{display:block;margin-block-end:12px}
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) tbody th{
+    display:block;
+    background:#eef3f9;
+  }
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) td{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(6ch,auto);
+    gap:8px;
+    white-space:normal;
+    text-align:right;
+  }
+  :is(#tw-bkk-scenarios .bkk-scroll,#tw-bkk-cba .cba-scroll) td::before{
+    content:attr(data-label);
+    text-align:left;
+  }
+}
+
 </style>
 <section id="tw-bkk-cba" aria-labelledby="bkk-cba-heading">
   <h2 id="bkk-cba-heading">Что окупает связность за весь срок службы</h2>
@@ -262,7 +314,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
       outcomes.push(validOrder ? bkkLifecycle.combine(outcomes[1], outcomes[2], settings) : null);
       const rows = outcomes.map((row, index) => {
         const cells = row ? values(row, number) : Array(5).fill("—");
-        return `<tr><th scope="row">${words.names[index]}</th>${cells.map(value => `<td>${value}</td>`).join("")}</tr>`;
+        return `<tr role="row"><th role="rowheader" scope="row">${words.names[index]}</th>${cells.map((value, i) =>
+          `<td role="cell" data-label="${words.columns[i + 1]}">${value}</td>`).join("")}</tr>`;
       });
       output.querySelector("tbody").innerHTML = rows.join("");
       const current = outcomes[stages.indexOf(selected)];
@@ -296,8 +349,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
           input(key, settings[key], 0, 15, 0.1, words[key], "rate")).join("")}</div></fieldset>
         <p data-cba-status role="status"></p>
         <div data-cba-results><p id="bkk-cba-unit">${words.unit}</p>
-          <div class="cba-scroll" role="region" tabindex="0" aria-labelledby="bkk-cba-heading"><table aria-describedby="bkk-cba-unit">
-          <thead><tr>${words.columns.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead><tbody></tbody></table></div>
+          <div class="cba-scroll" role="region" tabindex="0" aria-labelledby="bkk-cba-heading"><table role="table" aria-describedby="bkk-cba-unit">
+          <thead role="rowgroup"><tr role="row">${words.columns.map(label => `<th role="columnheader" scope="col">${label}</th>`).join("")}</tr></thead><tbody role="rowgroup"></tbody></table></div>
           <dl data-cba-metrics></dl>
         <p>${words.pilot}</p>
         <p data-cba-pilot></p></div>

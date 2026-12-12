@@ -1,0 +1,85 @@
+<style>
+  @media(max-width:700px){
+    #dgl-tw #tw-metro{grid-template-columns:minmax(0,1fr)}
+    #dgl-tw #tw-metro table{width:100%;min-width:0;table-layout:fixed}
+    #dgl-tw #tw-metro :is(th,td){white-space:normal;overflow-wrap:anywhere}
+    #dgl-tw #tw-metro #tw-mtab :is(th,td):first-child{width:46%}
+  }
+</style>
+<script>
+(() => {
+  "use strict";
+  function mount() {
+    const svg = document.getElementById("tw-msvg");
+    if (!svg) return;
+    const smallScreen = matchMedia("(max-width:700px)");
+    const positions = new WeakMap();
+    // The map uses dark text for line 1, green for line 2, and red for in-marker ridership.
+    const fill = label => label.style.fill.toLowerCase();
+    const station = label => ["#15181c", "rgb(21, 24, 28)", "#2c5f44", "rgb(44, 95, 68)"].includes(fill(label));
+    const fixed = label => ["#c8102e", "rgb(200, 16, 46)"].includes(fill(label));
+    const overlap = (a,b) => Math.max(0,Math.min(a.right,b.right + 2)-Math.max(a.x,b.x - 2)) *
+      Math.max(0,Math.min(a.bottom,b.bottom + 2)-Math.max(a.y,b.y - 2));
+    const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
+    let frame;
+
+    function arrange() {
+      const {width, height} = svg.viewBox.baseVal;
+      if (!width || !height || !svg.getBoundingClientRect().width) return;
+      const texts = [...svg.querySelectorAll("text")];
+      for (const label of texts) {
+        if (!positions.has(label)) {
+          positions.set(label, {
+            x: Number(label.getAttribute("x")), y: Number(label.getAttribute("y")),
+            visibility: label.style.visibility
+          });
+        }
+        const original = positions.get(label);
+        label.setAttribute("x", original.x);
+        label.setAttribute("y", original.y);
+        label.style.visibility = original.visibility;
+      }
+      if (!smallScreen.matches) return;
+
+      const occupied = texts.filter(fixed).map(label => {
+        const b = label.getBBox();
+        return {x:b.x, y:b.y, right:b.x+b.width, bottom:b.y+b.height};
+      });
+      const labels = texts.filter(label => !fixed(label)).sort((a,b) => Number(station(b))-Number(station(a)));
+      for (const label of labels) {
+        const original = positions.get(label);
+        const box = label.getBBox();
+        let best;
+        for (const dy of [0,-9,9,-18,18,-27,27,-36,36]) {
+          for (const dx of [0,-16,16,-32,32]) {
+            const x = clamp(box.x + dx, 4, width-box.width-4);
+            const y = clamp(box.y + dy, 4, height-box.height-4);
+            const candidate = {x, y, right:x+box.width, bottom:y+box.height};
+            const collisions = occupied.reduce((total, other) => total+overlap(candidate,other), 0);
+            const cost = collisions*1000 + Math.hypot(x-box.x,y-box.y);
+            if (!best || cost < best.cost) best = {...candidate, collisions, cost};
+          }
+        }
+        if (!station(label) && best.collisions) {
+          label.style.visibility = "hidden";
+          continue;
+        }
+        label.setAttribute("x", original.x+best.x-box.x);
+        label.setAttribute("y", original.y+best.y-box.y);
+        occupied.push(best);
+      }
+    }
+
+    function queue() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(arrange);
+    }
+    new MutationObserver(queue).observe(svg, {childList:true, subtree:true});
+    smallScreen.addEventListener("change", queue);
+    if (document.fonts) document.fonts.ready.then(queue);
+    queue();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once:true});
+  else mount();
+})();
+</script>

@@ -32,7 +32,9 @@ def main():
     template = (ROOT / "site/bkk-cba.template.html").read_text(encoding="utf-8")
     engine = (ROOT / "site/bkk-cba.js").read_text(encoding="utf-8")
     prepared = json.dumps(assumptions, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    for marker, content in (("__BKK_CBA_ENGINE__", engine), ("__BKK_CBA_INPUTS__", prepared)):
+    mobile_styles = (ROOT / "site/bkk-mobile.css").read_text(encoding="utf-8")
+    for marker, content in (("__BKK_CBA_ENGINE__", engine), ("__BKK_CBA_INPUTS__", prepared),
+                            ("__BKK_MOBILE_STYLES__", mobile_styles)):
         if template.count(marker) != 1:
             raise ValueError(f"Missing or repeated {marker}")
         template = template.replace(marker, content)

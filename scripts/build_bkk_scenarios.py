@@ -178,6 +178,12 @@ def render(data):
         "en": ("Ferry and feeder buses", "Tikhoretskaya bridge and approaches",
                "Two bridges and the right-bank link")
     }
+    columns = {
+        "ru": ("Сценарий", "Капитальные затраты", "За 2030 год", "Накоплено к 2030",
+               "За 2050 год", "Накоплено к 2050"),
+        "en": ("Option", "Capital cost", "2030 annual gain", "By 2030",
+               "2050 annual gain", "By 2050")
+    }
     groups = data["results"]
     cumulative = {case: groups["central"][case]["years"]["2050"]["cumulative"] for case in CASES}
     costs = {case: data["costs"][case][1] for case in CASES}
@@ -192,7 +198,10 @@ def render(data):
         "EXTRA_COST": (costs["two_bridges"] - costs["one_bridge"], 0)
     }
     markup = (ROOT / "site/bkk-scenarios.template.html").read_text(encoding="utf-8")
+    mobile_styles = (ROOT / "site/bkk-mobile.css").read_text(encoding="utf-8")
+    markup = markup.replace("__BKK_MOBILE_STYLES__", mobile_styles)
     for language, names in cases.items():
+        headings = columns[language]
         def number(value, places=2):
             result = f"{value:.{places}f}"
             return result.replace(".", ",") if language == "ru" else result
@@ -208,8 +217,11 @@ def render(data):
                       number(central["2030"]["cumulative"], 3),
                       f'{number(central["2050"]["annual"])} ({annual_range})',
                       number(central["2050"]["cumulative"], 1))
-            rows.append('<tr><th scope="row">' + escape(label) + "</th>"
-                        + "".join(f"<td>{escape(value)}</td>" for value in values) + "</tr>")
+            rows.append('<tr role="row"><th role="rowheader" scope="row">' + escape(label) + "</th>"
+                        + "".join(f'<td role="cell" data-label="{escape(title)}">{escape(value)}</td>'
+                                  for title, value in zip(headings[1:], values)) + "</tr>")
+        header = "".join(f'<th role="columnheader" scope="col">{escape(title)}</th>' for title in headings)
+        markup = markup.replace(f"__HEAD_{language.upper()}__", header)
         marker = f"__TABLE_{language.upper()}__"
         if markup.count(marker) != 1:
             raise ValueError(f"Missing or repeated template marker {marker}")
