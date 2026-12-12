@@ -1,10 +1,10 @@
 {
   "ru": {
     "title": "Двойник агломераций Татарстана | Digital Economy Lab",
-    "description": "Цифровой двойник 45 муниципалитетов Татарстана. Аннотация и 18 кейсов о рабочих местах, промпарках, жилье, транспорте и услугах. Карты, данные и ограничения."
+    "description": "Двойник агломераций Татарстана v0.4.4. Сравните переправы через Волгу, сценарии «Кампус и город», трудовые поездки и прогнозы трат и зарплат для 45 муниципалитетов."
   },
   "en": {
     "title": "Tatarstan Agglomeration Twin | Digital Economy Lab",
-    "description": "A digital twin of 45 Tatarstan municipalities. An introduction and 18 cases on jobs, industrial parks, housing, transport and services, with maps, data and limits."
+    "description": "Tatarstan Agglomeration Twin v0.4.4. Compare Volga crossings, campus and town scenarios, commuting patterns and spending and wage scenarios for 45 municipalities."
   }
 }

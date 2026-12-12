@@ -1,3 +1,21 @@
+# 0.4.4 — 2026-12-12
+
+Выпуск 0.4.4 объединяет интерактивную карту переправ через Волгу, расчёт затрат и выгод Большого Казанского кольца за срок службы и сценарии «Кампус и город». Добавлены международные сопоставления поездок на работу по 19 парам территорий и анализ связей шести районов Камской агломерации с тремя центрами занятости.
+
+Сохранены 1 080 годовых записей о тратах и зарплатах для 45 муниципалитетов за 2023–2030 годы по трём сценариям из версии 0.4.3. Наблюдения, оценки и сценарии разделены. Результаты зависят от допущений о сроках, стоимости и спросе. Новых наблюдений за тратами в этом выпуске нет.
+
+Version 0.4.4 includes an interactive map of Volga crossings, a lifecycle cost-benefit calculator for the Kazan Ring, and campus and town scenarios. The commuting study covers 19 pairs of territories and compares six districts with three employment centres in the Kama agglomeration.
+
+The 1,080 municipal records from version 0.4.3 cover 45 municipalities, three scenarios and 2023–2030. The series distinguish observations, estimates and scenarios. Results depend on assumptions about timing, costs and demand. This release adds no new spending observations.
+
+# 0.4.3 — 2026-12-11
+
+Зарплаты ЦЭСИ РТ по 45 МО за январь–август 2026 года, обновлённый ориентир по рознице Татарстана за январь–сентябрь 2026 (+6,6% в сопоставимых ценах) и пересчитанные сценарии DEL Macro до 2030 года. [Методика](MUNICIPAL_MACRO_2030.md).
+
+# 0.4.2 — 2026-12-11
+
+Adds annual cashless spending and gross wage series for 45 municipalities, three DEL Macro scenarios and a map of both belts in all three agglomerations. See [the method](MUNICIPAL_MACRO_2030.md).
+
 # 0.4.1 — 2026-12-11
 
 Adds real GRP gains in 2030 and 2050 and cumulative gains from 2027. Includes regional growth inputs, a UK TAG sensitivity check, separate 2027 price comparisons and a countryside map of ten sites. See [the horizon method](CONNECTIVITY_HORIZONS.md).

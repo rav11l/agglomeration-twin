@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Траты и зарплаты до 2030 года · Digital Economy Lab</title>
+<style>
+:root{color-scheme:light;--paper:#f8f7f3;--card:#fff;--ink:#152f46;--muted:#4a6174;--line:#d7e0e7;--blue:#17567e;--deep:#104265;--pale:#eaf2f7;--warm:#963f26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1260px;margin:auto;padding:32px 34px 54px}
+a{color:var(--deep);text-underline-offset:3px}
+button,select{font:inherit;color:inherit}
+button,a,select,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #467da3;outline-offset:3px}
+.topline{display:flex;justify-content:space-between;gap:12px 30px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.brand{font-weight:750;letter-spacing:.035em}
+.date,.muted,.source{color:var(--muted);font-size:13px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(33px,5.3vw,65px)/1.06 Georgia,serif;letter-spacing:-.045em;max-width:850px}
+header>p{margin-top:14px;max-width:780px;color:var(--muted)}
+header{padding:24px 0 25px}
+.controls{display:grid;grid-template-columns:1.15fr 1fr 1.15fr .63fr 1.32fr;gap:12px;background:#e9eff3;padding:15px;border:1px solid #dbe5eb;border-radius:14px;margin-bottom:15px}
+.controls label,.pick label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
+select{width:100%;min-width:0;min-height:41px;border:1px solid #b8c9d6;background:var(--card);border-radius:8px;padding:6px 8px;font-weight:620;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:15px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+h2{font-size:17px;line-height:1.28;letter-spacing:-.01em}
+.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#map{display:block;width:100%;height:auto;max-height:440px;margin:10px 0 6px;background:#f3f7fa;border-radius:8px}
+.zone{cursor:pointer;stroke:#a2b4c2;stroke-width:1;vector-effect:non-scaling-stroke;fill-rule:evenodd}
+.zone.ring1{stroke:#163b59;stroke-width:1.7}
+.zone.ring2{stroke:#163b59;stroke-width:1.8;stroke-dasharray:4 2.5}
+.zone.core{stroke:#163b59;stroke-width:2.1}
+.zone.selected{stroke:#a34a2d;stroke-width:3.1;stroke-dasharray:none}
+.zone:focus-visible{outline:none;stroke:#973a21;stroke-width:3.3}
+.core-dot{fill:#193d5a;stroke:white;stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.maptext{font:700 5.5px system-ui;fill:#153957;paint-order:stroke;stroke:#fff;stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.legend{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.swatch,.borderkey{display:inline-block;width:18px;height:11px;border:1px solid #9aafbe;border-radius:2px}
+.firstkey{border:2px solid #163b59}.secondkey{border:2px dashed #163b59}.corekey{width:8px;height:8px;border-radius:50%;background:#163b59}
+.source{display:block;margin-top:8px}
+.pick{margin:.7rem 0 .8rem}
+.selected-value{font:normal clamp(27px,3.3vw,43px)/1.12 Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.status{display:block;min-height:1.55em;margin-top:3px;font-size:13px;color:var(--muted)}
+.detail-line{margin-top:6px;font-size:13px;color:var(--muted)}
+#chart{display:block;width:100%;height:auto;margin:13px 0 4px;overflow:visible}
+.case-key i{width:17px;height:0;display:inline-block;border-top:2px solid currentColor}
+.case-key span{gap:4px}
+.case-key span[data-case=weak] i{border-top-style:dotted}
+.case-key span[data-case=strong] i{border-top-style:dashed}
+.summary{margin-top:15px}
+.summary p{margin-top:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+caption{text-align:left;font-weight:660;padding:8px 0}
+th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{color:var(--muted);font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:620}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:680;color:var(--deep)}
+.method p,.method ul{margin:.7rem 0}
+.method li{margin-bottom:5px}
+.download{display:inline-flex;align-items:center;font-weight:670;font-size:14px;min-height:36px}
+body.embedded{background:white}body.embedded main{padding:8px}body.embedded .topline,body.embedded header{display:none}
+@media(max-width:850px){main{padding:20px}.controls{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:minmax(0,1fr) minmax(245px,.8fr)}.card{padding:13px}}
+@media(max-width:660px){main{padding:16px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.controls label:last-child{grid-column:1/-1}.layout{grid-template-columns:1fr}header{padding:19px 0}.maptext{font-size:6px}#map{margin-top:7px}#summary th,#summary td{padding:7px 4px;white-space:normal;font-size:12px}#summary th:first-child{hyphens:auto;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline"><span class="brand">Digital Economy Lab</span><span class="date">Татарстан · 11 декабря 2026</span></div>
+  <header>
+    <h1>Траты и зарплаты<br>до 2030 года</h1>
+    <p>45 муниципалитетов Татарстана. Три сценария DEL Macro на карте первого и второго поясов Казанской, Камской и Альметьевской агломераций.</p>
+  </header>
+  <div class="controls" aria-label="Настройки карты">
+    <label>Агломерация<select id="agg"><option value="all">Все агломерации</option><option>Казанская</option><option>Камская</option><option>Альметьевская</option></select></label>
+    <label>Показатель<select id="metric"><option value="spending">Безналичные траты</option><option value="wage">Начисленная зарплата</option></select></label>
+    <label>Сценарий<select id="scenario"><option value="weak">Слабый спрос</option><option value="base" selected>Базовый</option><option value="strong">Сильный спрос</option></select></label>
+    <label>Год<select id="year"></select></label>
+    <label>Единицы<select id="mode"><option value="real">Тыс. руб. в ценах 2024 г.</option><option value="nominal">Тыс. руб. в текущих ценах</option><option value="growth">Реальный рост к 2024 г., %</option><option value="delta">К базовому в ценах 2024 г., %</option></select></label>
+  </div>
+  <div class="layout">
+    <section class="card">
+      <div class="maphead"><h2>Карта муниципалитетов</h2><span class="muted" id="map-period"></span></div>
+      <svg id="map" role="group" aria-label="Карта Татарстана, выберите муниципалитет"></svg>
+      <div class="legend" id="value-legend" aria-label="Цветовая шкала"></div>
+      <div class="legend"><span><i class="borderkey firstkey"></i>1-й пояс</span><span><i class="borderkey secondkey"></i>2-й пояс</span><span><i class="corekey"></i>ядро</span><span><i class="swatch" style="background:#dfe7ec"></i>вне выбранных поясов</span><span><i class="swatch" style="background:#fff"></i>нет данных</span></div>
+      <span class="source">Границы и пояса двойника · © <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap, ODbL</a></span>
+    </section>
+    <section class="card">
+      <h2>Траектории муниципалитета</h2>
+      <div class="pick"><label>Муниципалитет<select id="municipality"></select></label></div>
+      <div aria-live="polite">
+        <p class="selected-value" id="selected-value"></p>
+        <span class="status" id="status"></span>
+        <p class="detail-line" id="membership"></p>
+        <p class="detail-line" id="reference"></p>
+      </div>
+      <svg viewBox="0 0 340 172" id="chart" role="img" aria-label="Три траектории выбранного показателя"></svg>
+      <div class="legend case-key"><span style="color:#984b34" data-case="weak"><i></i>Слабый спрос</span><span style="color:#455b6d" data-case="base"><i></i>Базовый</span><span style="color:#14658d" data-case="strong"><i></i>Сильный спрос</span></div>
+      <details><summary>Годовые значения</summary><div class="scroll"><table id="series-table"></table></div></details>
+    </section>
+  </div>
+  <section class="card summary">
+    <h2>Сравнение поясов</h2>
+    <p class="muted">Медианы по МО с одинаковым весом. Ядро показано отдельно. В четырёх пересечениях МО учитывается в каждой своей агломерации.</p>
+    <div class="scroll"><table id="summary"></table></div>
+    <a class="download" href="Tatarstan-Municipal-Series-2030.csv" id="download" download>Скачать годовые ряды по 45 МО · CSV</a>
+    <details class="method">
+      <summary>Данные, модель и сценарные допущения</summary>
+      <p>Траты — среднемесячное значение ряда СберИндекса «Все категории». Наблюдения доступны за 2023–2024 годы. Для Тукаевского района оба годовых значения расчётные. Рыбно-Слободский район в 2023 году представлен 11 месяцами. Алексеевский и Спасский районы привязаны по рабочей идентификации тёзок из двойника. За 2025–2026 взяты темпы реального оборота розницы РТ (+3,2% за 2025 год и +6,6% за январь–сентябрь 2026 года как приближение для полного года). На 2027 год ориентир Минэкономики РТ равен +2,6%. Для 2028–2029 взята середина опубликованного диапазона (+2,75%), для 2030 приняты +2,0%.</p>
+      <p>Доходы представлены начисленной зарплатой работников организаций без субъектов малого предпринимательства. Факт за 2024–2025 годы взят из выпусков разных лет. Из-за пересмотров отношение уровней может отличаться от официального темпа. Оценка 2026 года — зарплата за 2025 год, умноженная на сопоставимый темп за январь–август 2026 года к тем же месяцам 2025-го в каждом МО. На 2027–2030 годы взят реальный ориентир +2,4% в год по опубликованной оценке РТ на 2027 год.</p>
+      <p>Запуск DEL Macro из 2026 III квартала до конца 2030 года. Годовой дефлятор — среднее между медианой ARIMA, VAR, DSGE и выпуклой КПМ и ориентиром Банка России (на 2030 год принято 4%). Реальные значения рассчитаны по общероссийскому ИПЦ. Муниципальное отклонение от медианного темпа учитывается на четверть, ограничено ±2 п. п. в логарифмах в первый год и затем ежегодно уменьшается вдвое.</p>
+      <p>Сильный и слабый спрос — изменение разрыва выпуска на ±2 п. п. на старте 2027 года в выпуклой КПМ. Отклик разрыва переносится в реальный темп трат с коэффициентом 0,65, зарплат — 0,40. Коэффициенты одинаковы для всех МО. В каждом году сценарии меняют уровни, сохраняя отношение медиан поясов. Территориальный состав соответствует базовым поясам двойника.</p>
+      <div class="scroll"><table id="macro-table"></table></div>
+      <ul>
+        <li><a href="https://digitaleconomylab.ru/sberindex-clusters">СберИндекс · муниципальные безналичные траты</a></li>
+        <li><a href="https://base.garant.ru/414935280/">Кабинет Министров РТ · параметры прогноза 2027–2029</a> · <a href="https://trt-tv.ru/2026/09/10/v-tatarstane-realnye-zarplaty-mogut-vyrasti-na-24-v-2027-godu/">публичное представление прогноза</a></li>
+        <li><a href="https://cesi.tatarstan.ru/file/pub/pub_4517361.pdf#page=6">ЦЭСИ РТ · зарплата за 2024 год</a> · <a href="https://cesi.tatarstan.ru/file/pub/pub_5003415.pdf#page=6">за 2025 год</a> · <a href="https://cesi.tatarstan.ru/file/pub/pub_5217015.pdf#page=6">за январь–август 2026 года</a></li>
+        <li><a href="https://www.cbr.ru/tatarstan/ekonom_profil/#dropdown_content_item_7">Росстат · оборот розницы РТ, публикация Банка России</a></li>
+        <li><a href="https://digitaleconomylab.ru/del-macro">DEL Macro · WP-2026-12</a> · <a href="https://cbr.ru/content/document/file/198897/forecast_261023.pdf">Банк России · среднесрочный прогноз от 23 октября 2026 года</a></li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script type="application/json" id="municipal-data">__MUNICIPAL_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("municipal-data").textContent);
+const $ = id => document.getElementById(id);
+const namespace = "http://www.w3.org/2000/svg";
+const years = [2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030];
+const beltNames = {core:"ядро", ring1:"1-й пояс", ring2:"2-й пояс"};
+const caseNames = {weak:"Слабый спрос", base:"Базовый", strong:"Сильный спрос"};
+const aggs = ["Казанская", "Камская", "Альметьевская"];
+const caseStyle = {weak:["#984b34","2 4"], base:["#455b6d",""], strong:["#14658d","6 3"]};
+const colors = ["#f4f8fb","#e2eef7","#c6deed","#9bc4dd","#6ca1bf","#407fa4","#14557b"];
+const scaleByMode = {
+  spending: {level:[18,23,28,35,45,55], growth:[0,5,10,15,20,25]},
+  wage: {level:[60,80,100,130,170,230], growth:[0,5,10,15,20,25]},
+};
+const bounds = data.zones.reduce((acc, zone) => {
+  const coords = zone.path.match(/-?\d+\.?\d*/g).map(Number);
+  for (let i = 0; i < coords.length; i += 2) {
+    acc[0] = Math.min(acc[0], coords[i]);
+    acc[1] = Math.min(acc[1], coords[i + 1]);
+    acc[2] = Math.max(acc[2], coords[i]);
+    acc[3] = Math.max(acc[3], coords[i + 1]);
+  }
+  return acc;
+}, [Infinity, Infinity, -Infinity, -Infinity]);
+
+function svg(tag, attributes, parent, label) {
+  const el = document.createElementNS(namespace, tag);
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  if (label !== undefined) el.textContent = label;
+  parent.append(el);
+  return el;
+}
+function option(select, value, text) {
+  select.add(new Option(text, value));
+}
+function format(value, decimals = 1) {
+  return value === null ? "—" : value.toLocaleString("ru-RU", {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+}
+function statusOf(metric, year, zone) {
+  if (metric === "spending" && zone) return zone.spendingStatus[year - years[0]];
+  if (year === 2023 && metric === "wage") return "missing";
+  if (year <= (metric === "wage" ? 2025 : 2024)) return "actual";
+  return year <= 2026 ? "estimate" : "scenario";
+}
+const statusNames = {missing:"нет сопоставимого факта", actual:"факт", estimate:"расчётная оценка",
+  scenario:"сценарий", partial:"11 месяцев факта", matched:"факт · рабочая привязка МО"};
+function state() {
+  return {agg:$("agg").value, year:Number($("year").value), caseKey:$("scenario").value,
+    metric:$("metric").value, mode:$("mode").value, selected:$("municipality").value};
+}
+function monthly(zone, metric, year, caseKey, real) {
+  return zone.series[caseKey][year - years[0]][(metric === "wage" ? 2 : 0) + Number(real)];
+}
+function getValue(zone, view, year = view.year, caseKey = view.caseKey) {
+  const amount = monthly(zone, view.metric, year, caseKey, view.mode !== "nominal");
+  if (amount === null) return null;
+  if (view.mode === "growth") return (amount / monthly(zone, view.metric, 2024, "base", true) - 1) * 100;
+  if (view.mode === "delta") return (amount / monthly(zone, view.metric, year, "base", true) - 1) * 100;
+  return amount / 1000;
+}
+function band(zone, area) {
+  if (area !== "all") return data.membership[area][zone.id];
+  return ["core", "ring1", "ring2"].find(b => aggs.some(a => data.membership[a][zone.id] === b));
+}
+function median(values) {
+  const sorted = values.filter(v => v !== null).sort((a,b) => a-b);
+  if (!sorted.length) return null;
+  const middle = Math.floor(sorted.length/2);
+  return (sorted[middle] + sorted[Math.floor((sorted.length-1)/2)]) / 2;
+}
+function setTable(id, headers, rows, caption) {
+  const table = $(id);
+  table.replaceChildren();
+  if (caption) table.createCaption().textContent = caption;
+  const head = table.createTHead().insertRow();
+  for (const title of headers) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = title;
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [label, ...values] of rows) {
+    const row = body.insertRow();
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    row.append(th);
+    for (const value of values) row.insertCell().textContent = value;
+  }
+}
+function selectMunicipality(id) {
+  $("municipality").value = id;
+  render();
+}
+
+const params = new URLSearchParams(location.search);
+if (params.has("embed") || document.body.dataset.embed === "1") {
+  document.body.classList.add("embedded");
+  const content = document.querySelector("main");
+  new ResizeObserver(() => parent.postMessage(
+    {type:"del-municipal-macro-height",height:content.getBoundingClientRect().height},
+    location.protocol === "file:" || location.origin === "null" ? "*" : location.origin,
+  )).observe(content);
+}
+for (const y of years) option($("year"), y, y);
+$("year").value = "2030";
+for (const zone of [...data.zones].sort((a,b) => a.name.localeCompare(b.name, "ru"))) option($("municipality"), zone.id, zone.name);
+$("municipality").value = "казань";
+for (const id of ["agg","year","scenario","metric","mode","municipality"]) $(id).addEventListener("change", () => {
+  if (id === "agg" && $("agg").value !== "all") {
+    const zone = data.zones.find(mo => band(mo, $("agg").value) === "core");
+    $("municipality").value = zone.id;
+  }
+  render();
+});
+
+const map = $("map");
+map.setAttribute("viewBox", [bounds[0]-5, bounds[1]-5, bounds[2]-bounds[0]+10, bounds[3]-bounds[1]+10].join(" "));
+const paths = svg("g", {}, map);
+const labels = svg("g", {"aria-hidden":"true"}, map);
+for (const zone of data.zones) {
+  const shape = svg("path", {d:zone.path, tabindex:0, role:"button", "data-id":zone.id}, paths);
+  const pick = () => selectMunicipality(zone.id);
+  shape.addEventListener("click", pick);
+  shape.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+  });
+  zone.shape = shape;
+  zone.title = svg("title", {}, shape);
+}
+function drawMap(view) {
+  const scale = scaleByMode[view.metric];
+  const breaks = view.mode === "delta" ? [-.6,-.3,-.1,.1,.3,.6] : view.mode === "growth" ? scale.growth : scale.level;
+  const palette = view.mode === "delta" ? ["#a4482d","#d38d74","#eed0c2","#f4f5f3","#c0dbe9","#6d9dbb","#14557b"] : colors;
+  for (const zone of data.zones) {
+    const value = getValue(zone, view);
+    const category = band(zone, view.agg);
+    const index = breaks.filter(boundary => value >= boundary).length;
+    const fill = !category ? "#dfe7ec" : value === null ? "#fff" : palette[index];
+    zone.shape.setAttribute("class", ["zone", category ?? "", zone.id === view.selected ? "selected" : ""].join(" "));
+    zone.shape.style.fill = fill;
+    const label = zone.name + " · " + (beltNames[category] ?? "вне выбранных поясов") + " · " + format(value);
+    zone.title.textContent = label;
+    zone.shape.setAttribute("aria-label", label);
+    zone.shape.setAttribute("aria-pressed", String(zone.id === view.selected));
+  }
+  labels.replaceChildren();
+  for (const zone of data.zones.filter(z => band(z, view.agg) === "core")) {
+    svg("circle",{cx:zone.cx,cy:zone.cy,r:1.9,class:"core-dot"},labels);
+    svg("text",{x:zone.cx+3,y:zone.cy-3,class:"maptext"},labels,zone.name.replace(/ район$|^г\.?\s*/g,""));
+  }
+  const legend = $("value-legend");
+  legend.replaceChildren();
+  const axis = view.mode === "delta" || view.mode === "growth" ? "%" : "тыс. руб./мес.";
+  palette.forEach((color, index) => {
+    const entry = document.createElement("span");
+    const swatch = document.createElement("i");
+    swatch.className = "swatch";
+    swatch.style.background = color;
+    const tick = value => format(value, view.mode === "delta" ? 1 : 0);
+    const range = index === 0 ? "< " + tick(breaks[0]) : index === breaks.length ?
+      "≥ " + tick(breaks.at(-1)) : tick(breaks[index - 1]) + "–" + tick(breaks[index]);
+    entry.append(swatch, document.createTextNode(range));
+    legend.append(entry);
+  });
+  legend.append(document.createTextNode(axis));
+  const period = view.metric === "spending" && view.year <= 2024 ? "факт и отдельные оценки" :
+    statusNames[statusOf(view.metric, view.year)];
+  $("map-period").textContent = view.year + " · " + period;
+}
+function drawChart(zone, view) {
+  const chart = $("chart");
+  chart.replaceChildren();
+  const series = Object.keys(caseNames).map(key => years.map(year => getValue(zone, view, year, key)));
+  const values = series.flat().filter(v => v !== null);
+  const extent = Math.max(...values) - Math.min(...values);
+  const pad = Math.max(extent * .12, view.mode === "delta" ? .08 : .4);
+  const lo = Math.min(...values) - pad;
+  const hi = Math.max(...values) + pad;
+  const x = i => 33 + i * 42;
+  const y = v => 145 - (v - lo) * 128 / (hi - lo);
+  const mark = x(years.indexOf(view.year));
+  svg("rect",{x:x(3.5),y:9,width:330-x(3.5),height:136,fill:"#eff4f7"},chart);
+  for (const v of [lo+pad/2, (lo+hi)/2, hi-pad/2]) {
+    svg("line",{x1:32,x2:330,y1:y(v),y2:y(v),stroke:"#dae3ea"},chart);
+    svg("text",{x:28,y:y(v)+3,"text-anchor":"end",fill:"#52697c","font-size":10},chart,format(v,view.mode === "delta"?1:0));
+  }
+  svg("line",{x1:mark,x2:mark,y1:9,y2:145,stroke:"#91a9bb","stroke-dasharray":"3 3"},chart);
+  const points = (row,start,end) => row.map((val,i) => val === null || i < start || i > end ? "" : x(i)+","+y(val)).filter(Boolean).join(" ");
+  const drawLine = (row,start,end,color,width,dashes = "") =>
+    svg("polyline",{points:points(row,start,end),fill:"none",stroke:color,"stroke-width":width,"stroke-dasharray":dashes,"stroke-linecap":"round"},chart);
+  const lastFact = view.metric === "wage" ? 2 : zone.id === "тукаевский" ? 0 : 1;
+  if (lastFact) drawLine(series[1],0,lastFact,"#455b6d",2.4);
+  drawLine(series[1],lastFact,3,"#455b6d",2.1,"3 3");
+  const cases = Object.keys(caseNames);
+  for (const key of [...cases.filter(key => key !== view.caseKey),view.caseKey]) {
+    const [color,dashes] = caseStyle[key];
+    drawLine(series[cases.indexOf(key)],3,7,color,key === view.caseKey ? 2.6 : 1.6,dashes);
+  }
+  const selected = getValue(zone,view);
+  if (selected !== null) svg("circle",{cx:mark,cy:y(selected),r:4,fill:caseStyle[view.caseKey][0],stroke:"#fff","stroke-width":1.4},chart);
+  years.forEach((year,i) => svg("text",{x:x(i),y:163,"text-anchor":"middle",fill:"#52697c","font-size":10},chart,year));
+  const precision = view.mode === "delta" ? 2 : 1;
+  setTable("series-table",["Год","Слабый","Базовый","Сильный"],years.map((year,i) => [
+    String(year) + (year <= 2026 ? " · " + statusNames[statusOf(view.metric,year,zone)] : ""),
+    ...series.map(row => format(row[i], precision)),
+  ]));
+}
+function render() {
+  const view = state();
+  const zone = data.zones.find(z => z.id === view.selected);
+  const status = statusOf(view.metric,view.year,zone);
+  const value = getValue(zone,view);
+  const unit = ["growth","delta"].includes(view.mode) ? "%" : " тыс. ₽/мес.";
+  const precision = view.mode === "delta" ? 2 : 1;
+  $("selected-value").textContent = value === null ? "—" : format(value,precision) + unit;
+  $("status").textContent = view.year + " · " + statusNames[status] + (status === "scenario" ? " · " + caseNames[view.caseKey] : "");
+  $("membership").textContent = aggs.filter(a => band(zone,a)).map(a => a + " · " + beltNames[band(zone,a)]).join(" / ") || "Вне поясов трёх агломераций";
+  $("reference").textContent = view.metric === "wage" ?
+    "Янв.–авг. 2026, факт: " + format(zone.wageYtd/1000) + " тыс. ₽/мес. (" + format(zone.wageYtdYoY) + "% г/г)" :
+    "2024 · " + statusNames[statusOf("spending",2024,zone)] + " · " + format(monthly(zone,"spending",2024,"base",false)/1000) + " тыс. ₽/мес.";
+  drawMap(view);
+  drawChart(zone,view);
+
+  const areas = view.agg === "all" ? aggs : [view.agg];
+  const rows = areas.map(area => {
+    const groups = ["core","ring1","ring2"].map(b => data.zones.filter(z => band(z,area) === b));
+    const middles = groups.map(group => median(group.map(zone => getValue(zone,view))));
+    const ratio = ["nominal","real"].includes(view.mode) && middles[1] && middles[2] !== null
+      ? format(middles[2] / middles[1] * 100) + "%" : "—";
+    return [area,...middles.map((v,i) => format(v,precision) + (i ? " · " + groups[i].length + " МО" : "")),ratio];
+  });
+  setTable("summary",["Агломерация","Ядро","1-й пояс","2-й пояс","2-й / 1-й"],rows,
+    view.year + " · " + (view.metric === "wage" ? "зарплата" : "траты") + " · " + $("mode").selectedOptions[0].textContent);
+  const macro = data.macro[view.caseKey].filter(row => row.year >= 2025);
+  setTable("macro-table",["Год","ИПЦ, %","Разрыв к базе, п. п.","ARIMA, %","VAR, %","DSGE, %","КПМ, %"],macro.map(row => [
+    row.year,format(row.cpi*100,2),format(row.gap_pp,2),
+    ...["ARIMA","VAR","DSGE","QPM-A"].map(model => format(row[model]*100,2)),
+  ]),"Среднегодовая инфляция и сценарный отклик выпуска");
+}
+
+$("download").addEventListener("click", event => {
+  event.preventDefault();
+  const headers = ["oktmo","id","municipality","kazan_belt","kama_belt","almetyevsk_belt","scenario","year",
+    "spending_status","wage_status","spending_rub_month","spending_rub_2024_month","wage_rub_month","wage_rub_2024_month"];
+  const rows = [headers];
+  for (const caseKey of Object.keys(caseNames)) {
+    for (const zone of data.zones) {
+      years.forEach((year,i) => rows.push([
+        zone.oktmo,zone.id,zone.name,...aggs.map(a => band(zone,a) ?? "outside"),caseKey,year,
+        statusOf("spending",year,zone),statusOf("wage",year,zone),...zone.series[caseKey][i].map(v => v === null ? "" : String(v).replace(".",",")),
+      ]));
+    }
+  }
+  const quote = value => '"' + String(value).replaceAll('"','""') + '"';
+  const blob = new Blob(["\ufeff"+rows.map(row => row.map(quote).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_self";
+  link.download = event.currentTarget.download || "Tatarstan-Municipal-Series-2030.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+render();
+</script>
+</body>
+</html>

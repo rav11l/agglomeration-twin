@@ -1,4 +1,21 @@
-# Двойник агломераций Татарстана · v0.4.1
+# Двойник агломераций Татарстана · v0.4.4
+
+**12 декабря 2026 года** · [DOI выпуска](https://doi.org/10.5281/zenodo.25116376) · [Все версии](https://doi.org/10.5281/zenodo.23725482) · [RU](https://digitaleconomylab.ru/agglomeration-twin?lang=ru) · [EN](https://digitaleconomylab.ru/agglomeration-twin?lang=en)
+
+Выпуск 0.4.4 объединяет интерактивную карту переправ через Волгу, расчёт затрат и выгод Большого Казанского кольца за срок службы и сценарии «Кампус и город». Добавлены международные сопоставления поездок на работу по 19 парам территорий и анализ связей шести районов Камской агломерации с тремя центрами занятости.
+
+Сохранены 1 080 годовых записей о тратах и зарплатах для 45 муниципалитетов за 2023–2030 годы по трём сценариям из версии 0.4.3. Наблюдения, оценки и сценарии разделены. Результаты зависят от допущений о сроках, стоимости и спросе. Новых наблюдений за тратами в этом выпуске нет.
+
+* [Карта переправ](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-bkk-map) и [расчёт за срок службы](BKK_SCENARIOS.md)
+* [Кампус и город](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-campus) и [исходный блок](site/campus-city.t123.html)
+* [Поездки на работу](pilots/international-commuting/README.md) и [пилот Казань — Валенсия](pilots/kazan-valencia/README.md)
+* [Муниципальные ряды и методика](MUNICIPAL_MACRO_2030.md) и [результаты проверок](PUBLICATION.md)
+
+Version 0.4.4 includes an interactive map of Volga crossings, a lifecycle cost-benefit calculator for the Kazan Ring, and campus and town scenarios. The commuting study covers 19 pairs of territories and compares six districts with three employment centres in the Kama agglomeration.
+
+**11 декабря 2026 года.** Зарплаты ЦЭСИ РТ по 45 МО за январь–август 2026 года, обновлённый ориентир по рознице Татарстана за январь–сентябрь 2026 (+6,6% в сопоставимых ценах) и пересчитанные сценарии DEL Macro до 2030 года. [Карта](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-municipal-macro-2030) · [Методика](MUNICIPAL_MACRO_2030.md) · [DOI выпуска](https://doi.org/10.5281/zenodo.25088986).
+
+**11 декабря 2026 года.** [Траты и зарплаты до 2030 года](MUNICIPAL_MACRO_2030.md). Три сценария DEL Macro для безналичных трат и начисленной зарплаты по 45 муниципалитетам. Годовые ряды 2023–2030 годов в текущих ценах и ценах 2024 года и интерактивная карта поясов. [Раздел прогнозов](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-municipal-macro-2030) · [DOI выпуска](https://doi.org/10.5281/zenodo.25087932).
 
 **11 декабря 2026 года.** [Транспортная связность к 2030 и 2050 годам](CONNECTIVITY_HORIZONS.md). Прибавка к ВРП за 2030 и 2050 годы составляет 9,56 и 25,26 млрд ₽, накопленная с 2027 года — 22,99 и 362,76 млрд ₽ в ценах 2024 года. В выпуске — обновлённая макротраектория, проверка чувствительности по UK TAG и карта десяти мест загородного отдыха. [Раздел двойника](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-connectivity-horizons) · [DOI выпуска](https://doi.org/10.5281/zenodo.25083431) · [Архив всех версий](https://doi.org/10.5281/zenodo.23725482).
 

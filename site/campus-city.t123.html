@@ -1,0 +1,342 @@
+<section id="tw-campus" class="panel" style="scroll-margin-top:96px"></section> <script>
+(function(){
+"use strict";
+const host=document.getElementById('tw-campus');
+if(!host || host.shadowRoot)return;
+const root=host.attachShadow({mode:'open'}), D=document;
+const settings={n:500,budget:20000,months:10,out:60,old:30,move:0,pattern:1,delay:5,drivers:50000};
+const routes=[[.2,.10,.50,[.1,.05,.35],[.25,.2,.1]],[.4,.05,.25,[.2,.1,.6],[.45,.35,.2]],[.6,.02,0,[.35,.2,.8],[.65,.5,.3]]];
+const css=`<style>
+:host{display:block;color:var(--ink,#15181c);font:400 16px/1.55 Inter,"Segoe UI",Arial,sans-serif;min-width:0}
+*{box-sizing:border-box}article{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h2,h3,p{margin:0 0 12px}h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.18;font-weight:600}
+h2{font-size:clamp(25px,3.2vw,34px);letter-spacing:-.02em}h3{font-size:21px;margin-top:20px}
+a,summary{color:var(--accent,#1d3c5c);text-underline-offset:3px}summary{cursor:pointer;font-weight:600;padding:13px 0}
+.sub{color:var(--muted,#5f6873);font-size:14px;line-height:1.5}.tag{color:#975015;text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-weight:600}
+.ctrl,.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:15px 0}.two>div{border-top:2px solid #5f86ae;padding-top:10px}.two>div+div{border-color:#c9821f}
+label{display:block;font-size:14px}output{font-weight:600;float:right;margin-left:7px}input{display:block;width:100%;accent-color:#1d4e8c;margin:6px 0 0;cursor:pointer}
+select{padding:8px;border:1px solid #afbfcc;color:#1d3c5c;border-radius:5px;background:#fff;font:inherit;max-width:100%}
+.result{padding:14px;background:var(--soft,#f0f3f7);border-left:3px solid #5f86ae;margin:12px 0}.num{font:600 24px/1.3 "Source Serif 4",Georgia,serif;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #e2ded6}td:first-child,th:first-child{text-align:left}th{font-weight:500;font-size:13px}details{border-top:1px solid #e2ded6}
+@media(max-width:615px){.ctrl,.two{grid-template-columns:1fr}table,th{font-size:12px;line-height:1.32}td,th{padding:8px 2px}article{font-size:15px}}
+</style>`;
+let twin,lang='';
+const el=id=>root.getElementById(id),t=(ru,en)=>lang==='en'?en:ru;
+function fmt(x,p=0){return x.toLocaleString(t('ru-RU','en-GB'),{maximumFractionDigits:p,minimumFractionDigits:p}).replace(/^(\d)(\d{3})(?=,|$)/,'$1 $2')}
+function signed(x){return (x>0?'+':x<0?'−':'')+fmt(Math.abs(x))}
+function slider(key,label,min,max,step,unit){return '<label><output id="o'+key+'" data-unit="'+unit+'"></output>'+label+'<input type="range" data-name="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+settings[key]+'"></label>'}
+function calc(){
+const s=settings;
+root.querySelectorAll('output[data-unit]').forEach(o=>{o.textContent=fmt(s[o.id.substring(1)])+o.dataset.unit});
+const spend=s.n*s.budget*s.months/1000000,local=spend*s.out/100,lost=spend*s.old*s.move/10000;
+el('sum').innerHTML='<div class="num">'+fmt(local,2)+t(' млн ₽ в год',' million roubles a year')+'</div>'+t('Столько студенты потратят в городских магазинах, кафе и мастерских вне кампуса. Возможная потеря оборота вне кампуса в Иннополисе — ','Spending at shops, cafés and services off campus in the host city. The amount at risk for off-campus businesses in Innopolis is ')+fmt(lost,2)+t(' млн ₽. Разница в 10 п. п. местных трат меняет оборот на ',' million roubles. A ten-point change in the local share moves annual sales by ')+fmt(spend/10,2)+t(' млн ₽.',' million roubles.');
+el('scaleZ').textContent=fmt(s.n*100/98791,1)+'%';el('scaleL').textContent=fmt(s.n*100/9052,1)+'%';
+const [cross,extra,replace,C,G]=routes[s.pattern];
+function effect(q,shares){const removed=.85*q.reduce((v,x,j)=>v+x*shares[j],0),added=extra*q.reduce((a,b)=>a+b,0),net=added-removed;return net>=0?net:net*(1-replace)}
+const row=(q,title)=>{const centre=effect(q,C);return '<tr><td>'+title+'</td><td>'+signed(centre)+'</td><td>'+signed(.08*centre)+'</td><td>'+signed(effect(q,G))+'</td></tr>'};
+const both=cross*6000;
+el('flows').innerHTML=row([0,0,0],t('Без новых мостов','No new bridge'))+row([12000,0,0],t('Один мост','One bridge'))+row([12000-both,6000-both,both],t('Два моста','Two bridges'));
+const percentages=a=>a.map(x=>fmt(100*x)+'%').join(' / ');
+el('hyp').textContent=t('Через оба моста пройдут ','Trips crossing both bridges total ')+fmt(both)+t(' машин в сутки. Для маршрутов только через Тихорецкую, только через Юдино и через оба моста доли отвода из центра равны ',' per day. On routes using only Tikhoretskaya, only Yudino and both, shares diverted away from the centre are ')+percentages(C)+t(', с Горьковского шоссе — ',', and away from Gorkovskoye Highway ')+percentages(G)+t('. К каждой зоне добавится ','. New entries into each area equal ')+fmt(100*extra)+t('% уникальных поездок. Вновь заполнится ','% of distinct trips. Other traffic takes up ')+fmt(100*replace)+t('% освободившегося места.','% of freed space.');
+const benefit=s.drivers*s.delay*365*10*11.7679323/1e9;
+el('npv').textContent=t('Дополнительный выигрыш других водителей составит ','Other drivers gain ')+fmt(benefit,1)+t(' млрд ₽. Чистый общественный эффект первого моста составит ',' billion roubles. The first bridge’s net social value becomes ')+fmt(benefit-71.5644,1)+t(' млрд ₽.',' billion roubles.');
+}
+function followTown(n,increment=0.50,incrBuild=0.5,unit=135512,local=.60,prod=2){
+ const scale=.6*8923912.1/22904481.5*incrBuild;
+ const plans=[650];if(n>650)plans.push(10000);if(n>10000)plans.push(n);
+ const phases=plans.map((num,k)=>{
+  const jobs=k===0?100:Math.round(num*.48*local),volume=(num-400)*30;
+  const housing=volume*unit/1e9,infra=.0008*num,space=.00168*(jobs-100);
+  const cap=3.0624+housing+infra+space,build=(cap-.5184)*scale,work=jobs*increment*prod/1000;
+  return {num,jobs,volume,housing,infra,space,cap,build,work,homeValue:housing*scale,first:[2027,2031,2036][k],last:[2030,2035,2050][k]};
+ });
+ const curve=[];let tot=0,late=0,ops=0,slowOps=0,build=0,housing=0,spent=0;
+ for(let year=2027;year<=2050;year++){
+  let h=0,b=0,run=0,slow=0,cash=0;
+  phases.forEach((p,i)=>{
+   const prev=i?phases[i-1]:{cap:0,build:0,homeValue:0,work:0};
+   const duration=p.last-p.first+1,progress=i?Math.max(0,Math.min(1,(year-p.first)/duration)):+(year>p.last);
+   if(year>=p.first&&year<=p.last){
+    cash+=(p.cap-prev.cap)/duration;
+    b+=(p.build-prev.build)/duration;
+    h+=(p.homeValue-prev.homeValue)/duration;
+   }
+   run+=(p.work-prev.work)*progress;
+   if(year>p.last)slow+=p.work-prev.work;
+  });
+  spent+=cash;housing+=h;build+=b;ops+=run;slowOps+=slow;tot+=run+b;late+=slow+b;
+  curve.push({year,cash,spent,b,h,run,slow,housing,build,ops,slowOps,tot,late});
+ }
+ return {...phases[phases.length-1],curve,phases,end:curve[curve.length-1]};
+}
+function followRoads(second=true,incrBuild=.5){
+ const yearly=second?[0,0,0,0,0,0,0,0,0,0.27768542131162616,0.5664782594757173,0.8667117369978474,0.8840459717378044,0.9017268911725606,0.9197614289960119,1.0006218202157116,1.0843487225126005,1.1710244521732789,1.1944449412167444,1.2183338400410793,1.2427005168419012,1.267554527178739,1.2929056177223137,1.3187637300767598]:[0,0,0,0,0,0,0,0,0,0.27768542131162616,0.5664782594757173,0.8667117369978474,0.8840459717378044,0.9017268911725606,0.9197614289960119,0.938156657575932,0.9569197907274507,0.9760581865419997,0.9955793502728396,1.0154909372782963,1.0358007560238625,1.0565167711443395,1.0776471065672264,1.099200048698571];
+ const A=93.4*1.072**2,B=second?47*1.072**2:0;
+ let spent=0,tot=0,build=0,ops=0;
+ let curve=yearly.map((raw,i)=>{
+ const year=2027+i,cash=A*([.10,.2,.25,.25,.2][year-2031]||0)+B*([.15,.25,.35,.25][year-2038]||0);
+ const b=cash*.6*incrBuild*8923912.1/22904481.5,run=raw*1.049*1.078;
+ spent+=cash;tot+=b+run;ops+=run;build+=b;
+ return {year,cash,spent,tot,ops,build,b,run}
+ });
+ return {cap:A+B,curve,end:curve[curve.length-1]};
+}
+const growth={n:30000,j:50,b:50,late:false,one:false};
+function setupGrowth(){
+const box=el('campgrowth'),w=growth,hero=t('Кампус и город','Campus and town');
+const names=[t('Только кампус','Campus only'),t('10 тыс. жителей','10,000 residents'),t('30 тыс. жителей','30,000 residents'),t('100 тыс. жителей','100,000 residents')],nn=[650,10000,30000,100000];
+const num=(v,k=1)=>fmt(v,k),bn=t('млрд ₽','bn ₽'),townName=n=>n===650?t('Кампус с жильём','Campus and homes'):t('Город на ','Town of ')+num(n/1000,0)+t(' тыс.','k');
+const rb=[t('Тихорецкая','Tikhoretskaya'),t('Два моста','Two bridges')];
+box.innerHTML=`<style>
+#campgrowth{margin:0 0 20px;line-height:1.44;color:var(--ink,#173448);container-type:inline-size}
+#campgrowth button{font-family:inherit;font-weight:600;font-size:14px;line-height:1.25;padding:10px 12px;color:#143d5d;background:#fff;border:1px solid #adc0cb;border-radius:5px;cursor:pointer;transition:background .12s}
+#campgrowth button:hover{background:#e8f2f6}#campgrowth button[aria-pressed=true]{background:#1c3f5e;color:#fff;border-color:#1c3f5e}
+#campgrowth .pick{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0}
+#campgrowth .opts{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 18px;margin:15px 0}
+#campgrowth select{width:100%;font-size:14px;margin-top:3px}
+#campgrowth .opts label{font-weight:550;flex:1 1 230px}
+#campgrowth .barcol{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:26px;margin-top:16px}
+#campgrowth .barcol h3{font-size:21px;margin:0 0 5px;font-weight:600;letter-spacing:-.15px}
+#campgrowth .unit{font-size:13px;color:#586572;margin:0 0 12px}
+#campgrowth .project{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:15px;font-weight:600}
+#campgrowth .project b{font-size:23px}
+#campgrowth .band{height:16px;margin:4px 0 5px;background:#ebeae5}
+#campgrowth .band i{display:block;height:100%}
+#campgrowth .capex{margin:12px 0 17px}
+#campgrowth .labelrow{display:flex;justify-content:flex-start;gap:6px 16px;flex-wrap:wrap;font-size:14px;font-weight:600}
+#campgrowth #gplot{display:block;width:100%;height:198px;overflow:visible}
+#campgrowth .greport{font-size:16px;border-left:3px solid #117b73;background:#edf5f2;padding:13px 16px;color:#183a40;margin:14px 0}
+#campgrowth .teal{color:#006d68}#campgrowth .ochre{color:#aa451e}
+#campgrowth th,#campgrowth td{padding:10px 6px;vertical-align:middle}
+#campgrowth .marked{background:#e6f3f0;color:#135950;font-weight:600}
+#campgrowth .brown{background:#fff0e4;color:#873a1a;font-weight:600}
+#campgrowth .gside{margin:8px 0 14px}
+#campgrowth .gside a{display:inline-block;margin:5px 10px 0 0}
+#campgrowth .aux{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:8px 0 0}
+#campgrowth .gc{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:10px 0 18px}
+#campgrowth .gc label{font-size:14px}
+@container (max-width:695px){#campgrowth .barcol{grid-template-columns:1fr;gap:8px}#campgrowth .gc{grid-template-columns:1fr}#campgrowth .pick{display:grid;grid-template-columns:1fr 1fr}#campgrowth .pick button{padding:9px 3px;font-size:13px}#campgrowth .project b{font-size:21px}#campgrowth .greport{font-size:15px;padding:12px}#campgrowth .capex{margin:7px 0 10px}}
+@container (max-width:570px){#campgrowth table,#campgrowth tbody{display:block}#campgrowth thead{display:none}#campgrowth tr{display:grid;grid-template-columns:1fr 1fr;padding:9px;border-bottom:1px solid #cbd6d8;gap:5px 10px}#campgrowth td{display:flex;flex-direction:column;align-items:start;gap:2px;color:inherit;border:0;padding:0;font-size:15px}#campgrowth td:first-child{grid-column:1/-1;font-weight:700}#campgrowth td:not(:first-child):before{content:attr(data-h);font-size:12px;font-weight:400}}
+</style> <div class="pick" role="group" aria-label="${t('Масштаб застройки','Development size')}">${nn.map((n,i)=>'<button type="button" data-num="'+n+'">'+names[i]+'</button>').join('')}</div> <div class="opts"><label>${t('Когда заполняются рабочие места','When jobs are filled')}<select id="gdates"><option value="annual">${t('Ежегодно по мере застройки','Each year as homes are built')}</option><option value="end">${t('После завершения каждой очереди','After each phase is complete')}</option></select></label> <label>${t('С чем сравнить','Compare with')}<select id="gbridge"><option value="2">${t('Два моста с подходами','Two bridges with approaches')}</option><option value="1">${t('Один мост от Тихорецкой','One bridge from Tikhoretskaya')}</option></select></label></div> <div class="greport" id="gsummary" aria-live="polite"></div> <div class="barcol"><div><h3>${t('Вложения','Capital outlay')}</h3><p class="unit">${t('Все инвесторы, млрд ₽ в ценах 2026 года','All investors, 2026 ₽ billion')}</p><div id="gbars"></div></div><div><h3>${t('Накопленный прирост ВРП','Cumulative GRP gain')}</h3><p class="unit">${t('Татарстан, млрд ₽ в ценах 2026 года','Tatarstan, 2026 ₽ billion')}</p><div class="labelrow" id="gkey"></div><svg id="gplot" role="img" aria-label="${t('Динамика накопленного прироста ВРП Татарстана по годам, 2027–2050','Annual path of cumulative GRP gains, 2027–2050')}"></svg></div></div> <p id="ghousing"></p> <div class="gc"><label><output id="gjval"></output>${t('Доля новых для республики рабочих мест','Local jobs that are new to Tatarstan')}<input id="gj" type="range" min="0" max="100" step="5"></label><label><output id="gbval"></output>${t('Доля дополнительных строительных работ','Share of additional construction')}<input id="gb" type="range" min="0" max="100" step="5"></label></div> <p class="sub">${t('Первая доля относится к занятости в городе. Вторая действует для всех строек. При нуле работы просто перемещаются внутри республики.','The first share applies to town jobs, the second to all construction. At zero, activity simply moves within Tatarstan.')}</p> <h3>${t('Что даст каждый вариант к 2050 году','What each scenario adds by 2050')}</h3> <div id="gtbl"></div> <p class="sub">${t('Млрд ₽ в ценах 2026 года без дисконтирования. Строки показывают разные сценарии. Город включает кампус, два моста включают первый. Суммы разных строк не складываются. ВРП не показывает возврат денег в бюджет.','Undiscounted ₽ billion. Each row is a complete scenario. Towns include the campus and two bridges include the first. Do not add rows. GRP is not a fiscal return.')}</p> <p id="gtest" class="result"></p> <details><summary>${t('Сроки, расчёт и источники','Timing, calculations and sources')}</summary> <div class="gside sub"><p>${t('Масштаб в 30 тысяч жителей выбран для сравнения близких сумм вложений. Это проверка гипотезы. В строительстве города участвуют застройщики и компании. Суммы по проектам не равны бюджетным расходам. Расходы на крупную модернизацию железной дороги не учтены.','A target of 30,000 residents allows a comparison at similar total capital outlays. Developers and employers finance part of the town. Total investment differs from public expenditure. Major rail upgrades are excluded.')}</p> <p>${t('Кампус строится в 2027–2030 годах. С 2031 года он даёт 100 рабочих мест. На 500 студентов предусмотрено 400 мест в общежитии. Первым 650 жителям с учётом семей сотрудников требуется 7 500 м² квартир. Университетские здания, оснащение и резерв стоят 3,0624 млрд ₽. На квадратный метр квартир заложено 135 512 ₽, на внешние сети, дороги и социальные объекты — 800 тыс. ₽ на жителя.','Construction runs from 2027 through 2030. The campus supports 100 jobs from 2031. There are 400 beds for 500 students. The first 650 residents including staff families need 7,500 m² of flats. The campus including equipment and contingency costs ₽3.0624bn. Flats cost ₽135,512 per m² and infrastructure ₽800,000 per resident.')}</p> <p>${t('К 2035 году предполагается построить квартал на 10 тыс. человек. Если выбран больший город, следующая очередь рассчитана на 2036–2050 годы. На жителя вне общежития приходится 30 м² квартир. Работают 48% жителей, 60% из них — в самом городе. Для 70% мест вне вуза строят помещения по 20 м² и 120 тыс. ₽ за м². Одно новое для Татарстана место даёт 2 млн ₽ добавленной стоимости в год. Студенческие траты отдельно не прибавляются.','The second phase reaches 10,000 residents by 2035. Any larger target is built out in 2036–2050. Residents outside halls require 30 m² of flats each. Of all residents 48% work and 60% of these work locally. For 70% of jobs outside the university, 20 m² of premises cost ₽120,000 per m². Each extra regional job adds ₽2m per year. Student spending is not counted again.')}</p> <p>${t('Затраты каждой очереди распределены равномерно. В первом режиме новые рабочие места появляются равными долями и дают эффект с года после ввода каждой части. Во втором режиме все места очереди начинают работать только на следующий год после её завершения. При населении 100 тысяч и исходных долях второй режим воспроизводит исходную оценку 106,31 млрд ₽. При переезде жителей из соседних поселений спрос на новое жильё может оказаться ниже.','Each phase spreads costs evenly. Under annual completion, new jobs enter in equal batches and count from the following year. Under completion by phase, all jobs in a phase count from the year after it finishes. For 100,000 residents the latter reproduces the original ₽106.31bn estimate at default shares. Local relocation can reduce housing demand.')}</p> <p>${t('Вклад стройки равен стоимости работ за вычетом отдельного оснащения и резерва кампуса, умноженной на 60% местного выпуска, 38,96% добавленной стоимости и выбранную долю дополнительных работ. Доля добавленной стоимости взята по строительству в России за 2024 год. Остальные коэффициенты условны.','Construction costs exclude separate campus equipment and contingency. Multiply by the 60% local output share, the 38.96% value added share in Russian construction for 2024 and the chosen additional share. Other rates are assumptions.')}</p> <p>${t('Мосты вводятся в 2036 и 2042 годах. Учтены подъезды. В ценах 2024 года первый стоит 93,4 млрд ₽, оба — 140,4 млрд ₽. Из ежегодного эффекта доступности и туризма вычтен вклад усиленной переправы. Для оценки в ценах 2026 года стоимость умножена на 1,072 × 1,072, прирост ВРП — на 1,049 × 1,078 по дефляторам строительства и ВВП за 2025 и 2026 годы. Это приближение. Время водителей повторно не прибавляем.','Bridges open in 2036 and 2042. Costs including approaches are ₽93.4bn and ₽140.4bn for one and two bridges in 2024 money. The upgraded ferry baseline is removed from annual accessibility and tourism impacts. To approximate 2026 prices, multiply outlays by 1.072 × 1.072 and GRP by 1.049 × 1.078 using construction and GDP deflators. No additional travel time benefit is added.')}</p> <a target="_blank" rel="noopener" href="https://github.com/rav11l/agglomeration-twin/blob/main/outputs/bkk-scenarios.json">${t('Сценарии БКК по годам','Annual bridge scenarios')}</a><a target="_blank" rel="noopener" href="https://github.com/rav11l/agglomeration-twin/blob/main/data/bkk_cba.json">${t('График работ','Schedule')}</a><a target="_blank" rel="noopener" href="https://www.garant.ru/products/ipo/prime/doc/414886226/">${t('Дефляторы','Deflators')}</a><a target="_blank" rel="noopener" href="https://rosstat.gov.ru/storage/mediabank/Nac-sch_2017-2024.pdf#page=127">${t('Росстат, таблица 1.7.15','Rosstat, table 1.7.15')}</a></div></details> <div class="aux"><button type="button" id="gcsv">${t('Данные по годам · CSV','Annual data · CSV')}</button><button type="button" id="greset">${t('Сбросить сравнение','Reset comparison')}</button></div>`;
+const plot=el('gplot'),F=(v,d=1)=>num(v,d);
+let data=[],graph=null;
+function paint(){
+ if(!plot.isConnected||!graph)return;
+ const W=Math.max(205,Math.round(plot.getBoundingClientRect().width)),H=198,left=35,right=W-19,h=158,y0=168;
+ const [urban,roads]=graph,steps=W>390?[2027,2031,2036,2042,2050]:[2027,2035,2042,2050];
+ const peak=Math.max(urban[23],roads[23],1),top=Math.ceil(peak/(peak>130?60:peak>55?20:10))*(peak>130?60:peak>55?20:10);
+ const x=i=>left+(right-left)*i/23,y=v=>y0-v/top*h;
+ let html='';
+ for(let j=0;j<=4;j++){const v=top*j/4;html+='<path d="M'+left+' '+y(v)+'H'+right+'" stroke="#d0d7d8"/><text x="'+(left-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+F(v,v%1?1:0)+'</text>'}
+ steps.forEach(v=>html+='<text text-anchor="middle" x="'+x(v-2027)+'" y="190">'+v+'</text>');
+ for(const [row,c] of [[roads,'#b04a21'],[urban,'#00736c']]){
+  html+='<path stroke="'+c+'" fill="none" stroke-width="3.3" stroke-linejoin="round" d="'+row.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')+'"/>';
+  html+='<circle fill="'+c+'" cx="'+right+'" cy="'+y(row[23])+'" r="4.3"/>';
+ }
+ plot.setAttribute('viewBox','0 0 '+W+' '+H);plot.innerHTML='<g font-size="12" fill="#41596a">'+html+'</g>';
+}
+function draw(){
+ const city=nn.map(n=>followTown(n,w.j/100,w.b/100)),bridges=[followRoads(false,w.b/100),followRoads(true,w.b/100)];
+ const a=city[nn.indexOf(w.n)],b=bridges[w.one?0:1],score=d=>d.end[w.late&&d.phases?'late':'tot'],value=score(a),other=score(b);
+ const sname=townName(w.n),rname=rb[w.one?0:1];
+ box.querySelectorAll('[data-num]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.num===w.n)));
+ el('gjval').textContent=w.j+'%';el('gbval').textContent=w.b+'%';
+ el('gsummary').innerHTML=t('К концу 2050 года накопленная прибавка к ВРП Татарстана составит <b>'+F(value)+' млрд ₽</b> по сценарию «'+sname+'» и <b>'+F(other)+' млрд ₽</b> по сценарию «'+rname+'».','By the end of 2050 the cumulative gain in Tatarstan’s GRP is <b>₽'+F(value)+'bn</b> for '+sname+' and <b>₽'+F(other)+'bn</b> for '+rname+'.');
+ const bar=(name,k,info,col)=>'<div class="capex"><div class="project"><span>'+name+'</span><b style="color:'+col+'">'+F(k)+'</b></div><div class="band"><i style="width:'+(k/Math.max(a.cap,b.cap)*100)+'%;background:'+col+'"></i></div><div class="sub">'+info+'</div></div>';
+ el('gbars').innerHTML=bar(sname,a.cap,t('В том числе жильё на '+F(a.housing)+' млрд ₽','Includes ₽'+F(a.housing)+'bn for flats'),'#00736c')+bar(rname,b.cap,w.one?t('Мост от Тихорецкой с подходами','Tikhoretskaya with approaches'):t('От Тихорецкой и у Юдино, с подходами','Tikhoretskaya and Yudino with approaches'),'#b04a21');
+ el('gkey').innerHTML='<span class="teal">'+sname+' · '+F(value)+'</span><span class="ochre">'+rname+' · '+F(other)+'</span>';
+ graph=[a.curve.map(r=>w.late?r.late:r.tot),b.curve.map(r=>r.tot)];paint();
+ el('ghousing').textContent=t('Потребуется '+F(a.volume,0)+' м² квартир и '+F(a.jobs,0)+' рабочих мест, из них '+F(a.jobs-100,0)+' вне вуза. Жилищное строительство даёт '+F(a.homeValue,2)+' млрд ₽ прироста ВРП. Эта сумма уже включена в общий вклад стройки.','The plan needs '+F(a.volume,0)+' m² of flats and '+F(a.jobs,0)+' local jobs, including '+F(a.jobs-100,0)+' outside the university. The ₽'+F(a.homeValue,2)+'bn GRP gain from building flats is included in construction.');
+ let h=t(['Проект','Вложения','Стройка','После ввода','Всего к ВРП'],['Scenario','Investment','Construction','Operations','Total GRP gain']);
+ let all=city.concat(bridges);
+ el('gtbl').innerHTML='<table><thead><tr>'+h.map(e=>'<th>'+e+'</th>').join('')+'</tr></thead><tbody>'+all.map((d,i)=>'<tr class="'+(a===d?'marked':b===d?'brown':'')+'">'+[i<4?townName(nn[i]):rb[i-4],F(d.cap,2),F(d.end.build,2),F(d.end[w.late&&i<4?'slowOps':'ops'],2),'<b>'+F(score(d),2)+'</b>'].map((v,j)=>'<td data-h="'+h[j]+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ el('gtest').textContent=(w.n===650?t('В расчёте только первая очередь. Кампус начинает работать в 2031 году.','This case ends at the first phase. The campus opens in 2031.'):t('При ежегодном вводе жилья и рабочих мест город даёт '+F(a.end.tot,2)+' млрд ₽ к 2050 году. Если рабочие места заполняются только после завершения каждой очереди, результат составит '+F(a.end.late,2)+' млрд ₽. Разница связана со сроками занятости.','Annual openings add ₽'+F(a.end.tot,2)+'bn by 2050. Waiting until each phase is complete yields ₽'+F(a.end.late,2)+'bn. The timing of employment explains the difference.'))+(w.n===100000?t(' Для 100 тыс. жителей потребуется проверить расселение. В схеме № 224 на весь район заложен прирост в 83 тыс. человек к 2050 году.',' The district plan assumes growth of 83,000 residents through 2050, below this target.'):'');
+ data=[t(['Год','Вариант','Вложения за год','Жилищное строительство в ВРП','Стройка всего в ВРП','Работа объектов','Прирост ВРП за год','Накопленный прирост ВРП','Новые места %','Допработы %','Ввод'],['Year','Scenario','Annual investments','Housing GVA','Total construction GVA','Operations','Annual GRP gain','Cumulative GRP gain','New jobs %','Additional work %','Timing'])];
+ all.forEach((p,i)=>p.curve.forEach(r=>{const later=i<4&&w.late,op=r[later?'slow':'run'];data.push([r.year,i<4?townName(nn[i]):rb[i-4],...[r.cash,r.h||0,r.b,op,r.b+op,r[later?'late':'tot']].map(v=>lang==='en'?v.toFixed(6):v.toFixed(6).replace('.',',')),i<4?w.j:'',w.b,i<4?el('gdates').selectedOptions[0].textContent:(i===4?'2036':'2036 / 2042')])}));
+}
+function fill(){el('gj').value=w.j;el('gb').value=w.b;el('gdates').value=w.late?'end':'annual';el('gbridge').value=w.one?'1':'2';draw()}
+box.querySelectorAll('[data-num]').forEach(e=>e.onclick=()=>{w.n=+e.dataset.num;draw()});
+el('gdates').onchange=e=>{w.late=e.target.value==='end';draw()};
+el('gbridge').onchange=e=>{w.one=e.target.value==='1';draw()};
+el('gj').oninput=e=>{w.j=+e.target.value;draw()};el('gb').oninput=e=>{w.b=+e.target.value;draw()};
+el('greset').onclick=()=>{Object.assign(w,{n:30000,j:50,b:50,late:false,one:false});fill()};
+el('gcsv').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff',data.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='Campus-City-Bridges-2027-2050-bn-RUB.csv';box.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+fill();if(typeof ResizeObserver!=='undefined'){if(gresize)gresize.disconnect();gresize=new ResizeObserver(paint);gresize.observe(plot)}
+}
+let gresize;
+
+function makeTown(target,en=false,previous){
+const root=target.attachShadow({mode:'open'}),tx=(a,b)=>en?b:a;
+const F=(x,k=0)=>x.toLocaleString(tx('ru-RU','en-GB'),{minimumFractionDigits:k,maximumFractionDigits:k}).replace(/^(\d)(\d{3})(?=,|$)/,'$1 $2'),B=x=>F(x,2);
+const inputs=[
+['n',500,100,3000,50,'Студентов на второй площадке','Enrolled on the new site',''],
+['beds',80,0,100,5,'Доля в общежитии','In student halls','%'],
+['staff',20,10,40,1,'Ставок на 100 студентов','Staff per 100 students',''],
+['hh',60,0,100,5,'Сотрудники, которым нужно жильё','Staff requiring local housing','%'],
+['newflat',100,0,100,5,'Новые квартиры в первой очереди¹','New flats in phase one¹','%'],
+['area',30,20,45,1,'Площадь квартир на человека','Flat area per resident',' м²',' m²'],
+['acad',150,90,250,5,'Учебный корпус, тыс. ₽/м²','Teaching space, thousand ₽/m²',''],
+['dorm',120,80,200,5,'Общежитие, тыс. ₽/м²','Student halls, thousand ₽/m²',''],
+['housing',135512,70000,190000,1,'Жильё, ₽ за м² квартир','Housing, ₽ per m² of flats',''],
+['social',800,0,2000,50,'Внешние сети, дороги и соцобъекты²','Off-site works, roads and amenities²',' тыс. ₽','k ₽'],
+['capture',60,0,100,5,'Местные работы в базовых ценах³','Local construction at basic prices³','%'],
+['add',50,0,100,5,'Строительство сверх базового плана','Additional construction in the region','%'],
+['stay',60,40,80,5,'Занятые, работающие в городе','Employed residents working locally','%'],
+['jobs',50,0,100,5,'Занятость сверх базового сценария','Net additional jobs in the region','%'],
+['prod',2000,1000,4000,100,'ВДС на рабочее место в год','Annual GVA per job',' тыс. ₽','k ₽'],
+['dest',50,0,100,5,'Из работающих вне города едут в Казань','External workers with jobs in Kazan','%'],
+['autos',25,0,50,5,'На машине при частых электричках','Car share with frequent trains','%'],
+['route',70,0,100,5,'По Горьковскому шоссе','Via Gorkovskoye Highway','%']
+];
+let s=Object.fromEntries(inputs.map(v=>[v[0],v[1]]));if(previous)Object.assign(s,previous);
+const el=k=>root.getElementById(k);
+const groups=(a,b)=>'<div class="sl">'+inputs.slice(a,b).map(([k,v,min,max,step,ru,eng])=>'<label><output id="out'+k+'"></output>'+tx(ru,eng)+'<input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[k]+'"></label>').join('')+'</div>';
+const va=8923912.1/22904481.5;
+const years=[2030,2035,2050];
+const tags=[tx('Кампус и жильё','Campus and housing'),tx('Квартал','Neighbourhood'),tx('Новый город','New town')];
+function scenario(q){
+const dormN=Math.round(q.n*q.beds/100),staff=Math.round(q.n*q.staff/100),move=Math.round(staff*q.hh/100);
+const members=Math.round(2.5*move),users=q.n+members,ordinary=users-dormN,unit=q.area;
+const teach=q.n*16*q.acad/1e6,hall=dormN*28*q.dorm/1e6,lab=teach*.20,reserve=(teach+hall+lab)*.10,core=teach+hall+lab+reserve;
+const opex=staff*.0016+.03*(teach+hall+lab);
+return [users,10000,100000].map((people,i)=>{
+const sqm=unit*(ordinary*q.newflat/100+people-users),homes=sqm*q.housing/1e9;
+const infra=q.social*people/1e6,work=i?Math.round(people*.48*q.stay/100):staff;
+const outside=Math.max(0,work-staff),space=outside*.70*20,commercial=space*120000/1e9;
+const build=core+homes+infra+commercial;
+const works=(teach+hall+homes+infra+commercial)*q.capture/100;
+const gross=works*va,extra=gross*q.add/100,flow=work*q.jobs/100*q.prod/1e6;
+return {i,dormN,staff,move,members,people,ordinary,teach,hall,lab,reserve,core,opex,sqm,homes,infra,work,outside,space,commercial,build,works,gross,extra,flow}
+})
+}
+const T=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>i?'<td>'+v+'</td>':'<th scope="row">'+v+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
+const code=`<style>
+:host{display:block;font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:400;font-variant-numeric:tabular-nums;color:#172738;font-size:16px;line-height:1.5}
+*{box-sizing:border-box}p{margin:0 0 12px}h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;font-weight:500;letter-spacing:-.018em;margin:0 0 13px}
+h2{font-size:clamp(26px,3.3vw,36px)}h3{font-size:23px;margin-top:22px}
+small,.note{font-size:14px;color:#526171;line-height:1.5}.label{color:#985212;font-size:12px;text-transform:uppercase;letter-spacing:.095em;font-weight:650}
+.flex,.buttons,.keys{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap}.flex{justify-content:space-between;margin-bottom:9px}
+button,select{color:#1d3c5c;padding:8px 12px;border-radius:4px;border:1px solid #b3bfca;background:#fff;font:inherit;font-size:14px;cursor:pointer}
+select{max-width:100%}button[aria-pressed="true"]{background:#1d3c5c;color:white}button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ca8a32}
+.signals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#1d3c5c;border-radius:7px;margin:15px 0 12px;color:white}
+.signals>div{padding:18px;border-left:1px solid #526981}.signals>div:first-child{border:0}
+.signals strong{display:block;font:500 clamp(26px,3.5vw,40px)/1.15 "Source Serif 4",Georgia,serif}.signals small{display:block;color:#e5eff8;margin-top:5px}
+#readout{font-size:17px}#budget,#annual{margin-top:14px}
+.strip{height:23px;border-radius:3px;display:flex;gap:0;overflow:hidden;background:#e4e9ee}
+.keys{font-size:14px;margin:10px 0 14px;gap:7px 18px}.keys span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;display:inline-block;border-radius:2px}
+.note{margin:10px 0}.lead{padding:14px 18px;margin:16px 0;background:#eaf1f6;border-left:3px solid #5f86ae}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:15px 0}
+.sl output{float:right;color:#1d3c5c;font-weight:650;margin-left:6px}.sl label{font-size:14px}
+input{width:100%;display:block;margin:8px 0 0;accent-color:#306595;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid #d8dee3}th{color:#415367;font-weight:550}th:first-child{text-align:left;padding-left:0}td:last-child{padding-right:0}
+tbody td{white-space:nowrap}tbody tr:last-child{font-weight:650;background:#eaf1f6}tbody th{font-weight:400}
+details{margin-top:11px;border-top:1px solid #d2dae0;font-size:15px}summary{color:#1d3c5c;cursor:pointer;font-weight:600;padding:12px 0}a{color:#234c74;text-underline-offset:3px}
+@media(max-width:680px){.signals,.sl{grid-template-columns:1fr}.signals>div{border-left:0;border-top:1px solid #526981;padding:10px 13px;display:grid;grid-template-columns:42% 1fr;gap:6px;align-items:center}
+.signals small{font-size:13px;margin:0}.signals strong{font-size:24px}#readout{font-size:16px}th,td{padding:7px 3px;font-size:12px;line-height:1.3}th{overflow-wrap:anywhere}.keys{font-size:13px}.lead{padding:12px}.buttons{gap:7px}button{padding:7px 10px}}
+@media(max-width:410px){table{table-layout:fixed}th,td{font-size:11.5px;white-space:normal!important;overflow-wrap:anywhere}th:first-child{width:31%}.signals strong{font-size:22px}}
+@media print{.signals,.strip,.dot{print-color-adjust:exact;-webkit-print-color-adjust:exact}button,input{display:none}h2,h3{break-after:avoid}table,.signals{break-inside:avoid}}
+</style>`;
+const controls=tx('Параметры проекта и вклад в ВРП','Project inputs and GRP effects');
+root.innerHTML=code+`<div class="flex"><span class="label">${tx('Зеленодольский район · цены 2026 года','Zelenodolsky District · 2026 prices')}</span><button id="clear">${tx('Исходные значения','Reset inputs')}</button></div> <h2>${tx('Сколько стоит вторая площадка','The cost of a second campus')}</h2> <p>${tx('Сравните три масштаба застройки у железной дороги. Первая очередь рассчитывается по числу студентов и сотрудников. Для квартала и города задаём население как цель и проверяем, сколько жилья и рабочих мест для этого понадобится.','Compare three scales of development near the railway. Students and staff determine phase one. The two larger scenarios set population targets and calculate the additional housing and employment required.')}</p> <div class="buttons" id="seg">${tags.map((tag,i)=>'<button data-id="'+i+'" aria-pressed="'+(i===0)+'">'+tag+'</button>').join('')}</div> <div id="summary" class="signals" aria-live="polite"></div> <p id="readout"></p> <div id="budget"></div><div class="note">${tx('Суммы в млрд ₽. Средства всех инвесторов, включая застройщиков и работодателей. Это ориентир до выбора участка и разработки сметы.','Billions of roubles from all investors, including developers and employers. Estimates precede site selection and detailed costing.')}</div> <div id="caution" class="lead"></div> <details><summary>${controls}</summary> <p class="note">${tx('Меняйте масштаб и стоимость независимо от расчёта студенческих трат ниже.','These inputs are independent of the student spending comparison for other sites.')}</p>
+${groups(0,6)}
+<p class="note">${tx('¹ Доля потребности в квартирах, для которой нужно строить жильё. Остальным доступны готовые квартиры. В следующих очередях все дополнительные жители требуют нового жилья.','¹ Share of phase-one housing needs met by new flats. Existing units cover the rest. Subsequent phases assume new housing for every further resident.')}</p>
+${groups(6,10)}
+<p class="note">${tx('² На жителя сверх расходов, уже учтённых в смете зданий. Расчётный резерв для магистральных сетей, внешних дорог, школ, детсадов и поликлиник.','² Per resident, in addition to costs included in buildings. An allowance for trunk utilities, external roads, schools, childcare and clinics.')}</p>
+${groups(10,15)}
+<p class="note">${tx('³ Доля стоимости зданий и внешней инфраструктуры, принимаемая за выпуск строительства Татарстана в основных ценах. Отдельно исключены оснащение и резерв кампуса. Коэффициент учитывает, что земля, налоги на продукты и часть других затрат не формируют такой выпуск. При нулевой дополнительности вклад сверх базового сценария равен нулю.','³ Share of building and infrastructure costs treated as regional construction output at basic prices. Campus equipment and contingency are excluded separately. This factor allows for land, taxes on products and other costs. Zero additionality means no gain over the baseline.')}</p> </details> <h3>${tx('От кампуса к новому городу','From campus to new town')}</h3> <div id="all"></div> <p class="note">${tx('Каждая следующая колонка включает предыдущую. Складывать их нельзя. Цены зафиксированы, проценты по займам и инфляция исключены.','Each column includes the previous phase. Do not sum columns. Prices are fixed and exclude financing and inflation.')}</p> <div id="plan" class="lead"></div> <details><summary>${tx('Сколько машин поедет в Казань из нового города','How many cars would travel to Kazan?')}</summary> <p id="commintro"></p>
+${groups(15,18)}
+<div id="corridor"></div> <p id="commnet" class="lead"></p> <p class="note">${tx('Считаем по два проезда за будний день для 80% занятых в Казани. В машине в среднем 1,3 человека. При исходном расписании условно половина ездит на машине. Все доли — допущения. В таблице показаны поездки жителей на работу и обратно. Для оценки изменения к сегодняшнему потоку нужно знать, кто уже ездит по этому пути, как поедут сотрудники из других городов и сколько мест будет в поездах. С эффектами для существующих поездок ниже эти значения не складываются.','Assume 80% of residents employed in Kazan make a return trip on a weekday, with 1.3 people per car. Under the starting timetable, half of travellers use cars. All rates are assumptions. Only residents’ commutes are shown. Net changes from today depend on existing trips, reverse commuting and rail capacity. Do not add these figures to the later test of existing trips.')}</p> </details> <h3>${tx('Что прибавится к ВРП Татарстана','Additional gross regional product')}</h3> <div id="gdp"></div> <p class="note">${tx('ВРП — сумма добавленной стоимости. Разовый строительный эффект учитывается за весь срок работ. Годовой эффект возникает по мере заполнения рабочих мест. Продажи квартир, оборот кафе и зарплаты второй раз не прибавляются.','GRP measures value added. Construction is counted over the whole build period. Annual effects depend on filled jobs. Flat sales, café receipts and wages are not added again.')}</p> <details><summary>${tx('Сроки, годовые значения и выгрузка','Timing, annual values and export')}</summary> <div id="annual"></div> <p class="note">${tx('Для иллюстрации затраты каждой новой очереди распределены равномерно внутри её периода. Работа начинается со следующего года после ввода. Для полного города годовой эффект показан с 2051 года. Этот график не утверждён.','Each phase spreads incremental costs evenly over its construction period. Operations start the year after completion. The full city runs from 2051. This schedule is illustrative.')}</p> <button id="download">${tx('Скачать расчёт по годам · CSV','Annual calculations · CSV')}</button></details> <details><summary>${tx('Смета кампуса и логика расчёта','Campus budget and assumptions')}</summary> <div id="campcost"></div> <div id="math"></div></details> <details><summary>${tx('Что проверить до начала стройки','Checks before construction')}</summary> <p>${tx('Сопоставить новую стройку с арендой действующих зданий около станции. До заказа жилья проверить предзаявки сотрудников, места в общежитии и свободные квартиры. Для следующей очереди нужны договорённости с работодателями, условия подключения к сетям и график электричек.','Compare new construction with leasing existing space near a station. Check staff housing requests, hall capacity and vacant flats. Later phases need employer commitments, utility terms and train schedules.')}</p> <p>${tx('Изменение ВРП ничего не говорит о возврате инвестиций само по себе. Нужны отдельные потоки платы за обучение, договоров на исследования, субсидий, аренды, обслуживания сетей и долгов. Крупные железнодорожные проекты, новые мосты, покупка земли под университет, специальное промышленное оборудование и расселение здесь не оценены.','GRP does not establish an investment return. Tuition, research contracts, subsidies, rent, utility operation and debt service require separate cash flows. Major rail projects, new bridges, university land acquisition, specialised industrial equipment and resettlement are excluded.')}</p> </details> <div id="ref"></div>`;let selected=0,exportData;
+const colors=['#224d73','#5594b7','#cf8833','#5b7a67'];
+function draw(){
+for(const [k,v,min,max,step,ru,eng,unit,eu] of inputs){el('out'+k).textContent=F(s[k])+(en&&eu?eu:unit)}
+const all=scenario(s),a=all[0],r=all[selected],end=all[2];
+root.querySelectorAll('[data-id]').forEach((b,j)=>b.setAttribute('aria-pressed',String(selected===j)));
+const tiles=[[B(r.build),tx('млрд ₽ вложений всего','bn ₽ total investment')],[B(r.extra),tx('млрд ₽ к ВРП за время стройки','bn ₽ additional GRP during construction')],[B(r.flow),tx('млрд ₽ к ВРП за год работы','bn ₽ additional annual GRP in operation')]];
+el('summary').innerHTML=tiles.map(([x,label])=>'<div><strong>'+x+'</strong><small>'+label+'</small></div>').join('');
+el('readout').textContent=tx('На площадке планируем учебные места для '+F(s.n)+' студентов, '+F(a.dormN)+' мест в общежитии и '+F(a.staff)+' рабочих мест в вузе. Вместе с семьями переезжающих сотрудников здесь будут жить '+F(a.people)+' человек. Из них '+F(a.ordinary)+' живут вне общежития.','The site has '+F(s.n)+' students, '+F(a.dormN)+' dormitory beds and '+F(a.staff)+' university jobs. Including staff households, phase one houses '+F(a.people)+' people, of whom '+F(a.ordinary)+' live outside the halls.');
+const pieces=[[tx('Кампус','Campus'),r.core],[tx('Квартиры','Flats'),r.homes],[tx('Инфраструктура','Infrastructure'),r.infra],[tx('Помещения компаний','Business premises'),r.commercial]];
+el('budget').innerHTML='<div class="strip" aria-hidden="true">'+pieces.map(([k,v],i)=>'<i style="background:'+colors[i]+';width:'+100*v/r.build+'%"></i>').join('')+'</div><div class="keys">'+pieces.map(([k,v],i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+k+' · '+B(v)+'</span>').join('')+'</div>';
+el('caution').textContent=!selected?tx('При полном заселении потребуется '+F(a.sqm)+' м² новых квартир. Это около '+F(a.sqm/50)+' квартир по 50 м². Отдельно строятся '+F(a.dormN*28)+' м² общежития. При изменении цен всех работ и закупок на ±20% затраты составят '+B(.8*a.build)+'–'+B(1.2*a.build)+' млрд ₽.','At full occupancy, '+F(a.sqm)+' m² of new flats are needed, about '+F(a.sqm/50)+' units of 50 m². Student halls add '+F(a.dormN*28)+' m². Varying unit costs by ±20% gives '+B(.8*a.build)+'–'+B(1.2*a.build)+' bn ₽.'):tx('Чтобы довести население до '+F(r.people)+' человек, нужно привлечь ещё '+F(r.people-a.people)+' человек и обеспечить '+F(r.outside)+' рабочих мест вне университета. Только при этом условии можно рассчитывать на указанный годовой эффект.','To reach '+F(r.people)+' residents, the site needs '+F(r.people-a.people)+' more people and '+F(r.outside)+' jobs outside the university. The annual effect depends on meeting this condition.');
+const h=[tx('Показатель','Measure'),tx('Пилот','Pilot'),tx('10 тыс.','10k'),tx('100 тыс.','100k')];
+const line=(label,k,d=0)=>[label,...all.map(o=>F(o[k],d))];
+el('all').innerHTML=T(h,[line(tx('Всего жителей','Residents'),'people'),line(tx('Новые квартиры, м²','New flats, m²'),'sqm'),line(tx('Рабочие места','Local jobs'),'work'),line(tx('Из них вне вуза','Outside university'),'outside'),line(tx('Кампус, млрд ₽','Campus, bn ₽'),'core',2),line(tx('Жильё, млрд ₽','Housing, bn ₽'),'homes',2),line(tx('Инфраструктура, млрд ₽','Infrastructure, bn ₽'),'infra',2),line(tx('Помещения компаний, млрд ₽','Business space, bn ₽'),'commercial',2),line(tx('Всего, млрд ₽','Total, bn ₽'),'build',2)]);
+el('plan').textContent=tx('К 2050 году в схеме № 224 для Зеленодольского района заложен рост с 169,7 до 252,7 тыс. жителей. Если все 100 тыс. жителей нового города составят прирост района, это на 17 тыс. больше всего планового прироста. При переезде из соседних поселений нужно проверить, какое жильё там освободится.','Plan No. 224 takes the district from 169,700 residents to 252,700 in 2050. If all 100,000 residents were additional to the district’s starting population, the project would exceed its planned growth by 17,000. Local relocations require a vacancy analysis.');
+const out=Math.round(end.people*.48)-end.work,kaz=out*s.dest/100,trips=kaz*.8*2,carways=x=>trips*x/100/1.3*s.route/100;
+el('commintro').textContent=tx('В городе на 100 тыс. жителей из 48 тыс. занятых '+F(end.work)+' работают на месте, а '+F(out)+' — за его пределами. Если '+F(s.dest)+'% из второй группы работают в Казани, это '+F(kaz)+' человек. Долю местной занятости можно менять в настройках сметы.','Of 48,000 workers in a town of 100,000, '+F(end.work)+' work locally and '+F(out)+' elsewhere. If '+F(s.dest)+'% of the latter work in Kazan, this represents '+F(kaz)+' people. Adjust local employment in the budget settings.');
+el('corridor').innerHTML=T([tx('За будний день','Per weekday'),tx('Обычный график','Base timetable'),tx('Частые поезда','Frequent trains')],[[tx('Доля на машине','Car share'),'50%',F(s.autos)+'%'],[tx('Автопроезды в обе стороны','Car crossings, both ways'),F(trips*.5/1.3),F(trips*s.autos/100/1.3)],[tx('Из них по Горьковскому шоссе','Via Gorkovskoye Hwy'),F(carways(50)),F(carways(s.autos))]]);
+el('commnet').textContent=tx('Если доля поездок на машине составит '+F(s.autos)+'% вместо 50%, на Горьковском шоссе удастся избежать примерно '+F(carways(50)-carways(s.autos))+' автопроездов за будний день по сравнению с тем же городом при обычном расписании. Это сравнение двух будущих сценариев.','A car share of '+F(s.autos)+'% instead of 50% could avoid about '+F(carways(50)-carways(s.autos))+' car crossings per weekday on Gorkovskoye Highway compared with the same town under the base timetable. Both scenarios are hypothetical.');
+el('gdp').innerHTML=T([tx('Млрд ₽','Bn ₽'),...h.slice(1)],[line(tx('Местные работы','Local output'),'works',2),line(tx('ВДС стройки всего','Gross construction GVA'),'gross',2),line(tx('Из неё сверх базового сценария','Additional construction GVA'),'extra',2),line(tx('Дополнительно за год работы','Additional annual GVA'),'flow',2)])+'<p class="note">'+tx('При полном переносе работ и занятости из других мест Татарстана без роста производительности прирост ВРП может быть нулевым. При базовых настройках половина строительства и половина рабочих мест считаются дополнительными для региона.','With full displacement in Tatarstan and no productivity gains, additional GRP can be zero. Default shares assume half the construction and half the jobs are additional to the regional baseline.')+'</p>';
+const rows=[],annual=[];
+let accumulated=0;
+all.forEach((o,i)=>{
+const from=i===0?2027:years[i-1]+1,to=years[i],duration=to-from+1,prev=all[i-1]||{build:0,extra:0,flow:0};
+const budget=(o.build-prev.build)/duration,inc=(o.extra-prev.extra)/duration;
+for(let year=from;year<=to;year++){accumulated+=inc+prev.flow;annual.push([year,budget,inc,prev.flow,inc+prev.flow,accumulated])}
+rows.push([from+'–'+to,B(budget),B(inc),B(prev.flow),B(inc+prev.flow)])});
+annual.push([2051,0,0,end.flow,end.flow,accumulated+end.flow]);
+rows.push(['2051','0','0',B(end.flow),B(end.flow)]);
+exportData=annual;
+el('annual').innerHTML='<p>'+tx('Вся траектория до 100 тыс. жителей, млрд ₽ в среднем за год.','Full path to 100,000 residents, annual averages in bn ₽.')+'</p>'+T([tx('Годы','Years'),tx('Затраты','Cost'),tx('Стройка','Build'),tx('Работа','Jobs'),tx('Δ ВРП','Δ GRP')],rows)+'<p class="note">'+tx('К концу 2050 года сумма годовых прибавок к ВРП по этой траектории составит '+B(accumulated)+' млрд ₽ без дисконтирования, включая '+B(end.extra)+' млрд ₽ за счёт стройки. Капзатраты в эту сумму не входят.','By the end of 2050, cumulative undiscounted GRP gains total '+B(accumulated)+' bn ₽, including '+B(end.extra)+' bn ₽ from construction. Investment is excluded from the sum.')+'</p>';
+el('campcost').innerHTML=T([tx('Статья','Component'),tx('Основа','Basis'),tx('Млн ₽','Mn ₽')],[
+[tx('Учебный корпус','Teaching block'),F(s.n*16)+tx(' м² × ',' m² × ')+F(s.acad*1000)+' ₽',F(a.teach*1000,1)],
+[tx('Общежитие','Student halls'),F(a.dormN*28)+tx(' м² × ',' m² × ')+F(s.dorm*1000)+' ₽',F(a.hall*1000,1)],
+[tx('Оснащение','Equipment'),tx('20% учебного корпуса','20% of teaching block'),F(a.lab*1000,1)],
+[tx('Проектирование и резерв','Design and contingency'),tx('10% подытога','10% of subtotal'),F(a.reserve*1000,1)],
+[tx('Итого на кампус','Campus total'),F(s.n)+tx(' мест',' places'),F(a.core*1000,1)]]);
+el('math').innerHTML=tx(
+'<p>Эксплуатация кампуса — ориентировочно <b>'+F(a.opex*1000,1)+' млн ₽ в год</b>. На каждую ставку заложено 1,6 млн ₽ расходов работодателя и отдельно на содержание площадки 3% стоимости корпусов и оснащения в год. Это отдельная потребность в финансировании, без стипендий и исследований.</p>'+
+'<p>В кампусе 16 м² учебной площади на студента и 28 м² на место в общежитии. По '+F(a.move)+' переезжающим сотрудникам считаем по 2,5 человека на семью с учётом сотрудника. Условно все студенты живут на площадке или рядом. Площадь квартир считается только для людей вне общежития. Места сотрудников, их семьи и студенты не пересекаются.</p>'+
+'<p>В городе заняты 48% жителей, из них '+F(s.stay)+'% работают на месте. Ставки вуза входят в этот итог. Для 70% остальных мест заложено по 20 м² новых помещений по 120 тыс. ₽ за м². Оставшиеся 30% используют уже учтённую или имеющуюся инфраструктуру. Это условная структура занятости.</p>'+
+'<p>Вклад стройки = (здания без отдельного оснащения и резерва + инфраструктура) × '+F(s.capture)+'% × 38,96% × '+F(s.add)+'%. Доля ВДС в строительстве России за 2024 год равна 8 923 912,1 / 22 904 481,5 млн ₽. Это приближение для Татарстана. Годовой вклад = занятые на местных рабочих местах × '+F(s.jobs)+'% × '+F(s.prod)+' тыс. ₽ ВДС. Выпуск других отраслей по цепочке поставок отдельно не моделируется.</p>',
+'<p>Indicative annual campus operation costs are <b>'+F(a.opex*1000,1)+' million roubles</b>. Each staff position costs 1.6 million roubles per year. Maintenance costs 3% of buildings and equipment. This funding requirement excludes scholarships and research.</p>'+
+'<p>Teaching space is 16 m² per student and halls use 28 m² per bed. Each of the '+F(a.move)+' relocating employees brings a household of 2.5 including the employee. All students live on or near the site. Only residents outside halls need flats. Staff households and students do not overlap.</p>'+
+'<p>Employment equals 48% of residents. Of these, '+F(s.stay)+'% work locally, including university employees. We allow 20 m² at 120,000 roubles per m² for 70% of the remaining jobs. Other positions use existing or already budgeted facilities.</p>'+
+'<p>Construction GRP = (buildings excluding equipment and contingency + infrastructure) × '+F(s.capture)+'% × 38.96% × '+F(s.add)+'%. The construction GVA share uses national data for 2024 as a proxy for Tatarstan. Annual GRP = local jobs × '+F(s.jobs)+'% × '+F(s.prod)+' thousand roubles of GVA. Supply chain effects are excluded.</p>');
+}
+el('ref').innerHTML='<p class="note"><b>'+tx('Ориентиры и ограничения. ','Benchmarks and limits. ')+'</b>'+tx('В Иннополисе на 1 000 мест выделили свыше 2,5 млрд ₽ в 2023 году. Для жилья взята полная стоимость строительства массового жилья по строке «Республика Татарстан» за октябрь 2026 года, включая землю и сети на площадке. Для Зеленодольского района это заменяемый ориентир. Ставки кампуса, занятость, доли прироста и резерв инфраструктуры — допущения.','In 2023 over 2.5 bn roubles was allocated for 1,000 beds in Innopolis. Housing uses the October 2026 figure for Tatarstan for the full cost of new flats, including land and on-site utilities. This is a proxy for Zelenodolsky District. Unit costs for campus buildings, staffing, additionality and external infrastructure are scenarios.')+'</p><p class="note">'+[
+[tx('Университет','University'),'https://innopolis.university/about/'],[tx('Общежития','Halls'),'https://rt.rbc.ru/tatarstan/freenews/64f1c3789a7947391d825d50'],[tx('Площади, с. 28','Area, p. 28'),'https://fgosvo.ru/uploadfiles/metod/Report_MON_gospolit_vo_dpo_2024.pdf#page=28'],[tx('Стоимость жилья, строка 46','Housing cost, row 46'),'https://erzrf.ru/publikacii/srednyaya-stoimost-stroitelstva-mkd-massovogo-sprosa-i-sredniye-tseny-na-rynke-nedvizhimosti-po-regionam-rf-na-oktyabr-2026-goda?tag=%D0%94%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C+%D0%B6%D0%B8%D0%BB%D1%8C%D1%8F'],[tx('Росстат, табл. 1.7.15','Rosstat, table 1.7.15'),'https://rosstat.gov.ru/storage/mediabank/Nac-sch_2017-2024.pdf#page=127'],[tx('Схема № 224','Plan No. 224'),'https://pravo.tatarstan.ru/npa_kabmin/post/?npa_id=1611724'],[tx('Показатели районов','District targets'),'https://github.com/rav11l/agglomeration-twin/blob/main/data/complex_scheme_224_targets.csv']].map(([label,link])=>'<a rel="noopener noreferrer" target="_blank" href="'+link+'">'+label+'</a>').join(' · ')+'</p>';
+root.addEventListener('input',e=>{e.stopPropagation();if(e.target.matches('input')){s[e.target.id]=+e.target.value;draw()}});
+root.getElementById('seg').addEventListener('click',e=>{if(e.target.dataset.id!==undefined){selected=+e.target.dataset.id;draw()}});
+el('clear').onclick=()=>{for(const [key,v] of inputs){s[key]=v;el(key).value=v}selected=0;draw()};
+el('download').onclick=()=>{
+const header=tx('Год;Инвестиции млрд ₽;ВДС стройки сверх базы млрд ₽;ВДС занятости сверх базы млрд ₽;Прирост ВРП млрд ₽;Накоплено с 2027 млрд ₽','Year;Investment bn RUB;Extra construction GVA bn RUB;Extra jobs GVA bn RUB;Additional GRP bn RUB;Cumulative since 2027 bn RUB');
+const csv=[header,...exportData.map(row=>row.map((x,i)=>i===0?x:(en?x.toFixed(6):x.toFixed(6).replace('.',','))).join(';'))].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Zelenodolsk-2027-2051.csv';root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+draw();return ()=>({...s})
+}
+let snapshot;
+function render(){
+const next=(twin&&twin.getAttribute('data-lang')==='en')||(!twin&&new URLSearchParams(location.search).get('lang')==='en')?'en':'ru';
+if(next===lang)return;lang=next;host.lang=lang;
+const prior=snapshot?snapshot():null;
+const opened=Array.from(root.querySelectorAll('details'),d=>d.open);
+root.innerHTML=css+`<article> <p class="tag">${t('Сценарий · 12 декабря 2026','Scenario · 12 December 2026')}</p> <h2>${t('Второй кампус и новый город','A second campus and a new town')}</h2> <p>${t('Можно ли без новых мостов через Волгу связать университет с городской экономикой? Основной кампус остаётся в Иннополисе. Вторую площадку на 500 студентов предлагаем открыть у станции в Зеленодольском районе. Проверим, что изменится, если рядом появятся жильё, предприятия и рабочие места для выпускников.','Could the university support the local economy without new Volga bridges? Keep the main campus in Innopolis and open a second site for 500 students near a railway station in Zelenodolsky District. Compare development of homes and jobs nearby with the bridge proposals.')}</p> <div id="campgrowth"></div> <details id="costdetail"><summary>${t("Подробная смета кампуса, жильё и поездки в Казань","Campus budget, housing and trips to Kazan")}</summary><p class="sub">${t("Это отдельный расчёт с собственными настройками. Здесь показан ввод после завершения каждой очереди для пилота, квартала на 10 тыс. и города на 100 тыс. жителей.","This independent calculator starts jobs after each phase closes and covers the pilot, 10,000 and 100,000 residents.")}</p><div id="newtown"></div></details><h3>${t("Повседневные расходы · независимый сценарий","Daily spending · separate scenario")}</h3> <div class="ctrl">
+${slider('n',t('Студентов на месте','Students present'),50,1887,1,'')}
+${slider('budget',t('Бюджет на месяц','Monthly budget'),5000,50000,1000,' ₽')}
+${slider('months',t('Месяцев в городе','Months in town'),1,12,1,'')}
+${slider('out',t('Покупки в городе вне кампуса','Local off-campus share'),0,100,5,'%')}
+${slider('move',t('Перевод из Иннополиса','Transferred from Innopolis'),0,100,5,'%')}
+${slider('old',t('Траты вне кампуса в Иннополисе','Off-campus share in Innopolis'),0,100,5,'%')}
+</div> <div id="sum" class="result" aria-live="polite"></div> <p class="sub">${t('Расходы без жилья и обучения. При нулевом переводе предполагаем дополнительный набор. Оборот городской торговли нельзя приравнивать к приросту ВРП. В сентябре 2026 года в университете числилось 1 887 студентов. Сколько из них живут на месте, надо измерять отдельно.','The budget excludes tuition and housing. Zero transfers assume additional admissions. Local sales do not measure regional value added. The university reported 1,887 enrolments in September 2026. Attendance on campus needs separate measurement.')}</p> <div class="two"><div><b>${t('Зеленодольск','Zelenodolsk')} · <span id="scaleZ"></span></b><p>${t('Группа относительно 98 791 жителя. Здесь можно соединить обучение с электричкой и оплачиваемой практикой на предприятиях.','Group size relative to 98,791 residents. Combine rail access with paid work placements at local companies.')}</p></div> <div><b>${t('Лаишево','Laishevo')} · <span id="scaleL"></span></b><p>${t('Группа относительно 9 052 жителей. Здесь особенно важны зимняя выручка городских кафе и магазинов и вечерний автобус после занятий.','Group size relative to 9,052 residents. Track winter sales at cafés and shops and check evening bus connections after class.')}</p></div></div> <p class="sub">${t('Население городов на начало 2025 года. Доля показывает масштаб группы. Для нового пилотного города в Зеленодольском районе потребуется собственный расчёт.','City populations at the start of 2025 illustrate the size of the group. A new pilot town in the district requires a separate assessment.')}</p> <details><summary>${t('Что дают международные сопоставления','Lessons from other regions')}</summary> <p>${t('Университет Дуйсбурга и Эссена связывает две площадки автобусом. Кампус Бурхасот — Патерна связан с другими площадками Валенсии трамваем. У Патерны при высоком потоке корреляция трат с ядром после поправки на динамику Испании составила −0,43.','The University of Duisburg-Essen operates a shuttle between campuses. Trams connect Burjassot-Paterna to other Valencia campuses. Despite a high travel volume, Paterna’s spending correlation with the core was −0.43 after adjustment for the Spanish trend.')}</p> <p>${t('Ноль месяцев «в такт» у Верхнеуслонского района в 2024 году означает отсутствие связи с Казанью по критерию десяти ближайших соседей в сети трат. В 2022 году из Казани в район приходилось 9 983 поездки в сутки и 7 917 обратно. Этого недостаточно, чтобы исключить район из агломерации или определить роль самого Иннополиса.','In 2024 Verkhneuslonsky District never met the ten-neighbour spending-network criterion for a link to Kazan. In 2022 the district recorded 9,983 daily trips from Kazan and 7,917 towards it. These figures cannot exclude the district from the agglomeration or isolate Innopolis.')}</p> <p>${t('В Тулузе учёт Бланьяка и Коломье повышает долю охваченных выездов на работу с 48,7 до 63,7%. Для трёх районов отправления — Высокогорского, Пестречинского и Верхнеуслонского — Казань охватывает 42 844 из 51 943 межмуниципальных поездок, или 82,5%. С Зеленодольским и Лаишевским районами это 49 126, или 94,6%. Учитываются только направления опубликованной матрицы и все цели поездок.','Including Blagnac and Colomiers raises Toulouse’s share of outward commutes from 48.7% to 63.7%. Of 51,943 intermunicipal trips from Vysokogorsky, Pestrechinsky and Verkhneuslonsky, Kazan receives 42,844 (82.5%). Adding Zelenodolsky and Laishevsky yields 49,126 (94.6%). The Kazan matrix covers all travel purposes within the published subset.')}</p></details><h3>${t('Что изменят мосты на улицах Казани','How the bridges could affect Kazan traffic')}</h3> <p>${t('Изменение числа автопроездов в обе стороны за сутки по сравнению с сетью без новых мостов. Доли отвода транспорта условны. По конкретным улицам нужны замеры.','Change in daily vehicle trips in both directions relative to the existing network. Diversion shares are assumptions. Street-level counts are needed.')}</p> <label>${t('Отвод потока','Diversion')} &nbsp;<select id="scenario">${[t('Слабый','Low'),t('Умеренный','Moderate'),t('Сильный','High')].map((a,j)=>'<option value="'+j+'" '+(settings.pattern===j?'selected':'')+'>'+a+'</option>').join('')}</select></label> <table><thead><tr><th>${t('Сеть','Network')}</th><th>${t('Центр<br>сутки','Centre<br>day')}</th><th>${t('Центр<br>час пик','Centre<br>peak hour')}</th><th>${t('Горьковское ш.<br>сутки','Gorkovskoye Hwy<br>day')}</th></tr></thead><tbody id="flows"></tbody></table> <p class="sub">${t('Минус означает снижение потока. Поездка через два моста считается один раз. Эффекты по центру и шоссе могут включать одни и те же автомобили. Время в пробке здесь не рассчитывается.','Negative values mean fewer trips. A trip via both bridges counts once. The centre and highway figures can overlap. The calculation does not predict queueing time.')}</p> <details><summary>${t('Допущения и цена сэкономленного времени','Assumptions and the value of time')}</summary> <p>${t('Тихорецкая — 12 тыс. проездов, Юдино — 6 тыс. в сутки при бесплатном проезде. Сначала вычитаем 15% новых поездок, к остальным применяем доли отвода. Доля притока считается от всех разных поездок. На один час пик приходится 8% изменения.','Free crossings assume 12,000 daily passages at Tikhoretskaya and 6,000 at Yudino. The diversion share applies to the 85% of trips already made. New entries are calculated on all distinct trips. One peak hour accounts for 8% of the change.')}</p> <p id="hyp"></p> <p>${t('В исходном расчёте при нулевом тарифе и ставке 5% первый мост даёт 0,18 ₽ прямых общественных выгод на рубль затрат, второй дополнительно — 0,11 ₽. Проверим, сколько времени дополнительно должны выиграть остальные водители на действующих улицах.','With no toll and a 5% discount rate, the first bridge yields 0.18 roubles of direct social benefits per rouble of costs and the incremental second bridge 0.11. Test extra time saved by drivers who remain on existing streets.')}</p> <div class="ctrl">${slider('drivers',t('Других проездов за сутки','Other trips per day'),10000,500000,10000,'')}${slider('delay',t('Экономия на проезд','Saving per trip'),0,40,1,t(' мин',' min'))}</div> <p class="result" id="npv"></p> <p class="sub">${t('Пороговый тест для первого моста. До учёта других водителей чистый эффект равен −71,56 млрд ₽. Цена часа — 600 ₽. Постоянный выигрыш 365 дней в году с 2036 года на протяжении 50 лет. Цены 2024 года, приведение к 2026 году. Экономия времени других водителей задана независимо от отвода поездок и требует проверки.','First bridge threshold test. The initial net present value is −71.56 billion roubles. Each vehicle-hour is valued at 600 roubles over 365 days a year for 50 years from 2036. Costs use 2024 prices discounted to 2026. Time savings for other drivers are separate assumptions and need verification.')}</p> </details> <p><b>${t('Что проверить за два семестра.','Two-semester test.')}</b> ${t('Сопоставить выручку улиц рядом с кампусом и похожих улиц без него, число оплачиваемых стажировок, вечерние рейсы и поездки через центр Казани. Повторить замеры в Иннополисе. Через год после выпуска проверить, где работают выпускники.','Compare retail sales near campus with similar streets elsewhere. Track paid placements, evening services and trips through central Kazan. Repeat the measurements in Innopolis and check graduate employment a year after graduation.')}</p> <p class="sub"><a href="https://media.innopolis.university/news/admissions-campaign-2026-results/">${t('Университет','University')}</a> · <a href="https://www.statgorod.ru/region/respublika-tatarstan/laisevo">${t('Население','Population')}</a> · <a href="https://www.uni-due.de/en/administration/busservice.php">UDE</a> · <a href="https://www.uv.es/uvweb/uv-transparency/en/institutional/organisational-structure/campus/burjassot-paterna-campus-1285948360192.html">UV</a> · <a href="https://doi.org/10.15688/re.volsu.2024.2.6">${t('Матрица ИПП РТ','Trip matrix')}</a> · <a href="https://digitaleconomylab.ru/agglomeration-twin?lang=${lang}#tw-kazan-valencia">${t('Сопоставления','Comparisons')}</a> · <a href="https://github.com/rav11l/agglomeration-twin/blob/main/BKK_SCENARIOS.md">${t('Модель БКК','Bridge model')}</a></p> </article>`;
+root.querySelectorAll('details').forEach((d,i)=>d.open=!!opened[i]);
+setupGrowth();snapshot=makeTown(el('newtown'),lang==='en',prior);
+calc();
+}
+root.addEventListener('input',e=>{if(e.target.dataset.name){settings[e.target.dataset.name]=+e.target.value;calc()}});
+root.addEventListener('change',e=>{if(e.target.id==='scenario'){settings.pattern=+e.target.value;calc()}});
+function start(){
+twin=D.getElementById('dgl-tw');
+if(twin){
+const pilot=twin.querySelector('#tw-eco'),link=twin.querySelector('a[href="#tw-eco"]');
+if(pilot)pilot.after(host);
+if(link&&!twin.querySelector('a[href="#tw-campus"]')){
+const nav=D.createElement('a');nav.href='#tw-campus';nav.dataset.t='tw-campus';nav.innerHTML='<span data-ru>Кампус и город</span><span data-en>Urban campus</span>';link.after(D.createTextNode(' '),nav)}
+new MutationObserver(render).observe(twin,{attributes:true,attributeFilter:['data-lang']});
+}
+render();if(location.hash==='#tw-campus')requestAnimationFrame(()=>host.scrollIntoView({block:'start'}))
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
