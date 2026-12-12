@@ -8,9 +8,18 @@
   #tw-bkk-map :is(select,input,button){box-sizing:border-box;min-width:0;max-width:100%;min-height:42px;padding:5px 8px;font:inherit;color:inherit;background:#fff;border:1px solid #8290a1;border-radius:4px}
   #tw-bkk-map button{cursor:pointer}
   #tw-bkk-map :focus-visible{outline:2px solid var(--bm-ink);outline-offset:2px}
-  #tw-bkk-map .bm-map{height:clamp(290px,48vw,490px);width:100%;min-width:0;background:#e5edf2;isolation:isolate;border-radius:4px}
-  #tw-bkk-map .bm-map-message{padding:12px}
-  #tw-bkk-map .bm-map-message:empty{display:none}
+  #tw-bkk-map .bm-map{position:relative;overflow:hidden;height:clamp(290px,48vw,490px);width:100%;min-width:0;background:#e5edf2;isolation:isolate;border-radius:4px;touch-action:pan-y pinch-zoom}
+  #tw-bkk-map .bm-tiles,#tw-bkk-map .bm-overlay{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+  #tw-bkk-map .bm-tiles{pointer-events:none}
+  #tw-bkk-map .bm-tiles img{position:absolute;display:block;max-width:none}
+  #tw-bkk-map .bm-tiles img[hidden]{display:none}
+  #tw-bkk-map .bm-overlay{cursor:grab}
+  #tw-bkk-map .bm-map[data-dragging] .bm-overlay{cursor:grabbing}
+  #tw-bkk-map .bm-crossing{cursor:pointer}
+  #tw-bkk-map .bm-zoom{position:absolute;top:8px;left:8px;display:grid;gap:4px}
+  #tw-bkk-map .bm-zoom button{width:44px;height:44px;padding:0;font-size:22px;line-height:1}
+  #tw-bkk-map .bm-zoom button:disabled{opacity:.55;cursor:default}
+  #tw-bkk-map .bm-credit{position:absolute;right:0;bottom:0;padding:2px 6px;background:#fff;font-size:12px}
   #tw-bkk-map .bm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:4px 0;margin:6px 0;list-style:none}
   #tw-bkk-map .bm-legend li{display:flex;align-items:center;gap:7px}
   #tw-bkk-map .bm-legend i{width:25px;border-block-start:3px dashed var(--bm-path);flex:none}
@@ -31,8 +40,14 @@
   <h2 id="bkk-map-heading">Карта БКК и переправ через Волгу</h2>
   <p data-bm-intro></p>
   <div data-bm-selectors></div>
-  <div class="bm-map" data-bm-map aria-label="Карта БКК и переправ через Волгу">
-    <div class="bm-map-message" data-bm-map-message>Карта загружается</div>
+  <div class="bm-map" data-bm-map role="group" tabindex="0" aria-label="Карта БКК и переправ через Волгу">
+    <div class="bm-tiles" aria-hidden="true"></div>
+    <svg class="bm-overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="bm-zoom">
+      <button type="button" data-bm-zoom="1" aria-label="Приблизить">+</button>
+      <button type="button" data-bm-zoom="-1" aria-label="Отдалить">−</button>
+    </div>
+    <a class="bm-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
   </div>
   <div data-bm-caption></div>
   <dl class="bm-metrics" data-bm-metrics></dl>
@@ -71,7 +86,7 @@ __BKK_MAP_ENGINE__
       context: "Показать М‑7 и М‑12", reset: "Вернуться к переправам",
       source: "Схема Института развития города", schedule: "Расписание переправы",
       results: "Расчёт ВРП и стоимости", lifecycle: "Калькулятор за срок службы",
-      load: "Карта загружается", problem: "Карта временно недоступна. Таблица и расчёт потока доступны ниже.",
+      zoomIn: "Приблизить", zoomOut: "Отдалить",
       mapLink: "Открыть карту БКК с потоками и стоимостью"
     },
     en: {
@@ -95,7 +110,7 @@ __BKK_MAP_ENGINE__
       context: "Show M7 and M12", reset: "Return to the crossings",
       source: "City Development Institute concept", schedule: "Ferry timetable",
       results: "GRP and cost assessment", lifecycle: "Lifecycle calculator",
-      load: "Loading the map", problem: "The map is temporarily unavailable. The estimates and traffic inputs are available below.",
+      zoomIn: "Zoom in", zoomOut: "Zoom out",
       mapLink: "Open the Kazan Ring map with traffic and costs"
     }
   };
@@ -121,26 +136,16 @@ __BKK_MAP_ENGINE__
       group.querySelector("h2")?.after(p);
     }
     const mapElement = section.querySelector("[data-bm-map]");
-    const mapMessage = section.querySelector("[data-bm-map-message]");
+    const zoomIn = mapElement.querySelector('[data-bm-zoom="1"]');
+    const zoomOut = mapElement.querySelector('[data-bm-zoom="-1"]');
     const assumptions = structuredClone(data.appraisal.stages);
     let scenario = "two_bridges", year = 2050, route = "first";
-    let language, map, layers, wide = false, mapFailed = false;
-    const pins = [];
+    let language, map, wide = false;
     const display = (value, digits=0) => new Intl.NumberFormat(language === "en" ? "en-GB" : "ru-RU",
       {maximumFractionDigits:digits}).format(value);
 
     function setLayers() {
-      if (!map || !layers) return;
-      for (const [key, polyline] of Object.entries(layers)) {
-        const included = packages[scenario].includes(key);
-        polyline.setStyle({weight: key===route ? 6 : 4, opacity: included ? 0.95 : 0.36});
-        const w=words[language], stage=assumptions[key];
-        const daily=bkkLifecycle.evaluate(stage,data.appraisal).series.find(row=>row.year===year)?.daily ?? 0;
-        const traffic=included ? " · "+display(daily)+" "+(key==="ferry"?w.riders:w.cars) : "";
-        polyline.setTooltipContent(data.map.routes[key][language]+traffic);
-        if (key===route) polyline.bringToFront();
-      }
-      for (const {marker,item} of pins) marker.setTooltipContent(item[language]);
+      map?.styleRoutes();
     }
 
     function renderMetrics() {
@@ -190,7 +195,8 @@ __BKK_MAP_ENGINE__
       section.querySelector("h2").textContent=w.heading;
       section.querySelector("[data-bm-intro]").textContent=w.intro;
       mapElement.setAttribute("aria-label",w.heading);
-      if (!map) mapMessage.textContent=mapFailed?w.problem:w.load;
+      zoomIn.setAttribute("aria-label",w.zoomIn);
+      zoomOut.setAttribute("aria-label",w.zoomOut);
       const opts=Object.keys(packages).map((key,i)=>`<option value="${key}" ${key===scenario?"selected":""}>${w.names[i]}</option>`);
       const years=[2030,2036,2042,2050].map(n=>`<option value="${n}" ${n===year?"selected":""}>${n}</option>`);
       section.querySelector("[data-bm-selectors]").innerHTML=`<div class="bm-controls">
@@ -208,52 +214,207 @@ __BKK_MAP_ENGINE__
     }
 
     function createMap() {
-      const L=window.L;
-      if (map || !L?.map || !section.isConnected) return;
-      mapMessage.textContent="";
-      map=L.map(mapElement,{scrollWheelZoom:false,dragging:!L.Browser.touch,zoomSnap:0.5});
-      map.fitBounds(data.map.bounds,{padding:[10,10]});
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom:19,attribution:`&copy; <a href="${data.map.sources.openstreetmap}">OpenStreetMap</a>`
-      }).addTo(map);
-      for(const item of data.map.landmarks) {
-        const marker=L.circleMarker(item.point,{radius:4,color:"#405e71",weight:1,fillColor:"#fff",fillOpacity:1})
-          .bindTooltip(item[language]).addTo(map);
-        pins.push({marker,item});
-      }
-      for(const [key,line] of Object.entries(data.map.approaches)) {
-        L.polyline(line,{color:data.map.routes[key].color,weight:2,dashArray:"2 6",opacity:0.65,interactive:false}).addTo(map);
-      }
-      layers={};
-      for(const [key, line] of Object.entries(data.map.routes)) {
-        layers[key]=L.polyline(line.coordinates,{color:line.color,dashArray:key==="ferry"?"2 7":"9 6"})
-          .bindTooltip(line[language]).addTo(map).on("click",()=>{
-            if (!packages[scenario].includes(key)) {
-              scenario=key==="ferry"?"ferry":key==="first"?"one_bridge":"two_bridges";
-              section.querySelector("[data-bm-scenario]").value=scenario;
-            }
-            route=key;
-            renderMetrics(); renderFlow(); setLayers();
-          });
-      }
-      setLayers();
-      if (wide) map.fitBounds([...data.map.bounds,...data.map.landmarks.map(x=>x.point)],{padding:[10,10]});
-    }
+      if (map || !section.isConnected) return;
+      const tileSize = 256, minZoom = 8, maxZoom = 17;
+      const tileLayer = mapElement.querySelector(".bm-tiles");
+      const overlay = mapElement.querySelector(".bm-overlay");
+      mapElement.querySelector(".bm-credit").href = data.map.sources.openstreetmap;
+      const tiles = new Map();
+      let center, zoom, frame, pointer, adjusted = false;
 
-    function loadLeaflet() {
-      if (window.L?.map) {
-        createMap();
-        return;
+      // Normalized Web Mercator coordinates shared by the raster and SVG layers.
+      function project([latitude, longitude]) {
+        const radians = latitude * Math.PI / 180;
+        return [(longitude + 180) / 360, (1 - Math.asinh(Math.tan(radians)) / Math.PI) / 2];
       }
-      const root="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/";
-      const css=document.createElement("link");
-      css.rel="stylesheet"; css.href=root+"leaflet.css";
-      document.head.append(css);
-      const script=document.createElement("script");
-      script.src=root+"leaflet.js";
-      script.addEventListener("load",createMap);
-      script.addEventListener("error",()=>{mapFailed=true;mapMessage.textContent=words[language].problem;});
-      document.head.append(script);
+
+      function svg(tag, attributes = {}, parent = overlay) {
+        const node = document.createElementNS(overlay.namespaceURI, tag);
+        for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+        parent.append(node);
+        return node;
+      }
+
+      const lineStyle = {fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round"};
+      const approaches = Object.entries(data.map.approaches).map(([key, points]) => ({
+        points: points.map(project),
+        shape: svg("polyline", {...lineStyle, stroke:data.map.routes[key].color,
+          "stroke-width":2, "stroke-dasharray":"2 6", opacity:.65, "pointer-events":"none"})
+      }));
+      const crossings = Object.entries(data.map.routes).map(([key, item]) => {
+        const group = svg("g", {class:"bm-crossing"});
+        const title = svg("title", {}, group);
+        const visible = svg("polyline", {...lineStyle, stroke:item.color,
+          "stroke-dasharray":key === "ferry" ? "2 7" : "9 6", "pointer-events":"none"}, group);
+        const hit = svg("polyline", {...lineStyle, stroke:"transparent", "stroke-width":20}, group);
+        group.addEventListener("click", () => {
+          if (!packages[scenario].includes(key)) {
+            scenario = Object.keys(packages).find(option => packages[option].includes(key));
+            section.querySelector("[data-bm-scenario]").value = scenario;
+          }
+          route = key;
+          renderMetrics(); renderFlow(); setLayers();
+        });
+        return {key, item, group, title, visible, hit, points:item.coordinates.map(project)};
+      });
+      const pins = data.map.landmarks.map(item => {
+        const marker = svg("circle", {r:4, fill:"#fff", stroke:"#405e71", "stroke-width":1});
+        return {marker, item, title:svg("title", {}, marker), point:project(item.point)};
+      });
+
+      function styleRoutes() {
+        const w = words[language];
+        for (const {key, item, group, title, visible} of crossings) {
+          const included = packages[scenario].includes(key);
+          visible.setAttribute("stroke-width", key === route ? 6 : 4);
+          visible.setAttribute("opacity", included ? .95 : .38);
+          let label = item[language];
+          if (included) {
+            const daily = bkkLifecycle.evaluate(assumptions[key], data.appraisal).series
+              .find(row => row.year === year)?.daily ?? 0;
+            label += " · " + display(daily) + " " + (key === "ferry" ? w.riders : w.cars);
+          }
+          title.textContent = label;
+          if (key === route && group !== overlay.lastElementChild) overlay.append(group);
+        }
+        for (const {item, title} of pins) title.textContent = item[language];
+      }
+
+      function drawTiles(left, top, width, height) {
+        const level = Math.round(zoom);
+        const count = 2 ** level;
+        const size = tileSize * 2 ** (zoom - level);
+        const visible = new Set();
+        for (let y = Math.max(0, Math.floor(top / size)); y < Math.min(count, Math.ceil((top + height) / size)); y++) {
+          for (let x = Math.max(0, Math.floor(left / size)); x < Math.min(count, Math.ceil((left + width) / size)); x++) {
+            const key = level + "/" + x + "/" + y;
+            visible.add(key);
+            let image = tiles.get(key);
+            if (!image) {
+              image = document.createElement("img");
+              image.alt = "";
+              image.decoding = "async";
+              image.addEventListener("error", () => { image.hidden = true; });
+              image.src = "https://tile.openstreetmap.org/" + key + ".png";
+              tiles.set(key, image);
+              tileLayer.append(image);
+            }
+            Object.assign(image.style, {
+              left:(x * size - left) + "px", top:(y * size - top) + "px",
+              width:(size + .5) + "px", height:(size + .5) + "px"
+            });
+          }
+        }
+        for (const [key, image] of tiles) {
+          if (visible.has(key)) continue;
+          image.remove();
+          tiles.delete(key);
+        }
+      }
+
+      function draw() {
+        frame = undefined;
+        const width = mapElement.clientWidth, height = mapElement.clientHeight;
+        if (!center || !width || !height) return;
+        const scale = tileSize * 2 ** zoom;
+        const left = center[0] * scale - width / 2, top = center[1] * scale - height / 2;
+        const position = ([x, y]) => [x * scale - left, y * scale - top];
+        const linePoints = points => points.map(point => position(point).join(",")).join(" ");
+        overlay.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        drawTiles(left, top, width, height);
+        for (const {shape, points} of approaches) shape.setAttribute("points", linePoints(points));
+        for (const {visible, hit, points} of crossings) {
+          const projected = linePoints(points);
+          visible.setAttribute("points", projected);
+          hit.setAttribute("points", projected);
+        }
+        for (const {marker, point} of pins) {
+          const [x, y] = position(point);
+          marker.setAttribute("cx", x);
+          marker.setAttribute("cy", y);
+        }
+      }
+
+      function scheduleDraw() {
+        if (frame === undefined) frame = requestAnimationFrame(draw);
+      }
+
+      function setZoom(next, manual = true) {
+        adjusted = manual;
+        zoom = Math.min(maxZoom, Math.max(minZoom, next));
+        zoomIn.disabled = zoom === maxZoom;
+        zoomOut.disabled = zoom === minZoom;
+        scheduleDraw();
+      }
+
+      function fitBounds() {
+        if (!mapElement.clientWidth || !mapElement.clientHeight) return;
+        const points = data.map.bounds.map(project);
+        if (wide) points.push(...pins.map(pin => pin.point));
+        const axes = [0,1].map(axis => points.map(point => point[axis]));
+        const limits = axes.map(axis => [Math.min(...axis), Math.max(...axis)]);
+        center = limits.map(([min, max]) => (min + max) / 2);
+        const [dx, dy] = limits.map(([min, max]) => max - min);
+        const width = Math.max(1, mapElement.clientWidth - 40);
+        const height = Math.max(1, mapElement.clientHeight - 40);
+        setZoom(Math.log2(Math.min(width / dx, height / dy) / tileSize), false);
+      }
+
+      function pan(dx, dy) {
+        adjusted = true;
+        const scale = tileSize * 2 ** zoom;
+        center = [center[0] + dx / scale, center[1] + dy / scale]
+          .map(value => Math.min(1, Math.max(0, value)));
+        scheduleDraw();
+      }
+
+      overlay.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0 || !center) return;
+        pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, moved:false};
+      });
+      overlay.addEventListener("pointermove", event => {
+        if (event.pointerId !== pointer?.id) return;
+        const dx = pointer.x - event.clientX, dy = pointer.y - event.clientY;
+        if (!pointer.moved && Math.hypot(dx, dy) < 5) return;
+        if (!pointer.moved) {
+          overlay.setPointerCapture(event.pointerId);
+          mapElement.dataset.dragging = "";
+          pointer.moved = true;
+        }
+        pan(dx, dy);
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+      });
+      function endPan(event) {
+        if (event.pointerId !== pointer?.id) return;
+        pointer = undefined;
+        delete mapElement.dataset.dragging;
+      }
+      overlay.addEventListener("pointerup", endPan);
+      overlay.addEventListener("pointercancel", endPan);
+      overlay.addEventListener("lostpointercapture", endPan);
+      overlay.addEventListener("pointerleave", event => {
+        if (!pointer?.moved) endPan(event);
+      });
+
+      zoomIn.addEventListener("click", () => setZoom(zoom + 1));
+      zoomOut.addEventListener("click", () => setZoom(zoom - 1));
+      mapElement.addEventListener("keydown", event => {
+        if (event.target !== mapElement || !center || event.ctrlKey || event.metaKey || event.altKey) return;
+        const step = {ArrowLeft:[-75,0], ArrowRight:[75,0], ArrowUp:[0,-75], ArrowDown:[0,75]}[event.key];
+        if (step) pan(...step);
+        else if (event.key === "+" || event.key === "-") setZoom(zoom + (event.key === "+" ? 1 : -1));
+        else return;
+        event.preventDefault();
+      });
+
+      map = {fitBounds, styleRoutes};
+      fitBounds();
+      styleRoutes();
+      new ResizeObserver(() => {
+        if (adjusted) scheduleDraw();
+        else fitBounds();
+      }).observe(mapElement);
     }
 
     section.addEventListener("change",event=>{
@@ -284,18 +445,17 @@ __BKK_MAP_ENGINE__
       if(!button) return;
       wide=!wide;
       button.textContent=wide?words[language].reset:words[language].context;
-      const bounds=wide?[...data.map.bounds,...data.map.landmarks.map(x=>x.point)]:data.map.bounds;
-      map?.fitBounds(bounds,{padding:[10,10]});
+      map?.fitBounds();
     });
     translate();
     if (host) new MutationObserver(translate).observe(host,{attributes:true,attributeFilter:["data-lang"]});
     if (location.hash==="#tw-bkk-map") section.scrollIntoView({block:"start"});
     if ("IntersectionObserver" in window) {
       const observer=new IntersectionObserver(entries=>{
-        if (entries.some(e=>e.isIntersecting)) { observer.disconnect(); loadLeaflet(); }
+        if (entries.some(e=>e.isIntersecting)) { observer.disconnect(); createMap(); }
       },{rootMargin:"500px"});
       observer.observe(mapElement);
-    } else loadLeaflet();
+    } else createMap();
   }
   if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount,{once:true});
   else mount();
