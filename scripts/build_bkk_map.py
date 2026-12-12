@@ -12,6 +12,7 @@ from build_connectivity_forecast import DATA, ROOT, read_json
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, required=True)
+    parser.add_argument("--javascript", type=Path)
     args = parser.parse_args()
     scenario = build()
     geography = read_json(DATA / "bkk_map.json")
@@ -30,6 +31,13 @@ def main():
             raise ValueError(f"Missing or repeated {marker}")
         content = content.replace(marker, value)
     args.html.write_text(content, encoding="utf-8")
+    if args.javascript:
+        markup, separator, script = content.partition("<script>")
+        if not separator or not script.rstrip().endswith("</script>"):
+            raise ValueError("Expected a standalone map with one script")
+        insert = "document.currentScript.insertAdjacentHTML('beforebegin', " + json.dumps(
+            markup, ensure_ascii=False, allow_nan=False) + ");\n"
+        args.javascript.write_text(insert + script.rstrip()[:-len("</script>")] + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

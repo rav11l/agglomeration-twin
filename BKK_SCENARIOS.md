@@ -64,7 +64,7 @@
 ```sh
 python scripts/build_bkk_scenarios.py --json outputs/bkk-scenarios.json --html site/bkk-scenarios.t123.html
 python scripts/build_bkk_cba.py --html site/bkk-cba.t123.html
-python scripts/build_bkk_map.py --html site/bkk-map.t123.html
+python scripts/build_bkk_map.py --html site/bkk-map.t123.html --javascript site/bkk-map.js
 ```
 
 [Допущения](data/bkk_scenarios.json) · [Годовые результаты](outputs/bkk-scenarios.json) · [Двуязычный раздел для Tilda](site/bkk-scenarios.t123.html).

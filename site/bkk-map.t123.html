@@ -217,7 +217,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
     section.dataset.mounted = "true";
     const host = document.getElementById("dgl-tw");
     const assessment = document.getElementById("tw-bkk-scenarios");
-    assessment?.after(section);
+    function place() {
+      if (assessment && assessment.nextElementSibling !== section) assessment.after(section);
+      if (location.hash === "#tw-bkk-map") section.scrollIntoView({block:"start"});
+    }
+    place();
+    if (document.readyState !== "complete") window.addEventListener("load",place,{once:true});
     for (const group of assessment?.querySelectorAll("[data-bkk-language]") ?? []) {
       const link = document.createElement("a");
       link.href = "#tw-bkk-map";
