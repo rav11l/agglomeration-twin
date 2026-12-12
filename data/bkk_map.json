@@ -1,0 +1,42 @@
+{
+  "bounds": [[55.695, 48.830], [55.848, 49.172]],
+  "routes": {
+    "ferry": {
+      "ru": "Переправа Аракчино — Верхний Услон",
+      "en": "Arakchino–Verkhny Uslon ferry",
+      "color": "#92601f",
+      "coordinates": [[55.799276, 48.977816], [55.773322, 48.990703]]
+    },
+    "first": {
+      "ru": "Мост с Тихорецкой",
+      "en": "Tikhoretskaya bridge",
+      "color": "#a3382f",
+      "coordinates": [[55.742, 49.000], [55.731, 49.039], [55.725, 49.090]]
+    },
+    "second": {
+      "ru": "Второй мост у Юдино и Аракчино",
+      "en": "Second bridge near Yudino and Arakchino",
+      "color": "#176b75",
+      "coordinates": [[55.785, 48.939], [55.792, 48.956], [55.801, 48.971]]
+    }
+  },
+  "approaches": {
+    "first": [[55.725, 49.090], [55.728, 49.101], [55.731, 49.110]],
+    "second": [[55.785, 48.939], [55.766, 48.954], [55.751, 48.982], [55.742, 49.000]]
+  },
+  "landmarks": [
+    {"ru": "Займищенский мост · М‑7", "en": "Zaymishche bridge · M7", "point": [55.78589, 48.84056]},
+    {"ru": "Юдино", "en": "Yudino", "point": [55.81944, 48.89111]},
+    {"ru": "Храм всех религий · Старое Аракчино", "en": "Temple of All Religions · Staroye Arakchino", "point": [55.800556, 48.975]},
+    {"ru": "Верхний Услон · причал", "en": "Verkhny Uslon · landing", "point": [55.773322, 48.990703]},
+    {"ru": "Тихорецкая улица", "en": "Tikhoretskaya Street", "point": [55.730841, 49.10989]},
+    {"ru": "Действующий БКК · Третья транспортная дамба", "en": "Existing Kazan Ring · Third Transport Dam", "point": [55.821667, 49.168889]},
+    {"ru": "Мост М‑12 · южный обход", "en": "M12 bridge · southern bypass", "point": [55.5749, 49.0052]}
+  ],
+  "sources": {
+    "plan": "https://urban-media.ru/blog/gorod/konets-epokhi-kazan-otkazalas-ot-idei-bolshogo-koltsa-vnutri-goroda/",
+    "ferry": "https://xn----utbjjici.xn--p1ai/regulyarnye-reysy/",
+    "city": "https://base.garant.ru/400367565/53f89421bbdaf741eb2d1ecc4ddb4c33/",
+    "openstreetmap": "https://www.openstreetmap.org/copyright"
+  }
+}

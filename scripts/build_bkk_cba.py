@@ -8,10 +8,7 @@ from build_bkk_scenarios import construction_costs
 from build_connectivity_forecast import DATA, ROOT, read_json
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html", type=Path, required=True)
-    args = parser.parse_args()
+def appraisal_inputs():
     project = read_json(DATA / "bkk_scenarios.json")
     assumptions = read_json(DATA / "bkk_cba.json")
     costs = construction_costs(project)
@@ -29,6 +26,14 @@ def main():
     for name in ("ferry", "first", "second"):
         if assumptions["stages"][name]["capital"] <= 0:
             raise ValueError(f"Capital costs are missing for {name}")
+    return assumptions
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--html", type=Path, required=True)
+    args = parser.parse_args()
+    assumptions = appraisal_inputs()
     template = (ROOT / "site/bkk-cba.template.html").read_text(encoding="utf-8")
     engine = (ROOT / "site/bkk-cba.js").read_text(encoding="utf-8")
     prepared = json.dumps(assumptions, ensure_ascii=False, separators=(",", ":"), allow_nan=False)

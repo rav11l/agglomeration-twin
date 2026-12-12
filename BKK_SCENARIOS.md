@@ -64,10 +64,17 @@
 ```sh
 python scripts/build_bkk_scenarios.py --json outputs/bkk-scenarios.json --html site/bkk-scenarios.t123.html
 python scripts/build_bkk_cba.py --html site/bkk-cba.t123.html
+python scripts/build_bkk_map.py --html site/bkk-map.t123.html
 ```
 
 [Допущения](data/bkk_scenarios.json) · [Годовые результаты](outputs/bkk-scenarios.json) · [Двуязычный раздел для Tilda](site/bkk-scenarios.t123.html).
 
 [Параметры оценки за срок службы](data/bkk_cba.json) · [Код модели](site/bkk-cba.js) · [Калькулятор для Tilda](site/bkk-cba.t123.html).
+
+## Карта БКК и переправ
+
+[Интерактивная карта](https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-bkk-map) совмещает географическую подложку OpenStreetMap и условные коридоры по [схеме Института развития города](https://urban-media.ru/blog/gorod/konets-epokhi-kazan-otkazalas-ot-idei-bolshogo-koltsa-vnutri-goroda/). Пунктир задаёт общее положение вариантов, без инженерной точности. Длины 6,54 / 6,56 / 6,95 км и 2,6 км взяты из репортажа форума. У линии «Тихорецкая» подход вынесен отдельно. Мосты М‑7 и М‑12 нанесены как существующие ориентиры внешнего контура.
+
+В карте можно сопоставить капзатраты, годовую и накопленную прибавку к ВРП Татарстана в 2030, 2036, 2042 и 2050 годах. Эти данные берутся из опубликованного отраслевого сценария. В расчёте потока используются те же функции реакции на доплату, нарастания и роста, что в модели выгод и затрат. Пользователь меняет суточный спрос при нулевой доплате и доплату за поездку. Показатель по переправе — пассажирские поездки, по мостам — проезды автомобилей. Каждый мост имеет свой поток, суммирование не выполняется. Картографические координаты и допущения хранятся в [данных карты](data/bkk_map.json).
 
 The English view of the section includes all three options and the same annual and cumulative results. Traffic, capital costs, project timing and tourism response are modeled assumptions. The source report supplies the possible alignments and hourly traffic figures.
