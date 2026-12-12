@@ -29,6 +29,16 @@
   #tw-bkk-map .bm-metrics strong{display:block;font-size:clamp(19px,3vw,25px);color:var(--bm-ink)}
   #tw-bkk-map .bm-flow{border-block-start:1px solid var(--bm-line);margin-top:12px;padding-top:8px}
   #tw-bkk-map .bm-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+  #tw-bkk-planning{border-block-start:1px solid var(--bm-line);margin-top:24px;padding-top:18px;scroll-margin-top:90px}
+  #tw-bkk-planning [hidden]{display:none!important}
+  #tw-bkk-planning h3{margin:0 0 6px;color:var(--bm-ink);font:600 clamp(23px,3vw,30px)/1.25 "Source Serif 4",Georgia,serif}
+  #tw-bkk-planning h4{margin:20px 0 6px;color:var(--bm-ink);font-size:1.05em}
+  #tw-bkk-planning .bm-plan-list{margin:0}
+  #tw-bkk-planning .bm-plan-list>div{padding:8px 0;border-block-start:1px solid var(--bm-line)}
+  #tw-bkk-planning .bm-plan-list dt{font-weight:600}
+  #tw-bkk-planning .bm-plan-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+  #tw-bkk-planning .bm-plan-table :is(th,td){padding:6px 8px;border-block-end:1px solid var(--bm-line);text-align:left;vertical-align:top}
+  #tw-bkk-planning .bm-plan-table thead{background:#eef3f8;color:var(--bm-ink)}
   @media(max-width:700px){
     #tw-bkk-map{padding:14px 12px;margin-block:12px}
     #tw-bkk-map .bm-controls,#tw-bkk-map .bm-metrics{grid-template-columns:minmax(0,1fr)}
@@ -39,6 +49,7 @@
 <section id="tw-bkk-map" aria-labelledby="bkk-map-heading">
   <h2 id="bkk-map-heading">Карта БКК и переправ через Волгу</h2>
   <p data-bm-intro></p>
+  <p><a href="#tw-bkk-planning" data-bm-plan-link>Мастер-планы и альтернативы БКК</a></p>
   <div data-bm-selectors></div>
   <div class="bm-map" data-bm-map role="group" tabindex="0" aria-label="Карта БКК и переправ через Волгу">
     <div class="bm-tiles" aria-hidden="true"></div>
@@ -53,6 +64,68 @@
   <dl class="bm-metrics" data-bm-metrics></dl>
   <div class="bm-flow" data-bm-flow></div>
   <div data-bm-sources></div>
+
+  <section id="tw-bkk-planning" aria-labelledby="bkk-planning-heading">
+    <h3 id="bkk-planning-heading">Мастер-планы и альтернативы БКК</h3>
+    <div data-bm-plan-lang="ru" lang="ru">
+      <p>Сверка открытых источников на <time datetime="2026-12-12">12 декабря 2026 года</time>. Рассмотрены три агломерационных мастер-плана и документы по территории БКК.</p>
+      <dl class="bm-plan-list">
+        <div><dt>Казанская агломерация</dt><dd>Комплексная схема утверждена 12.04.2025 постановлением № 224, план мероприятий — 02.03.2026 распоряжением № 340‑р. План предусматривает разработку скоростных автобусных маршрутов на вылетных магистралях, увязку городских и пригородных перевозок, пересадочные узлы и оптимизацию грузового движения. <a href="https://base.garant.ru/411863264/">Постановление № 224</a> · <a href="https://base.garant.ru/413783082/">План мероприятий № 340‑р</a>.</dd></div>
+        <div><dt>Камская агломерация</dt><dd>Минстрой называл конец 2026 года ориентиром утверждения. В доступном описании проекта три ядра — Набережные Челны, Нижнекамск и Елабуга. Опубликованный акт об утверждении на дату сверки не найден. <a href="https://rt.rbc.ru/tatarstan/freenews/6af2d73baa95ce292fb3dca2">Статус согласования</a> · <a href="https://svo.business-gazeta.ru/print/686009">Материалы проекта</a>.</dd></div>
+        <div><dt>Альметьевская агломерация</dt><dd>Проект на согласовании, ориентир утверждения — 2027 год. В материалах ИПП шесть районов. Среди предложений — новые межмуниципальные маршруты и ввод в работу существующих остановок. <a href="https://rt.rbc.ru/tatarstan/freenews/6af2d73baa95ce292fb3dca2">Статус согласования</a> · <a href="https://www.tatar-inform.ru/news/vzletka-kurorty-i-10-mln-kvadratov-master-plan-yugo-vostoka-tatarstana-6035989">Материалы ИПП</a>.</dd></div>
+      </dl>
+      <p>В мастер-плане Иннополиса описаны мостовые коридоры Казань — Иннополис и СММЛЦ — Зеленодольск. Первый показан с выходом на Тихорецкую. Перед расчётом нужен единый перечень участков и примыканий по обеим концепциям. У Казани действует генплан до 2040 года с изменениями от августа 2026-го. В Васильево утверждены ПЗЗ. По Лаишеву представлена градостроительная концепция. <a href="https://www.business-gazeta.ru/article/649145">Иннополис</a> · <a href="https://base.garant.ru/414781249/">Казань</a> · <a href="https://base.garant.ru/414382331/">Васильево</a> · <a href="https://www.tatar-inform.ru/news/disneilend-i-10-km-nabereznoi-prezentovan-plan-razvitiya-laisevskogo-raiona-6047724">Лаишево</a>.</p>
+
+      <h4>Проверка спроса на первый мост</h4>
+      <p>На форуме «Казаныш» директор ИПП РТ озвучил предварительную оценку потока около <strong>4,5–5 тыс. автомобилей в сутки</strong>. Сообщение о форуме не уточняет тариф или год прогноза. <a href="https://urban-media.ru/blog/gorod/most-cherez-volgu-za-platu-kak-v-kazani-khotyat-zamknut-bolshoe-koltso/">Репортаж «Урбан Медиа» от 12.12.2026</a>.</p>
+      <p>Для проверки чувствительности подставляем этот диапазон как исходный спрос при нулевой доплате. <span data-bm-bridge-baseline></span> Общественный NPV — приведённые выгоды за вычетом затрат за срок службы моста. Суммы в млрд ₽, в ценах 2024 года, приведены к 2026 году.</p>
+      <table class="bm-plan-table" aria-label="Чувствительность общественного NPV первого моста">
+        <thead><tr><th scope="col">Исходный спрос, авто/сутки</th><th scope="col">Общественный NPV, млрд ₽</th></tr></thead>
+        <tbody data-bm-bridge-sensitivity></tbody>
+      </table>
+      <p><a href="#tw-bkk-cba">Открыть калькулятор за срок службы</a></p>
+
+      <h4>Какие альтернативы проверить</h4>
+      <dl class="bm-plan-list">
+        <div><dt>Поездка на смену</dt><dd>Согласовать рейсы Аракчино — Верхний Услон с автобусами и временем начала и окончания смен. Замерить время от двери до работы, загрузку и стоимость поездки. <a href="https://xn----utbjjici.xn--p1ai/regulyarnye-reysy/">Речные рейсы</a> · <a href="https://www.innopolis.com/ru/city/bus-schedule">Автобусы Иннополиса</a>.</dd></div>
+        <div><dt>Разгрузка улиц Казани</dt><dd>Сравнить грузовые маршруты по М‑7 и М‑12, Юго-Западную хорду, выделенные полосы и пересадки на электрички. Городское транспортное исследование ВШЭ запланировано к августу 2027 года. <a href="https://www.tatar-inform.ru/news/v-kazani-obnovyat-model-transportnogo-razvitiya-gorozane-zovut-slat-predlozeniya-6046735">Транспортная модель Казани</a>.</dd></div>
+        <div><dt>Доступ к работе на правом берегу</dt><dd>Сопоставить экспресс Казань — Иннополис, подвоз из Верхнего Услона и размещение рабочих мест на правом берегу. Сравнить долю жителей, которые успевают к началу смены и могут вернуться вечером.</dd></div>
+      </dl>
+      <p><strong>Ближайший шаг — пилот расписаний.</strong> Первый мост остаётся вариантом для ТЭО после уточнения потоков. Второй сравнивается с сетью, в которой уже работает первый.</p>
+
+      <h4>Стратегия Татарстана до 2050 года</h4>
+      <p>О начале подготовки сообщили в декабре 2022 года. В июне 2025 года министр экономики РТ подтвердил подготовку и переговоры с экспертами. К дате сверки опубликованный проект, акт об утверждении и подтверждённую дату принятия найти не удалось. Действующая республиканская стратегия до 2030 года утверждена законом № 40‑ЗРТ. <a href="https://www.kommersant.ru/doc/5705220">Сообщение о начале работы</a> · <a href="https://www.business-gazeta.ru/article/675550">Комментарий Минэкономики РТ на ПМЭФ</a> · <a href="https://base.garant.ru/22527980/">Стратегия до 2030 года</a>.</p>
+    </div>
+    <div data-bm-plan-lang="en" lang="en" hidden>
+      <p>Public sources checked on <time datetime="2026-12-12">12 December 2026</time>. The review covers the three agglomeration master plans and documents for the Kazan Ring area.</p>
+      <dl class="bm-plan-list">
+        <div><dt>Kazan agglomeration</dt><dd>The comprehensive scheme was approved by Resolution No. 224 on 12 April 2025 and its action plan by Order No. 340-r on 2 March 2026. The plan covers express buses on arterial roads, integration of city and suburban services, interchanges and freight routing. <a href="https://base.garant.ru/411863264/">Resolution No. 224</a> · <a href="https://base.garant.ru/413783082/">Action plan No. 340-r</a>.</dd></div>
+        <div><dt>Kama agglomeration</dt><dd>The Ministry of Construction named the end of 2026 as the target for approval. Published descriptions of the draft identify Naberezhnye Chelny, Nizhnekamsk and Yelabuga as its three centres. The sources checked did not show a published approval act. <a href="https://rt.rbc.ru/tatarstan/freenews/6af2d73baa95ce292fb3dca2">Approval status</a> · <a href="https://svo.business-gazeta.ru/print/686009">Draft details</a>.</dd></div>
+        <div><dt>Almetyevsk agglomeration</dt><dd>The draft is under review, with approval expected in 2027. The institute's material covers six districts and proposes new intermunicipal bus services and restoring inactive stops to service. <a href="https://rt.rbc.ru/tatarstan/freenews/6af2d73baa95ce292fb3dca2">Approval status</a> · <a href="https://www.tatar-inform.ru/news/vzletka-kurorty-i-10-mln-kvadratov-master-plan-yugo-vostoka-tatarstana-6035989">Institute's proposals</a>.</dd></div>
+      </dl>
+      <p>The Innopolis master plan describes the Kazan–Innopolis and Sviyazhsk logistics centre–Zelenodolsk crossings. The first is shown connecting to Tikhoretskaya Street. Reconcile road sections and junctions across both concepts before modelling them. Kazan has a general plan to 2040, amended in August 2026. Vasilievo has approved land-use rules. A planning concept for Laishevo has been presented. <a href="https://www.business-gazeta.ru/article/649145">Innopolis</a> · <a href="https://base.garant.ru/414781249/">Kazan</a> · <a href="https://base.garant.ru/414382331/">Vasilievo</a> · <a href="https://www.tatar-inform.ru/news/disneilend-i-10-km-nabereznoi-prezentovan-plan-razvitiya-laisevskogo-raiona-6047724">Laishevo</a>.</p>
+
+      <h4>Traffic sensitivity for the first bridge</h4>
+      <p>At the Kazanysh forum, the director of Tatarstan's Spatial Planning Institute reported a preliminary estimate of about <strong>4,500–5,000 vehicles a day</strong>. The report leaves the tariff and forecast year unspecified. <a href="https://urban-media.ru/blog/gorod/most-cherez-volgu-za-platu-kak-v-kazani-khotyat-zamknut-bolshoe-koltso/">Urban Media, 12 December 2026</a>.</p>
+      <p>The sensitivity check treats that range as demand before any extra charge. <span data-bm-bridge-baseline></span> Social NPV is the present value of benefits less lifecycle costs, in billions of 2024 roubles discounted to 2026.</p>
+      <table class="bm-plan-table" aria-label="First bridge social NPV sensitivity">
+        <thead><tr><th scope="col">Initial demand, vehicles per day</th><th scope="col">Social NPV, RUB bn</th></tr></thead>
+        <tbody data-bm-bridge-sensitivity></tbody>
+      </table>
+      <p><a href="#tw-bkk-cba">Open the lifecycle calculator</a></p>
+
+      <h4>Alternatives to test</h4>
+      <dl class="bm-plan-list">
+        <div><dt>Getting to a shift</dt><dd>Coordinate the Arakchino–Verkhny Uslon ferry and buses with shift times, including the return journey. Measure door-to-work travel time, ridership and cost per trip. <a href="https://xn----utbjjici.xn--p1ai/regulyarnye-reysy/">Ferry services</a> · <a href="https://www.innopolis.com/ru/city/bus-schedule">Innopolis buses</a>.</dd></div>
+        <div><dt>Reducing congestion on Kazan streets</dt><dd>Compare freight routes via M7 and M12, the southwestern relief road, dedicated bus lanes and transfers to rail. HSE's study of the city's transport system is due by August 2027. <a href="https://www.tatar-inform.ru/news/v-kazani-obnovyat-model-transportnogo-razvitiya-gorozane-zovut-slat-predlozeniya-6046735">Kazan transport model</a>.</dd></div>
+        <div><dt>Access to right-bank jobs</dt><dd>Compare a Kazan–Innopolis express service, feeder services from Verkhny Uslon and locating jobs on the right bank. Measure how many residents can arrive before their shift and travel home in the evening.</dd></div>
+      </dl>
+      <p><strong>Start with a timetable pilot.</strong> Keep the first bridge as an option for a feasibility study once traffic is better understood. Assess the second bridge against a network in which the first is already operating.</p>
+
+      <h4>Tatarstan's strategy to 2050</h4>
+      <p>Work was first announced in December 2022. In June 2025, Tatarstan's economy minister confirmed preparations and talks with experts. The sources checked contained no published draft, approval act or confirmed adoption date. The current regional strategy to 2030 was approved by Law No. 40-ZRT. <a href="https://www.kommersant.ru/doc/5705220">Announcement</a> · <a href="https://www.business-gazeta.ru/article/675550">Economy minister's statement at SPIEF</a> · <a href="https://base.garant.ru/22527980/">Strategy to 2030</a>.</p>
+    </div>
+  </section>
 </section>
 <script>
 (() => {
@@ -198,7 +271,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
       source: "Схема Института развития города", schedule: "Расписание переправы",
       results: "Расчёт ВРП и стоимости", lifecycle: "Калькулятор за срок службы",
       zoomIn: "Приблизить", zoomOut: "Отдалить",
-      mapLink: "Открыть карту БКК с потоками и стоимостью"
+      mapLink: "Открыть карту БКК с потоками и стоимостью",
+      planning: "Мастер-планы и альтернативы БКК", baseline: "Базовый сценарий",
+      bridgeBaseline: (fare, rate) => `Доплата ${fare} ₽ и ставка ${rate}% взяты из базового сценария.`
     },
     en: {
       heading: "Kazan Ring and Volga crossings",
@@ -222,7 +297,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
       source: "City Development Institute concept", schedule: "Ferry timetable",
       results: "GRP and cost assessment", lifecycle: "Lifecycle calculator",
       zoomIn: "Zoom in", zoomOut: "Zoom out",
-      mapLink: "Open the Kazan Ring map with traffic and costs"
+      mapLink: "Open the Kazan Ring map with traffic and costs",
+      planning: "Master plans and Kazan Ring alternatives", baseline: "Baseline",
+      bridgeBaseline: (fare, rate) => `The baseline uses an extra charge of RUB ${fare} and a ${rate}% discount rate.`
     }
   };
 
@@ -232,18 +309,23 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
     section.dataset.mounted = "true";
     const host = document.getElementById("dgl-tw");
     const assessment = document.getElementById("tw-bkk-scenarios");
+    const planning = section.querySelector("#tw-bkk-planning");
     function place() {
       if (assessment && assessment.nextElementSibling !== section) assessment.after(section);
       if (location.hash === "#tw-bkk-map") section.scrollIntoView({block:"start"});
+      if (location.hash === "#tw-bkk-planning") planning.scrollIntoView({block:"start"});
     }
     place();
     if (document.readyState !== "complete") window.addEventListener("load",place,{once:true});
     for (const group of assessment?.querySelectorAll("[data-bkk-language]") ?? []) {
-      const link = document.createElement("a");
+      const languageWords = words[group.dataset.bkkLanguage];
+      const link = document.createElement("a"), planningLink = document.createElement("a");
       link.href = "#tw-bkk-map";
-      link.textContent = words[group.dataset.bkkLanguage].mapLink;
+      link.textContent = languageWords.mapLink;
+      planningLink.href = "#tw-bkk-planning";
+      planningLink.textContent = languageWords.planning;
       const p = document.createElement("p");
-      p.append(link);
+      p.append(link, " · ", planningLink);
       group.querySelector("h2")?.after(p);
     }
     const mapElement = section.querySelector("[data-bm-map]");
@@ -298,6 +380,23 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
       flowNumbers();
     }
 
+    function renderPlanning(w) {
+      planning.querySelector("h3").textContent = w.planning;
+      section.querySelector("[data-bm-plan-link]").textContent = w.planning;
+      for (const block of planning.querySelectorAll("[data-bm-plan-lang]")) {
+        block.hidden = block.dataset.bmPlanLang !== language;
+        if (block.hidden) continue;
+        const first = data.appraisal.stages.first;
+        block.querySelector("[data-bm-bridge-baseline]").textContent =
+          w.bridgeBaseline(display(first.fare,2), display(data.appraisal.socialRate,2));
+        block.querySelector("[data-bm-bridge-sensitivity]").innerHTML = [4500,5000,first.daily].map((daily,i) => {
+          const result = bkkLifecycle.evaluate({...first,daily}, data.appraisal);
+          const label = i === 2 ? " · " + w.baseline : "";
+          return `<tr><th scope="row">${display(daily)}${label}</th><td>${display(result.npv,1)}</td></tr>`;
+        }).join("");
+      }
+    }
+
     function translate() {
       const next=(host?.dataset.lang || new URLSearchParams(location.search).get("lang"))==="en"?"en":"ru";
       if (next===language) return;
@@ -321,7 +420,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
       section.querySelector("[data-bm-sources]").innerHTML=`<p class="bm-links"><a href="${source.plan}">${w.source}</a>
         <a href="${source.ferry}">${w.schedule}</a><a href="#tw-bkk-scenarios">${w.results}</a>
         <a href="#tw-bkk-cba">${w.lifecycle}</a></p>`;
-      renderMetrics(); renderFlow(); setLayers();
+      renderMetrics(); renderFlow(); renderPlanning(w); setLayers();
     }
 
     function createMap() {
