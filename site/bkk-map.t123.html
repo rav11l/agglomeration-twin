@@ -2,7 +2,7 @@
   #tw-bkk-map{--bm-ink:#193b5d;--bm-line:#ddd9d0;box-sizing:border-box;width:100%;min-width:0;max-width:1080px;margin:18px auto;padding:20px 18px;border:1px solid var(--bm-line);background:#fbfaf7;color:#202832;font:15px/1.5 Inter,system-ui,sans-serif;scroll-margin-top:90px;overflow-wrap:anywhere}
   #tw-bkk-map h2{margin:0 0 8px;color:var(--bm-ink);font:600 clamp(25px,4vw,36px)/1.2 "Source Serif 4",Georgia,serif}
   #tw-bkk-map p{margin:8px 0}
-  #tw-bkk-map a{color:var(--bm-ink);text-decoration:underline;text-underline-offset:.14em}
+  #tw-bkk-map a{color:var(--bm-ink);border-bottom:0;text-decoration:underline;text-underline-offset:.14em}
   #tw-bkk-map .bm-controls,#tw-bkk-map .bm-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
   #tw-bkk-map .bm-controls label{display:grid;gap:4px;align-content:start;min-width:0;color:var(--bm-ink)}
   #tw-bkk-map :is(select,input,button){box-sizing:border-box;min-width:0;max-width:100%;min-height:42px;padding:5px 8px;font:inherit;color:inherit;background:#fff;border:1px solid #8290a1;border-radius:4px}
@@ -36,9 +36,16 @@
   #tw-bkk-planning .bm-plan-list{display:block;margin:0}
   #tw-bkk-planning .bm-plan-list>div{padding:8px 0;border-block-start:1px solid var(--bm-line)}
   #tw-bkk-planning .bm-plan-list dt{font-weight:600}
-  #tw-bkk-planning .bm-plan-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
-  #tw-bkk-planning .bm-plan-table :is(th,td){padding:6px 8px;border-block-end:1px solid var(--bm-line);text-align:left;vertical-align:top}
-  #tw-bkk-planning .bm-plan-table thead{background:#eef3f8;color:var(--bm-ink)}
+  #tw-bkk-planning .bm-plan-list dd{font-weight:400}
+  #tw-bkk-planning .bm-plan-table{width:100%;max-width:640px;min-width:0;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.35;margin:12px 0}
+  #tw-bkk-planning .bm-plan-table :is(th,td){padding:9px 7px;border-block-end:1px solid var(--bm-line);text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+  #tw-bkk-planning .bm-plan-table th{color:inherit;font:inherit;cursor:auto;user-select:text}
+  #tw-bkk-planning .bm-plan-table thead th{background:#eaf1f5;color:var(--bm-ink);font-size:14px;font-weight:600;vertical-align:bottom}
+  #tw-bkk-planning .bm-plan-table tr>:last-child{text-align:right}
+  #tw-bkk-planning .bm-plan-table small{display:block;color:#465d70;font-size:13px;font-weight:400;margin-top:2px}
+  #tw-bkk-planning .bm-plan-table tbody tr:last-child{background:#f1f4f2}
+  #tw-bkk-planning .bm-plan-table+p a{display:inline-block;padding-block:9px}
+  @media(max-width:375px){#tw-bkk-planning .bm-plan-table thead th{font-size:13px}}
   @media(max-width:700px){
     #tw-bkk-map{padding:14px 12px;margin-block:12px}
     #tw-bkk-map .bm-controls,#tw-bkk-map .bm-metrics{grid-template-columns:minmax(0,1fr)}
@@ -80,7 +87,7 @@
       <p>На форуме «Казаныш» директор ИПП РТ озвучил предварительную оценку потока около <strong>4,5–5 тыс. автомобилей в сутки</strong>. Сообщение о форуме не уточняет тариф или год прогноза. <a href="https://urban-media.ru/blog/gorod/most-cherez-volgu-za-platu-kak-v-kazani-khotyat-zamknut-bolshoe-koltso/">Репортаж «Урбан Медиа» от 12.12.2026</a>.</p>
       <p>Для проверки чувствительности подставляем этот диапазон как исходный спрос при нулевой доплате. <span data-bm-bridge-baseline></span> Общественный NPV — приведённые выгоды за вычетом затрат за срок службы моста. Суммы в млрд ₽, в ценах 2024 года, приведены к 2026 году.</p>
       <table class="bm-plan-table" aria-label="Чувствительность общественного NPV первого моста">
-        <thead><tr><th scope="col">Исходный спрос, авто/сутки</th><th scope="col">Общественный NPV, млрд ₽</th></tr></thead>
+        <thead><tr><th scope="col">Исходный спрос<small>авто/сутки</small></th><th scope="col">Общественный NPV<small>млрд ₽</small></th></tr></thead>
         <tbody data-bm-bridge-sensitivity></tbody>
       </table>
       <p><a href="#tw-bkk-cba">Открыть калькулятор за срок службы</a></p>
@@ -109,7 +116,7 @@
       <p>At the Kazanysh forum, the director of Tatarstan's Spatial Planning Institute reported a preliminary estimate of about <strong>4,500–5,000 vehicles a day</strong>. The report leaves the tariff and forecast year unspecified. <a href="https://urban-media.ru/blog/gorod/most-cherez-volgu-za-platu-kak-v-kazani-khotyat-zamknut-bolshoe-koltso/">Urban Media, 12 December 2026</a>.</p>
       <p>The sensitivity check treats that range as demand before any extra charge. <span data-bm-bridge-baseline></span> Social NPV is the present value of benefits less lifecycle costs, in billions of 2024 roubles discounted to 2026.</p>
       <table class="bm-plan-table" aria-label="First bridge social NPV sensitivity">
-        <thead><tr><th scope="col">Initial demand, vehicles per day</th><th scope="col">Social NPV, RUB bn</th></tr></thead>
+        <thead><tr><th scope="col">Initial demand<small>vehicles per day</small></th><th scope="col">Social NPV<small>RUB bn</small></th></tr></thead>
         <tbody data-bm-bridge-sensitivity></tbody>
       </table>
       <p><a href="#tw-bkk-cba">Open the lifecycle calculator</a></p>
@@ -391,7 +398,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = bkkLifecyc
           w.bridgeBaseline(display(first.fare,2), display(data.appraisal.socialRate,2));
         block.querySelector("[data-bm-bridge-sensitivity]").innerHTML = [4500,5000,first.daily].map((daily,i) => {
           const result = bkkLifecycle.evaluate({...first,daily}, data.appraisal);
-          const label = i === 2 ? " · " + w.baseline : "";
+          const label = i === 2 ? "<small>" + w.baseline + "</small>" : "";
           return `<tr><th scope="row">${display(daily)}${label}</th><td>${display(result.npv,1)}</td></tr>`;
         }).join("");
       }
