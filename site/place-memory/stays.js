@@ -1380,6 +1380,50 @@ nav select,nav .browse{display:none}
 @container(max-width:660px){.river .era{grid-template-columns:1fr;gap:8px}}
 @media print{nav,nav select,nav .browse{display:none}.river .era>div,.river .sub{break-inside:avoid}.hero{break-inside:avoid}}
 
+.river{scroll-margin-top:84px}
+.compare.local .marker-layer{z-index:1}
+.compare.local .knob{z-index:1;top:72%}.compare.local.southern:not([data-close]) .knob{top:37%}
+.compare.local .scale,.compare.local .north,.compare.local .when{z-index:1}
+.compare.local .when{font-weight:400}
+.compare.local .place-name[data-avoid]{visibility:hidden}
+.compare.local .stay-mark span{font-weight:400}
+.compare.local .scale{white-space:nowrap}
+.map-note .ratio{white-space:nowrap}
+@container(max-width:600px){
+ .compare.local.southern:not([data-close]) .knob{top:37%}
+}
+@media print{.river .reading{break-inside:avoid}.river .map-credit{break-inside:avoid}}
+.river .reading{font-size:17px;margin:10px 0;max-width:82ch}
+.compare.local{--factor:1;--fit:1;--span:calc(var(--factor) * var(--fit) * 100%);--ht:calc(var(--factor) * 100%);--shift:clamp(calc(100% - var(--span)),calc(50% - var(--factor) * var(--fit) * var(--mx)),0%);--dy:clamp(calc(100% - var(--ht)),calc(50% - var(--factor) * var(--my)),0%)}
+.compare.local[data-close]{--factor:1.7}
+.compare.local .scale{width:calc(var(--span) * var(--ratio))}
+.compare.local .town{font-size:clamp(14px,1.4cqw,19px);background:#fffcf1e6;border-radius:3px;padding:2px 5px;line-height:1.1;color:#133747;white-space:nowrap}
+.compare.local .town.home{transform:translate(-50%,0);margin-top:14px;font-weight:500}
+.compare.local .town.side{transform:translate(-10%,0);margin-top:17px}
+.compare.local .town.west{transform:translate(-82%,0);margin-top:14px}
+.compare.local .water-title{position:absolute;transform:translate(-50%,-50%);color:#144254;font:italic 20px Georgia,serif;text-align:center}
+.compare.local[data-close] .extra,.compare.local[data-close] .water-title{display:none}
+.compare.local .stay-mark i{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;background:#8e3917;border:2px solid #fffdf3;box-shadow:0 0 0 1px #783318,0 0 0 6px #fffaf578;border-radius:50%;font:500 clamp(14px,1.55cqw,18px)/1.25 Jost,Arial,sans-serif}
+.compare.local .stay-mark span{position:absolute;bottom:22px;left:50%;transform:translateX(-35%);background:#753515;color:white;padding:4px 9px;white-space:nowrap;border:1px solid #fff9eb;border-radius:4px;box-shadow:0 1px 5px #12263b33}
+.compare.local[data-no-mark] .stay-mark{display:none}
+.mapbar .show-site:before{width:12px;height:12px;border:2px solid #fff;box-shadow:0 0 0 1px #873a13;border-radius:50%;background:#8e3917}
+.mapbar .show-site,.mapbar .show-river{gap:8px}
+@container(max-width:900px){.compare.local .extra,.compare.local .water-title{display:none}}
+@container(max-width:600px){
+ .compare.local{--fit:1.6009852}
+ .compare.local[data-close]{--factor:1.52}
+ .compare.local .town{font-size:14px}
+ .compare.local .town.home,.compare.local .town.side,.compare.local .town.west{transform:translate(-50%,0);max-width:9em;white-space:normal}
+ .compare.local .stay-mark span{transform:translateX(-50%)}
+ .compare.local .knob{top:72%}
+ .compare.local .stay-mark i{height:14px;width:14px}
+ .compare.local .scale{font-size:13px}
+ .mapbar.local{justify-content:flex-start;gap:4px 15px}
+ .mapbar.local .show-river{order:4}
+ .mapbar.local .zoom{margin-left:auto}
+ .river h3{font-size:27px}
+}
+
 [hidden]{display:none!important}
 @container(max-width:710px){.view{display:none}.deck{grid-template-columns:1fr}.lead{font-size:16px}.actions{gap:6px}.actions button,.actions a{font-size:14px;padding:7px 10px}.story{padding-left:17px}.row{gap:5px}h3{font-size:25px}}
 @media(max-width:640px){nav b{flex:0 0 100%}nav{gap:5px}nav a{font-size:14px;padding:6px 9px;justify-content:center;flex:auto}.tabs button{font-size:14px;padding:7px 10px}}
@@ -1389,20 +1433,123 @@ nav select,nav .browse{display:none}
 
 // Both images use the same Web Mercator grid. Only the clip moves when comparing.
 const mapAssets=new URL('media/',document.currentScript?.src||document.baseURI);
-const mapHash='#tw-memory-kamsky-map';
-const swipeState={cut:43,close:false,lines:true};
+// Coordinates refer to the registered Web Mercator images (2080 × 1160).
+// Only the selected stay is loaded. The current marker always uses the directory point.
+const sources46={
+ kazan:['https://tat-map.ru/topograf/USSR1946/1-N-39_Kazan_1946.jpg','Казанский картограф · 1-N-39','Kazanskiy Kartograf · 1-N-39'],
+ east:['https://tat-map.ru/topograf/USSR1946/2-N-39_Chistopol_1946.jpg','Чистополь · 2-N-39','Chistopol · 2-N-39'],
+ tassr:['https://etomesto.com/map-kazan_tassr-1946-part1/','Карта Татарской АССР · Это Место','Map of the Tatar ASSR · Eto Mesto'],
+ ussr:['https://elib.rgo.ru/handle/123456789/236722','Карта СССР · лист 11 · РГО','Map of the USSR · Sheet 11 · Russian Geographical Society']
+};
+const stays46={
+ aksu:{
+  view:[48.744,55.908,15,5],source:['kazan'],
+  title:['От Бело-Безводного к Раифскому озеру','From Belo-Bezvodnoye to Lake Raifa'],
+  read:['Найдите Бело-Безводное у кромки леса. К юго-западу Сумка проходит через Раифское озеро. Сравните очертания леса между селом и озером.','Find Belo-Bezvodnoye at the edge of the forest. The Sumka flows through Lake Raifa to the southwest. Compare the forest edge between the village and the lake.'],
+  labels:[[1120,436,'Бело-Безводное','Belo-Bezvodnoye'],[977,625,'Раифа','Raifa'],[1652,808,'Осиново','Osinovo'],[568,852,'Айша','Aysha'],[824,312,'Маевка','Mayevka'],[1485,190,'Ивановское','Ivanovskoye']]
+ },
+ utrau:{
+  view:[48.77,55.795,16,5],source:['kazan'],water:'kujbyshevskoe',
+  title:['Волга между Октябрьским и Свияжском','The Volga between Oktyabrsky and Sviyazhsk'],
+  read:['На старой карте найдите место, где Свияга впадала в Волгу. Переведите ползунок влево и посмотрите, как залив окружил Свияжск.','Find where the Sviyaga joined the Volga on the old map. Drag left to see how the bay came to surround Sviyazhsk.'],
+  labels:[[1117,315,'Октябрьский','Oktyabrsky'],[602,742,'Свияжск','Sviyazhsk'],[685,286,'Васильево','Vasilyevo'],[1539,409,'Юдино','Yudino'],[941,878,'Иннополис','Innopolis'],[1335,694,'Набережные Моркваши','Naberezhnye Morkvashi'],[1873,764,'Верхний Услон','Verkhny Uslon']],
+  line:'M-10 383 C180 435 324 322 475 454 S736 494 816 449 C882 393 1010 471 1018 543 S1090 654 1320 644 S1573 633 1733 643 C1898 649 1922 741 1919 851 S1950 1036 2060 1180'
+ },
+ minger:{
+  view:[50.32,56.023,14,5],source:['tassr'],
+  title:['Мингер и дорога в Богатые Сабы','Minger and the road to Bogatye Saby'],
+  read:['Найдите Мингер в центре карты и Богатые Сабы к востоку от него. Сравните дорогу между ними с современным маршрутом.','Look for Мингер on the 1946 map of the Tatar ASSR. Find Bogatye Saby to the east and compare the road between the two settlements with the route today.'],
+  labels:[[1053,593,'Мингер','Minger'],[1603,678,'Богатые Сабы','Bogatye Saby'],[1158,381,'Тимершик','Timershik'],[819,436,'Новый Мичан','Novy Michan'],[811,858,'Большой Шинар','Bolshoy Shinar'],[1485,1034,'Средние Сабы','Sredniye Saby'],[435,337,'Верхний Симет','Verkhny Simet']]
+ },
+ maslovka:{
+  view:[50.013,55.399,17,5],source:['kazan','east'],water:'kujbyshevskoe',
+  title:['Излучина Камы у Масловки','The bend of the Kama at Maslovka'],
+  read:['Проследите поворот Камы от Рыбной Слободы к Сорочьим Горам. На стыке двух старых листов видны протоки и пойменные озёра. Найдите на современной карте мост через водохранилище.','Follow the bend from Rybnaya Sloboda to Sorochyi Gory. Look for channels and floodplain lakes where the two old sheets meet. Find the bridge across the reservoir on the modern map.'],
+  labels:[[960,311,'Масловка','Maslovka'],[1514,151,'Рыбная Слобода','Rybnaya Sloboda'],[840,733,'Сорочьи Горы','Sorochyi Gory'],[1762,747,'Саконы','Sakony'],[1573,1055,'Лебяжье','Lebyazhye'],[337,776,'Шуран','Shuran'],[562,401,'Большая Елга','Bolshaya Yelga']],
+  line:'M-10 730 C124 710 233 817 492 890 S757 978 847 935 Q915 899 926 794 C965 540 1066 551 1192 534 S1359 267 1540 248 C1643 226 1705 151 1769 183 S1925 298 2100 286'
+ },
+ urman:{
+  view:[48.9,56.024,14,5],source:['tassr'],
+  title:['Деревни вокруг Большого Кульбаша','Villages around Bolshoy Kulbash'],
+  read:['Найдите Большой Кульбаш и соседний Юртыш. На карте 1946 года уместились даже небольшие деревни. Сравните, к каким из них по-прежнему ведут дороги из села.','Find Bolshoy Kulbash and nearby Yurtysh. Even small villages appear on the 1946 map. See which of them are still connected to the village by road.'],
+  labels:[[970,546,'Большой Кульбаш','Bolshoy Kulbash'],[1156,399,'Юртыш','Yurtysh'],[1212,293,'Мемдель','Memdel'],[1185,787,'Бишня','Bishnya'],[751,664,'Большие Кургузи','Bolshiye Kurguzi'],[1772,529,'Большие Ковали','Bolshiye Kovali'],[617,906,'Большие Ключи','Bolshiye Klyuchi']]
+ },
+ geometria:{
+  view:[49.311,55.56,15,5],source:['kazan'],
+  title:['Кирби между озёрами и Мёшей','Kirbi between the lakes and the Mesha'],
+  read:['На обоих слоях видно озеро у южной окраины Кирби. Сдвиньте ползунок на восток к долине Мёши и сравните изгибы реки у Караишева.','Look for the lake on the southern edge of Kirbi on both maps. Move the slider east to the Mesha valley and compare the bends near Karaishevo.'],
+  labels:[[1065,571,'Кирби','Kirbi'],[1091,835,'Караишево','Karaishevo'],[1402,160,'Сокуры','Sokury'],[1752,463,'Каипы','Kaipy'],[1533,650,'Берёзовка','Beryozovka'],[548,756,'Никольское','Nikolskoye'],[687,607,'Сапуголи','Sapugoli']]
+ },
+ lebedino:{
+  view:[49.739,55.247,15,5],source:['kazan'],water:'kujbyshevskoe',
+  title:['От пойменных озёр до берега Лебедина','From floodplain lakes to the shore at Lebedino'],
+  read:['К западу от Лебедина на старом листе видны цепочки озёр и узкие протоки. Переведите ползунок влево, чтобы увидеть, как близко вода подошла к селу.','West of Lebedino, the old sheet shows strings of lakes and narrow channels. Drag left to see how close the reservoir now comes to the village.'],
+  labels:[[1407,731,'Лебедино','Lebedino'],[1060,912,'Берёзовая Грива','Beryozovaya Griva'],[1818,263,'Городок','Gorodok'],[1752,568,'Ивановский','Ivanovsky']],
+  lake:[939,435,'Куйбышевское водохранилище','Kuybyshev Reservoir']
+ },
+ tarlovka:{
+  view:[52.314,55.753,56,20],source:['ussr'],water:'nizhnekamskoe',
+  title:['Кама у Тарловки и Набережных Челнов','The Kama at Tarlovka and Naberezhnye Chelny'],
+  read:['Сравните узкое русло Камы выше Набережных Челнов с современным Нижнекамским водохранилищем. Ниже плотины найдите Елабугу у следующего изгиба реки.','Compare the narrow course of the Kama upstream from Naberezhnye Chelny with today’s Nizhnekamsk Reservoir. Look downstream from the dam for Yelabuga near the next bend.'],
+  labels:[[1135,602,'Набережные Челны','Naberezhnye Chelny'],[749,571,'Елабуга','Yelabuga'],[483,802,'Нижнекамск','Nizhnekamsk'],[1038,299,'Менделеевск','Mendeleyevsk'],[1927,634,'Мензелинск','Menzelinsk'],[383,469,'Морты','Morty']],
+  line:'M-5 924 C110 937 220 905 337 786 S390 604 467 690 S572 731 642 681 Q716 545 747 656 C819 758 937 691 996 678 S1086 610 1042 513 Q952 259 1075 378 C1325 494 1327 132 1455 160 S1702 250 1873 314 L2090 387'
+ },
+ bushido:{
+  view:[52.56,54.768,42,15],source:['ussr'],water:'karabashskoe',
+  title:['Карабаш до появления водохранилища','Karabash before the reservoir'],
+  read:['Найдите Карабаш к юго-востоку от Альметьевска. На современной карте к востоку от посёлка видно узкое водохранилище на Бугульминском Зае. Чтобы рассмотреть его, нажмите «Приблизить».','Find Karabash southeast of Almetyevsk. Just east of the settlement, the modern map shows a narrow reservoir on the Bugulma Zay. Select “Zoom in” for a closer look.'],
+  labels:[[1082,775,'Карабаш','Karabash'],[637,228,'Альметьевск','Almetyevsk'],[867,1026,'Лениногорск','Leninogorsk'],[1417,464,'Актюбинский','Aktyubinsky'],[1834,328,'Азнакаево','Aznakayevo'],[486,880,'Куакбаш','Kuakbash'],[1516,889,'Соколка','Sokolka']]
+ }
+};
+
+const swipeState={cut:43,close:false,lines:true,pin:true};
 const portMapHash='#tw-memory-port-map';
-const isStay=hash=>hashes.includes(hash)||hash===mapHash||hash===portMapHash;
-function riverMap(scan){
- const line='M463 -4 C484 71 514 129 529 201 S559 316 621 362 C669 404 718 470 775 511 C804 539 837 535 874 572 C921 616 966 688 967 758 C974 865 882 957 813 1027 C767 1088 735 1115 650 1148 L568 1175 M1331 -4 C1324 28 1246 27 1265 109 C1275 149 1342 262 1275 294 C1237 309 1187 305 1149 274 C1080 210 1005 167 939 217 C908 242 895 258 865 293 C801 380 901 466 971 504 C1049 545 1102 590 1049 633 C1019 658 993 662 961 725';
+const mapPages=places.map(p=>p.hash+'-map');
+const isStay=hash=>hashes.includes(hash)||mapPages.includes(hash)||hash===portMapHash;
+function stayPoint(p,view){
+ const [lng,lat,m]=view,rad=Math.PI/180;
+ const unit=m/Math.cos(lat*rad),merc=y=>Math.asinh(Math.tan(y*rad));
+ return [1040+6378137*(p.point[1]-lng)*rad/unit,580+6378137*(merc(lat)-merc(p.point[0]))/unit];
+}
+function mapStory(p,config){
+ const id=p.hash.slice('#tw-memory-'.length);
+ const extra=config.water?a('https://tatarica.org/ru/razdely/priroda/gidrograficheskaya-set/vodohranilisha/'+config.water+'-vodohranilishe',l('Tatarica · водохранилище','Tatarica · reservoir')):'';
+ return `<section class="river" aria-labelledby="swipe-title">
+ <div class="tag">${tr(p.name)} · ${l('1946 и сегодня','1946 and today')}</div>
+ <h3 id="swipe-title">${tr(config.title)}</h3>
+ ${riverMap(null,{...config,id,p,extra})}
+ </section>`;
+}
+function riverMap(scan,site){
+ const regional=site?.source[0]==='ussr';
+ const scale=regional?l('1:2 500 000','1:2,500,000'):site?.source[0]==='tassr'?l('1:400 000','1:400,000'):l('1:300 000','1:300,000');
+ const credits=site?site.source.map(k=>{const [url,ru,en]=sources46[k];return a(url,l(ru,en)+', 1946')}).join(''):a(scan,l('Казанский картограф · 1-N-39, 1946','Kazanskiy Kartograf · 1-N-39, 1946'));
+ const [px,py]=site?stayPoint(site.p,site.view):[716,565.7];
+ const coord=(x,y)=>`left:${x/20.8}%;top:${y/11.6}%`;
+ const opts=site?`--mx:${px/20.8}%;--my:${py/11.6}%;--ratio:${site.view[3]*1000/(site.view[2]*2080)};`:'';
+ const marker=site?`<div class="face marker-layer" aria-hidden="true"><div class="sheet stay-mark"><i style="${coord(px,py)}"><span>${tr(site.p.name)}</span></i></div></div>`:'';
+ const modern=site?site.id+'-now.webp':'kama-osm.webp',past=site?site.id+'-1946.webp':'kama-1946.webp';
+ const siteNote=site?[
+   l('Метка показывает современное положение площадки на обеих картах.','The marker shows the present-day site on both maps.'),
+   site.line?l('Пунктир обозначает примерное русло в 1946 году.','Dashes trace the approximate river course in 1946.'):'',
+   l('Масштаб оригинала ','Original scale ')+'<span class="ratio">'+scale+'</span>.',
+   regional?l('На обзорном листе смещения могут достигать нескольких километров.','Features on this regional sheet may be displaced by several kilometres.'):l('Мелкие детали могут не совпадать.','Small features may not align.')
+ ].filter(Boolean).join(' '):'';
+
+ const line=site?site.line:'M463 -4 C484 71 514 129 529 201 S559 316 621 362 C669 404 718 470 775 511 C804 539 837 535 874 572 C921 616 966 688 967 758 C974 865 882 957 813 1027 C767 1088 735 1115 650 1148 L568 1175 M1331 -4 C1324 28 1246 27 1265 109 C1275 149 1342 262 1275 294 C1237 309 1187 305 1149 274 C1080 210 1005 167 939 217 C908 242 895 258 865 293 C801 380 901 466 971 504 C1049 545 1102 590 1049 633 C1019 658 993 662 961 725';
  const label=(x,y,ru,en,mode='minor',dx=0,dy=-16)=>`<span class="${mode}" aria-hidden="true"><span class="pt" style="left:${x/20.8}%;top:${y/11.6}%"></span><span class="town" style="left:${x/20.8}%;top:${y/11.6}%;margin-top:${dy}px;${dx?'margin-left:'+dx+'px':''}">${l(ru,en)}</span></span>`;
- return `<div class="swipe" role="group" aria-label="${l('Сравнение карт Камского Устья','Compare maps of Kamskoye Ustye')}">
- <p class="map-help" id="swipe-help">${l('Потяните ползунок влево, чтобы увидеть водохранилище, вправо — пойму 1946 года.','Drag left to see the reservoir or right to explore the floodplain in 1946.')}</p>
- <div class="compare" style="--cut:${swipeState.cut}%">
+ const labels=site?site.labels.map(([x,y,ru,en],i)=>{
+  const home=i===0,edge=x>1740?'west':site.id==='tarlovka'&&home?'side':'home';
+  const pt=home&&Math.hypot(x-px,y-py)<90?'':`<span class="pt" style="${coord(x,y)}"></span>`;
+  return `<span class="place-name ${home?'centre':i<3?'minor':'extra'}" aria-hidden="true">${pt}<span class="town ${edge}" style="${coord(x,y)}">${l(ru,en)}</span></span>`;
+ }).join('')+(site.lake?`<span class="water-title place-name" style="${coord(...site.lake)}">${l(...site.lake.slice(2))}</span>`:''):'';
+ return `<div class="swipe" role="group" aria-label="${site?tr(site.title):l('Сравнение карт Камского Устья','Compare maps of Kamskoye Ustye')}">
+ <p class="map-help" id="swipe-help">${site?l('Сдвиньте ползунок вправо, чтобы увидеть карту 1946 года, влево — современную.','Drag right to reveal the 1946 map or left to see the landscape today.'):l('Потяните ползунок влево, чтобы увидеть водохранилище, вправо — пойму 1946 года.','Drag left to see the reservoir or right to explore the floodplain in 1946.')}</p>
+ <div class="compare${site&&py>670?' southern':''}${site?' local':''}" style="${opts}--cut:${swipeState.cut}%">
  <div class="face"><div class="sheet">
- <img class="scan" src="${new URL('kama-osm.webp',mapAssets)}" alt="${l('Куйбышевское водохранилище у Камского Устья. На месте поймы лежит широкий плёс.','Kuybyshev Reservoir at Kamskoye Ustye. Open water covers the former floodplain.')}" width="2080" height="1160" draggable="false">
- <svg class="mapline" aria-hidden="true" viewBox="0 0 2080 1160" preserveAspectRatio="none"><path class="course halo" d="${line}"/><path class="course" d="${line}"/></svg>
- ${label(716,565.7,'Камское Устье','Kamskoye Ustye','main',0,-3)}
+ <img class="scan" src="${new URL(modern,mapAssets)}" alt="${site?tr(site.p.title)+l(' · современная карта',' · modern map'):l('Куйбышевское водохранилище у Камского Устья. На месте поймы лежит широкий плёс.','Kuybyshev Reservoir at Kamskoye Ustye. Open water covers the former floodplain.')}" width="2080" height="1160" draggable="false">
+ ${line?`<svg class="mapline" aria-hidden="true" viewBox="0 0 2080 1160" preserveAspectRatio="none"><path class="course halo" d="${line}"/><path class="course" d="${line}"/></svg>`:''}
+ ${site?labels:`${label(716,565.7,'Камское Устье','Kamskoye Ustye','main',0,-3)}
  ${label(526,315,'Тенишево','Tenishevo','minor',-30,-18)}
  ${label(403,817,'Куйбышевский Затон','Kuybyshevsky Zaton','minor',0,19)}
  ${label(992,82,'Атабаево','Atabayevo','minor',0,19)}
@@ -1412,51 +1559,83 @@ function riverMap(scan){
  ${label(295,940,'Кирельское','Kirelskoye','extra',0,16)}
  <span class="tributary kama" style="left:56%;top:32%">${l('Кама','Kama')}</span>
  <span class="tributary volga" style="left:53%;top:72%">${l('Волга','Volga')}</span>
- <span class="lake" style="left:73%;top:43%">${l('Куйбышевское<br>водохранилище','Kuybyshev<br>Reservoir')}</span>
+ <span class="lake" style="left:73%;top:43%">${l('Куйбышевское<br>водохранилище','Kuybyshev<br>Reservoir')}</span>`}
  </div></div>
- <div class="face before"><div class="sheet"><img class="scan" src="${new URL('kama-1946.webp',mapAssets)}" alt="${l('Лист 1-N-39, 1946 год. Волга огибает Камское Устье и встречается с Камой у края лугов.','Sheet 1-N-39, 1946. The Volga curves past Kamskoye Ustye and meets the Kama beside the meadows.')}" width="2080" height="1160" draggable="false"></div></div>
- <span class="when past">1946</span><span class="when today">${l('Сегодня','Today')}</span>
+ <div class="face before"><div class="sheet"><img class="scan" src="${new URL(past,mapAssets)}" alt="${site?tr(site.p.title)+l(' · карта 1946 года',' · 1946 map'):l('Лист 1-N-39, 1946 год. Волга огибает Камское Устье и встречается с Камой у края лугов.','Sheet 1-N-39, 1946. The Volga curves past Kamskoye Ustye and meets the Kama beside the meadows.')}" width="2080" height="1160" draggable="false"></div></div>
+ ${marker}<span class="when past">1946</span><span class="when today">${l('Сегодня','Today')}</span>
  <span class="north" aria-hidden="true">${l('С','N')}<svg width="16" height="19" viewBox="0 0 16 19"><path fill="#17394c" d="M8 0L16 19 8 15 0 19Z"/></svg></span>
- <span class="scale">5 ${l('км','km')}</span>
+ <span class="scale">${site?site.view[3]:5} ${l('км','km')}</span>
  <input type="range" min="0" max="100" step="1" value="${swipeState.cut}" class="wiper" aria-label="${l('Доля карты 1946 года','Share of the 1946 map')}" aria-describedby="swipe-help">
  <span class="divider"></span><span class="knob" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M9 6l-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
  <div class="map-error" hidden role="status">${l('Карта не загрузилась. Откройте исходные карты по ссылкам ниже.','The map could not load. Open the original maps using the links below.')}</div>
  </div>
- <div class="mapbar">
+ <div class="mapbar${site?' local':''}">
  <div class="modes"><button type="button" data-cut="100">1946</button><button type="button" data-cut="43">${l('Сравнить','Compare')}</button><button type="button" data-cut="0">${l('Сегодня','Today')}</button></div>
- <label><input type="checkbox" class="show-course" ${swipeState.lines?'checked':''}>${l('Русла 1946 года','1946 channels')}</label>
+ ${site?`<label class="show-site"><input type="checkbox" class="show-marker" ${swipeState.pin?'checked':''}>${l('Глэмпинг','Glamping site')}</label>`:''}
+ ${line?`<label class="show-river"><input type="checkbox" class="show-course" ${swipeState.lines?'checked':''}>${site?l('Русло 1946 года','1946 channel'):l('Русла 1946 года','1946 channels')}</label>`:''}
  <button class="zoom" type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l6 6 M5 8h6"/><path class="more" d="M8 5v6"/></svg><span></span></button>
  </div>
- <p class="map-note">${l('Пунктир на современной карте повторяет примерный ход Волги и Камы по листу 1946 года. На обеих картах север вверху. Масштаб исходного листа — 1:300 000. Мелкие детали могут не совпадать.','Dashes on the modern map trace the approximate courses of the Volga and Kama in 1946. North is up on both maps. Small features may differ at the original scale of 1:300,000.')}</p>
- <div class="map-credit"><a href="${scan}" target="_blank" rel="noopener noreferrer">${l('Казанский картограф · 1-N-39, 1946','Kazanskiy Kartograf · 1-N-39, 1946')} ↗</a>
- ${a('https://www.openstreetmap.org/#map=11/55.199/49.37',l('Современная карта','Modern map'))}
+ ${site?`<p class="reading">${tr(site.read)}</p>`:''}
+ <p class="map-note">${site?siteNote:l('Пунктир на современной карте повторяет примерный ход Волги и Камы по листу 1946 года. На обеих картах север вверху. Масштаб исходного листа — 1:300 000. Мелкие детали могут не совпадать.','Dashes on the modern map trace the approximate courses of the Volga and Kama in 1946. North is up on both maps. Small features may differ at the original scale of 1:300,000.')}</p>
+ <div class="map-credit">${credits}${site?.extra||''}
+ ${a(site?mapLink(site.p.point):'https://www.openstreetmap.org/#map=11/55.199/49.37',l('Современная карта','Modern map'))}
  <span><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a><a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">${l('© Участники OpenStreetMap','© OpenStreetMap contributors')}</a></span></div>
  </div>`;
 }
+let mapObserver;
 function setupRiverMap(){
+ mapObserver?.disconnect();
  const panel=root.querySelector('.swipe');if(!panel)return;
- const find=s=>panel.querySelector(s),box=find('.compare'),slider=find('.wiper'),lines=find('.show-course'),zoom=find('.zoom');
+ const find=s=>panel.querySelector(s),box=find('.compare'),slider=find('.wiper'),lines=find('.show-course'),zoom=find('.zoom'),pin=find('.show-marker');
+ // Suppress partial labels at the wipe, at the edge of a crop, and under the marker.
+ const names=[...box.querySelectorAll('.place-name')];
+ function fitNames(){
+  if(!pin)return;
+  const rect=e=>e.getBoundingClientRect(),frame=rect(box),edge=frame.left+frame.width*swipeState.cut/100;
+  const used=[...box.querySelectorAll('.stay-mark i,.stay-mark span,.knob,.north,.when,.scale')].map(rect).filter(r=>r.width);
+  const overlaps=(a,b)=>a.left<b.right+4&&b.left<a.right+4&&a.top<b.bottom+4&&b.top<a.bottom+4;
+  for(const n of names){
+   const r=rect(n.querySelector('.town')||n);
+   const skip=!r.width||r.left<edge+3||r.right>frame.right-4||r.top<frame.top+4||r.bottom>frame.bottom-4||used.some(b=>overlaps(r,b));
+   n.toggleAttribute('data-avoid',skip);
+   if(!skip)used.push(r);
+  }
+ }
+ if(pin){
+  mapObserver=new ResizeObserver(fitNames);
+  mapObserver.observe(box);
+  mapObserver.observe(find('.stay-mark span'));
+  document.fonts.ready.then(()=>{if(box.isConnected)fitNames()});
+ }
  function change(value){
   const n=swipeState.cut=Number(value);
   slider.value=String(n);
   slider.setAttribute('aria-valuetext','1946 — '+n+'%, '+l('сегодня','today')+' — '+(100-n)+'%');
   box.style.setProperty('--cut',n+'%');
   find('.past').hidden=n<20;find('.today').hidden=n>74;
+  fitNames();
   panel.querySelectorAll('[data-cut]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.cut===43?n>0&&n<100:n===+btn.dataset.cut)));
  }
  function resize(){
   box.toggleAttribute('data-close',swipeState.close);
-  zoom.querySelector('span').textContent=swipeState.close?l('Общий вид','Overview'):l('У посёлка','Zoom in');
+  zoom.querySelector('span').textContent=swipeState.close?l('Общий вид','Overview'):pin?l('Приблизить','Zoom in'):l('У посёлка','Zoom in');
+  zoom.setAttribute('aria-pressed',String(swipeState.close));
+  fitNames();
   zoom.querySelector('.more').style.display=swipeState.close?'none':'';
  }
  function trace(){
+  if(!lines)return;
   swipeState.lines=lines.checked;
   box.toggleAttribute('data-no-lines',!lines.checked);
  }
  slider.addEventListener('input',()=>change(slider.value));
  panel.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.cut)));
  zoom.addEventListener('click',()=>{swipeState.close=!swipeState.close;resize()});
- lines.addEventListener('change',()=>{trace();if(lines.checked&&swipeState.cut===100)change(43)});
+ if(pin){
+  const show=()=>{swipeState.pin=pin.checked;box.toggleAttribute('data-no-mark',!pin.checked);fitNames()};
+  show();pin.addEventListener('change',show);
+ }
+ lines?.addEventListener('change',()=>{trace();if(lines.checked&&swipeState.cut===100)change(43)});
  change(swipeState.cut);resize();trace();
  for(const im of panel.querySelectorAll('.scan')){
   const failed=()=>{find('.map-error').hidden=false;find('.mapbar').hidden=true;slider.disabled=true};
@@ -1579,11 +1758,11 @@ function render(){
  root.innerHTML=`<style>${css}</style>`+nav+(!p?'':`
  <article lang="${l('ru','en')}">
  <header class="hero">
- <div class="row"><span class="tag">${tr(p.district)}</span><div class="actions"><a href="#twin-glamping" data-return>← ${l('Глэмпинги','Glamping')}</a><button data-print>${l('Печать паспорта','Print profile')}</button></div></div>
+ <div class="row"><span class="tag">${tr(p.district)}</span><div class="actions"><a href="#twin-glamping" data-return>← ${l('Глэмпинги','Glamping')}</a><a href="${p.hash}-map" data-map-link>1946 ${l('и сегодня','and today')}</a><button data-print>${l('Печать паспорта','Print profile')}</button></div></div>
  ${vignette()}<h2>${tr(p.title)}</h2>
  <p>${a(p.site,tr(p.name))} · ${tr(p.address)}</p><p class="lead">${tr(p.intro)}</p>
  </header>
- ${p.id==='the-kamsky'?riverStory():''}
+ ${p.id==='the-kamsky'?riverStory():mapStory(p,stays46[p.hash.slice('#tw-memory-'.length)])}
  <div class="deck"><div>
  <div class="tag">${l('Территория','Location')}</div>
  <div class="tabs"><button data-layer="0" aria-pressed="${!layer}">${l('Два ориентира','Two landmarks')}</button><button data-layer="1" aria-pressed="${!!layer}">${l('Карта 1800 года','Map of 1800')}</button></div>
@@ -1610,17 +1789,18 @@ function scroll(){
  host.scrollIntoView({block:'start'});
 }
 function route(hash,move=true,push=false){
- const target=hash===portMapHash?0:hash===mapHash?1:hashes.indexOf(hash);
+ const mapPage=mapPages.indexOf(hash)+1;
+ const target=hash===portMapHash?0:mapPage||hashes.indexOf(hash);
  if(target<0)return;
  if(push && location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
- if(page!==target){page=target;mark=layer=0;root.querySelectorAll('details[open]').forEach(d=>d.open=false)}
+ if(page!==target){Object.assign(swipeState,{cut:43,close:false,lines:true,pin:true});page=target;mark=layer=0;root.querySelectorAll('details[open]').forEach(d=>d.open=false)}
  if(port){
    if(page)port.style.setProperty('display','none','important');
    else port.style.removeProperty('display');
  }
  render();
  if(move){
-   if(hash===mapHash)root.querySelector('.river')?.scrollIntoView({block:'start'});
+   if(mapPage)root.querySelector('.river')?.scrollIntoView({block:'start'});
    else if(hash===portMapHash)port?.shadowRoot?.querySelector('#port-compare')?.scrollIntoView({block:'start'});
    else scroll();
  }
@@ -1643,6 +1823,14 @@ function attachGlamping(){
    const title=l('Память места','Memory of place')+' · '+tr(place.title)+' →';
    if(link.textContent!==title)link.textContent=title;
    link.href=place.hash;
+   let maps=links.querySelector('[data-map-link]');
+   if(!maps){
+     maps=document.createElement('a');maps.dataset.mapLink='';maps.style.cssText=link.style.cssText;
+     links.append(maps);
+   }
+   const comparison=l('1946 и сегодня','1946 and today')+' →';
+   if(maps.textContent!==comparison)maps.textContent=comparison;
+   maps.href=place.hash+'-map';
  };
  new MutationObserver(update).observe(detail,{childList:true,subtree:true});
  update();
@@ -1672,6 +1860,10 @@ root.addEventListener('change',e=>{
 root.addEventListener('click',e=>{
  const el=e.target.closest('a,button');
  if(!el||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(el.hasAttribute('data-map-link')){
+   e.preventDefault();route(el.hash,true,true);
+   root.querySelector('.wiper')?.focus({preventScroll:true});return;
+ }
  if(el.hasAttribute('data-print')){print();return}
  if(el.hasAttribute('data-return')){
    if(!glamping)return;
@@ -1700,7 +1892,7 @@ function start(){
  lang=currentLanguage();
  const adjust=()=>port.style.scrollMarginTop=(16+host.offsetHeight)+'px';
  new ResizeObserver(adjust).observe(host);
- const updateLang=()=>{const next=currentLanguage();if(next!==lang){lang=next;render()}};
+ const updateLang=()=>{const next=currentLanguage();if(next!==lang){lang=next;render();if(mapPages.includes(location.hash))root.querySelector('.river')?.scrollIntoView({block:'start'})}};
  new MutationObserver(updateLang).observe(twin,{attributes:true,attributeFilter:['data-lang']});
  function checkHash(){
    if(isStay(location.hash))route(location.hash);
