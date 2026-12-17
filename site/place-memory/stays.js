@@ -1391,7 +1391,8 @@ nav select,nav .browse{display:none}
 const mapAssets=new URL('media/',document.currentScript?.src||document.baseURI);
 const mapHash='#tw-memory-kamsky-map';
 const swipeState={cut:43,close:false,lines:true};
-const isStay=hash=>hashes.includes(hash)||hash===mapHash;
+const portMapHash='#tw-memory-port-map';
+const isStay=hash=>hashes.includes(hash)||hash===mapHash||hash===portMapHash;
 function riverMap(scan){
  const line='M463 -4 C484 71 514 129 529 201 S559 316 621 362 C669 404 718 470 775 511 C804 539 837 535 874 572 C921 616 966 688 967 758 C974 865 882 957 813 1027 C767 1088 735 1115 650 1148 L568 1175 M1331 -4 C1324 28 1246 27 1265 109 C1275 149 1342 262 1275 294 C1237 309 1187 305 1149 274 C1080 210 1005 167 939 217 C908 242 895 258 865 293 C801 380 901 466 971 504 C1049 545 1102 590 1049 633 C1019 658 993 662 961 725';
  const label=(x,y,ru,en,mode='minor',dx=0,dy=-16)=>`<span class="${mode}" aria-hidden="true"><span class="pt" style="left:${x/20.8}%;top:${y/11.6}%"></span><span class="town" style="left:${x/20.8}%;top:${y/11.6}%;margin-top:${dy}px;${dx?'margin-left:'+dx+'px':''}">${l(ru,en)}</span></span>`;
@@ -1609,7 +1610,7 @@ function scroll(){
  host.scrollIntoView({block:'start'});
 }
 function route(hash,move=true,push=false){
- const target=hash===mapHash?1:hashes.indexOf(hash);
+ const target=hash===portMapHash?0:hash===mapHash?1:hashes.indexOf(hash);
  if(target<0)return;
  if(push && location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
  if(page!==target){page=target;mark=layer=0;root.querySelectorAll('details[open]').forEach(d=>d.open=false)}
@@ -1618,7 +1619,11 @@ function route(hash,move=true,push=false){
    else port.style.removeProperty('display');
  }
  render();
- if(move){if(hash===mapHash)root.querySelector('.river')?.scrollIntoView({block:'start'});else scroll()}
+ if(move){
+   if(hash===mapHash)root.querySelector('.river')?.scrollIntoView({block:'start'});
+   else if(hash===portMapHash)port?.shadowRoot?.querySelector('#port-compare')?.scrollIntoView({block:'start'});
+   else scroll();
+ }
 }
 function attachGlamping(){
  if(glamping)return;
