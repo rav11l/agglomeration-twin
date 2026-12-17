@@ -1294,7 +1294,86 @@ nav select,nav .browse{display:none}
 }
 .river{margin-top:22px;border-bottom:1px solid var(--rule)}
 .river h3{font-size:32px}.river .era{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 0}
-.river .water{display:block;width:100%;border-radius:4px}
+.river{scroll-margin-top:16px}
+.swipe{margin:12px 0 18px}
+.map-help{max-width:100%;margin:0 0 12px;text-wrap:pretty}
+.compare{--span:100%;--shift:0%;--dy:0%;--ht:100%;position:relative;isolation:isolate;overflow:hidden;background:#e8eee9;aspect-ratio:2080/1160;border-radius:5px;user-select:none;-webkit-user-select:none;color:#142233}
+.compare[data-close]{--span:165%;--ht:165%;--shift:-21%;--dy:-33%}
+.compare .face,.compare .scan,.compare .mapline,.compare .sheet,.compare .wiper{position:absolute;inset:0;height:100%;width:100%;display:block;pointer-events:none}
+.compare .face{overflow:hidden;overflow:clip}
+.compare .sheet{width:var(--span);height:var(--ht);left:var(--shift);top:var(--dy)}
+.compare .before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.compare .scan{max-width:none}
+.compare .course{stroke:#9e421c;stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.compare .course.halo{stroke:#fff4dc;stroke-width:4.8;stroke-dasharray:none;opacity:.87}
+.compare[data-no-lines] .mapline{display:none}
+.compare .town,.compare .lake{position:absolute;transform:translate(-50%,-50%);font:500 clamp(14px,1.42cqw,20px)/1.07 Jost,Arial,sans-serif;text-align:center;white-space:nowrap;color:#1a3744;text-shadow:0 0 2px white,0 0 3px #fff,0 1px 5px white}
+.compare .lake{font:italic clamp(17px,2.1cqw,28px)/1.2 Georgia,serif;color:#144254;letter-spacing:.02em;text-shadow:none}
+.compare .pt{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:9px;height:9px;background:#1d4656;border:2px solid #fff}
+.compare .main .pt{width:13px;height:13px;background:#91411f}
+.compare .main .town{font-weight:500;font-size:clamp(16px,1.85cqw,25px);text-align:right;transform:translate(-100%,-50%);margin-left:-12px}
+.compare[data-close] .extra{display:none}
+.compare[data-close] .lake{left:62%!important;top:47%!important}
+.compare .tributary{position:absolute;transform:translate(-50%,-50%);font:italic 500 clamp(14px,1.55cqw,22px)/1.2 Jost,Arial,sans-serif;color:#63301c;letter-spacing:.03em;text-shadow:0 0 3px #f7f3de,0 0 5px white}
+.compare[data-no-lines] .tributary{display:none}
+.compare .when,.compare .scale,.compare .north{position:absolute;display:block;pointer-events:none;line-height:1.15;background:#fffdf6;color:#183347;border-radius:3px;box-shadow:0 1px 8px #152b3c33}
+.compare .when{top:14px;left:14px;color:#fff;font-size:16px;font-weight:500;padding:8px 14px;background:#71411f}
+.compare .when.today{left:auto;right:14px;background:#174f60}
+.compare .north{bottom:14px;right:14px;padding:6px;font-size:14px;text-align:center}
+.compare .north svg{display:block;margin:2px auto 0}
+.compare .scale{bottom:14px;left:14px;width:calc(var(--span) * .12019231);min-width:0;font-size:14px;text-align:center;padding:4px 0 6px}
+.compare .scale:after{display:block;content:"";height:5px;border:solid #132d40;border-width:0 2px 2px;margin:1px 0 -4px}
+.compare .wiper{pointer-events:auto;appearance:none;-webkit-appearance:none;border:0;margin:0;padding:0;background:transparent;cursor:ew-resize;touch-action:pan-y pinch-zoom;opacity:0;z-index:2}
+.compare .wiper::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
+.compare .wiper::-moz-range-thumb{width:2px;height:100%;border:0}
+.compare .divider{position:absolute;bottom:0;top:0;left:var(--cut);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 1px #143b5070,0 0 7px #0a1c43aa;pointer-events:none}
+.compare .knob{position:absolute;left:clamp(23px,var(--cut),100% - 23px);top:50%;transform:translate(-50%,-50%);width:46px;height:46px;background:#fff;border:2px solid #174665;color:#174665;box-shadow:0 2px 10px #102c4970;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.compare .wiper:hover~.knob,.compare .wiper:active~.knob{color:white;background:#174665;border-color:#fff}
+.compare .wiper:focus-visible~.knob{outline:3px solid #9d4420;outline-offset:2px}
+.compare:has(.wiper:focus-visible){outline:3px solid #174665;outline-offset:3px}
+.mapbar,.mapbar .modes,.mapbar label,.map-credit{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mapbar{margin:12px 0 10px;justify-content:space-between}
+.mapbar button,.mapbar label{min-height:42px;padding:6px 13px;font:500 15px/1.25 Jost,Arial,sans-serif}
+.mapbar button{background:#fffefa;border:1px solid #bfcbc9;border-radius:4px;color:#174665}
+.mapbar button:hover{background:#eff4f3}
+.mapbar button[aria-pressed=true]{background:#174665;border-color:#174665;color:#fff}
+.mapbar .modes{gap:5px}
+.mapbar label{padding:4px 0;cursor:pointer;gap:7px;font-weight:400}
+.mapbar input{accent-color:#174665;width:18px;height:18px;margin:0}
+.mapbar label:before{order:1;content:'';width:30px;border-top:3px dashed #9e421c}
+.mapbar .zoom{display:flex;align-items:center;gap:7px}
+.map-note,.map-credit{font-size:14px;line-height:1.45;color:#43586a}
+.map-credit{margin:7px 0 5px;gap:5px 14px}
+.map-credit span{display:inline-flex;gap:5px 9px;flex-wrap:wrap}
+.map-error{position:absolute;inset:0;background:#f4f1e9;padding:18px;z-index:3}
+@container(max-width:890px){.compare[data-close] .minor,.compare[data-close] .lake{display:none}}
+@container(max-width:790px){
+ .mapbar{gap:4px 10px}.mapbar label{order:2}.mapbar .zoom{padding-inline:10px}
+ .compare .extra{display:none}
+}
+@container(max-width:600px){
+ .compare{aspect-ratio:1.12;--span:160.09852%;--shift:-13%}
+ .compare[data-close]{--span:246.55172%;--shift:-45%;--ht:154%;--dy:-28%}
+ .compare .when{top:9px;left:9px;font-size:14px;padding:6px 10px}.compare .when.today{right:9px}
+ .compare .north{right:9px;bottom:9px}.compare .scale{left:9px;bottom:9px}
+ .compare .minor,.compare .lake{display:none}
+ .compare .main .town{font-size:15px;white-space:normal;max-width:6em;transform:translate(-100%,-100%);margin-left:-5px;margin-top:-10px!important}
+ .compare .tributary{font-size:14px}
+ .compare[data-close] .volga{top:64%!important;left:53.5%!important}
+ .compare[data-close] .kama{top:34%!important;left:53%!important}
+ .compare .knob{top:34%;height:40px;width:40px}
+ .compare .course{stroke-width:2;stroke-dasharray:5 5}
+ .compare .halo.course{stroke-width:3.8;stroke-dasharray:none}
+ .mapbar button,.mapbar label{font-size:14px}
+ .mapbar .modes{flex:1 0 100%;display:grid;grid-template-columns:1fr 1.28fr 1fr}
+ .mapbar button{padding:6px 5px}.mapbar .zoom{order:3}
+ .mapbar label:before{width:22px}
+}
+@container(max-width:355px){.mapbar .zoom{padding-inline:6px}.mapbar label:before{display:none}}
+@media print{
+ .swipe{break-inside:avoid}.map-help,.mapbar,.compare .knob,.compare .wiper{display:none}
+ .compare{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 .river h4{font:600 23px/1.16 'Cormorant Garamond',Georgia,serif;margin:12px 0 8px}
 .river .sub{background:#f4f1e9;padding:10px 14px;margin:3px 0 14px}
 .river>p{max-width:84ch}
@@ -1308,6 +1387,82 @@ nav select,nav .browse{display:none}
 `;
 
 
+// Both images use the same Web Mercator grid. Only the clip moves when comparing.
+const mapAssets=new URL('media/',document.currentScript?.src||document.baseURI);
+const mapHash='#tw-memory-kamsky-map';
+const swipeState={cut:43,close:false,lines:true};
+const isStay=hash=>hashes.includes(hash)||hash===mapHash;
+function riverMap(scan){
+ const line='M463 -4 C484 71 514 129 529 201 S559 316 621 362 C669 404 718 470 775 511 C804 539 837 535 874 572 C921 616 966 688 967 758 C974 865 882 957 813 1027 C767 1088 735 1115 650 1148 L568 1175 M1331 -4 C1324 28 1246 27 1265 109 C1275 149 1342 262 1275 294 C1237 309 1187 305 1149 274 C1080 210 1005 167 939 217 C908 242 895 258 865 293 C801 380 901 466 971 504 C1049 545 1102 590 1049 633 C1019 658 993 662 961 725';
+ const label=(x,y,ru,en,mode='minor',dx=0,dy=-16)=>`<span class="${mode}" aria-hidden="true"><span class="pt" style="left:${x/20.8}%;top:${y/11.6}%"></span><span class="town" style="left:${x/20.8}%;top:${y/11.6}%;margin-top:${dy}px;${dx?'margin-left:'+dx+'px':''}">${l(ru,en)}</span></span>`;
+ return `<div class="swipe" role="group" aria-label="${l('Сравнение карт Камского Устья','Compare maps of Kamskoye Ustye')}">
+ <p class="map-help" id="swipe-help">${l('Потяните ползунок влево, чтобы увидеть водохранилище, вправо — пойму 1946 года.','Drag left to see the reservoir or right to explore the floodplain in 1946.')}</p>
+ <div class="compare" style="--cut:${swipeState.cut}%">
+ <div class="face"><div class="sheet">
+ <img class="scan" src="${new URL('kama-osm.webp',mapAssets)}" alt="${l('Куйбышевское водохранилище у Камского Устья. На месте поймы лежит широкий плёс.','Kuybyshev Reservoir at Kamskoye Ustye. Open water covers the former floodplain.')}" width="2080" height="1160" draggable="false">
+ <svg class="mapline" aria-hidden="true" viewBox="0 0 2080 1160" preserveAspectRatio="none"><path class="course halo" d="${line}"/><path class="course" d="${line}"/></svg>
+ ${label(716,565.7,'Камское Устье','Kamskoye Ustye','main',0,-3)}
+ ${label(526,315,'Тенишево','Tenishevo','minor',-30,-18)}
+ ${label(403,817,'Куйбышевский Затон','Kuybyshevsky Zaton','minor',0,19)}
+ ${label(992,82,'Атабаево','Atabayevo','minor',0,19)}
+ ${label(1564,927,'Измери','Izmeri','minor',0,18)}
+ ${label(1714,880,'Коминтерн','Komintern','extra',25,-18)}
+ ${label(275,503,'Большие Кармалы','Bolshiye Karmaly','extra')}
+ ${label(295,940,'Кирельское','Kirelskoye','extra',0,16)}
+ <span class="tributary kama" style="left:56%;top:32%">${l('Кама','Kama')}</span>
+ <span class="tributary volga" style="left:53%;top:72%">${l('Волга','Volga')}</span>
+ <span class="lake" style="left:73%;top:43%">${l('Куйбышевское<br>водохранилище','Kuybyshev<br>Reservoir')}</span>
+ </div></div>
+ <div class="face before"><div class="sheet"><img class="scan" src="${new URL('kama-1946.webp',mapAssets)}" alt="${l('Лист 1-N-39, 1946 год. Волга огибает Камское Устье и встречается с Камой у края лугов.','Sheet 1-N-39, 1946. The Volga curves past Kamskoye Ustye and meets the Kama beside the meadows.')}" width="2080" height="1160" draggable="false"></div></div>
+ <span class="when past">1946</span><span class="when today">${l('Сегодня','Today')}</span>
+ <span class="north" aria-hidden="true">${l('С','N')}<svg width="16" height="19" viewBox="0 0 16 19"><path fill="#17394c" d="M8 0L16 19 8 15 0 19Z"/></svg></span>
+ <span class="scale">5 ${l('км','km')}</span>
+ <input type="range" min="0" max="100" step="1" value="${swipeState.cut}" class="wiper" aria-label="${l('Доля карты 1946 года','Share of the 1946 map')}" aria-describedby="swipe-help">
+ <span class="divider"></span><span class="knob" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M9 6l-6 6 6 6m10-12 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+ <div class="map-error" hidden role="status">${l('Карта не загрузилась. Откройте исходные карты по ссылкам ниже.','The map could not load. Open the original maps using the links below.')}</div>
+ </div>
+ <div class="mapbar">
+ <div class="modes"><button type="button" data-cut="100">1946</button><button type="button" data-cut="43">${l('Сравнить','Compare')}</button><button type="button" data-cut="0">${l('Сегодня','Today')}</button></div>
+ <label><input type="checkbox" class="show-course" ${swipeState.lines?'checked':''}>${l('Русла 1946 года','1946 channels')}</label>
+ <button class="zoom" type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l6 6 M5 8h6"/><path class="more" d="M8 5v6"/></svg><span></span></button>
+ </div>
+ <p class="map-note">${l('Пунктир на современной карте повторяет примерный ход Волги и Камы по листу 1946 года. На обеих картах север вверху. Масштаб исходного листа — 1:300 000. Мелкие детали могут не совпадать.','Dashes on the modern map trace the approximate courses of the Volga and Kama in 1946. North is up on both maps. Small features may differ at the original scale of 1:300,000.')}</p>
+ <div class="map-credit"><a href="${scan}" target="_blank" rel="noopener noreferrer">${l('Казанский картограф · 1-N-39, 1946','Kazanskiy Kartograf · 1-N-39, 1946')} ↗</a>
+ ${a('https://www.openstreetmap.org/#map=11/55.199/49.37',l('Современная карта','Modern map'))}
+ <span><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a><a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">${l('© Участники OpenStreetMap','© OpenStreetMap contributors')}</a></span></div>
+ </div>`;
+}
+function setupRiverMap(){
+ const panel=root.querySelector('.swipe');if(!panel)return;
+ const find=s=>panel.querySelector(s),box=find('.compare'),slider=find('.wiper'),lines=find('.show-course'),zoom=find('.zoom');
+ function change(value){
+  const n=swipeState.cut=Number(value);
+  slider.value=String(n);
+  slider.setAttribute('aria-valuetext','1946 — '+n+'%, '+l('сегодня','today')+' — '+(100-n)+'%');
+  box.style.setProperty('--cut',n+'%');
+  find('.past').hidden=n<20;find('.today').hidden=n>74;
+  panel.querySelectorAll('[data-cut]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.cut===43?n>0&&n<100:n===+btn.dataset.cut)));
+ }
+ function resize(){
+  box.toggleAttribute('data-close',swipeState.close);
+  zoom.querySelector('span').textContent=swipeState.close?l('Общий вид','Overview'):l('У посёлка','Zoom in');
+  zoom.querySelector('.more').style.display=swipeState.close?'none':'';
+ }
+ function trace(){
+  swipeState.lines=lines.checked;
+  box.toggleAttribute('data-no-lines',!lines.checked);
+ }
+ slider.addEventListener('input',()=>change(slider.value));
+ panel.querySelectorAll('[data-cut]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.cut)));
+ zoom.addEventListener('click',()=>{swipeState.close=!swipeState.close;resize()});
+ lines.addEventListener('change',()=>{trace();if(lines.checked&&swipeState.cut===100)change(43)});
+ change(swipeState.cut);resize();trace();
+ for(const im of panel.querySelectorAll('.scan')){
+  const failed=()=>{find('.map-error').hidden=false;find('.mapbar').hidden=true;slider.disabled=true};
+  im.addEventListener('error',failed,{once:true});if(im.complete&&!im.naturalWidth)failed();
+ }
+}
+
 // The historic channel width is a local estimate. The reservoir maximum is a different measurement.
 function riverStory(){
  const before="https://kamskoe-ustie.ru/news/istoriya/selo-bogorodskoe-istoricheskie-ocherki";
@@ -1315,26 +1470,19 @@ function riverStory(){
  const meadows="https://kamskoe-ustie.ru/news/istoriya/kamskoe-uste-istoriceskie-ocerki-cast-46";
  const pier="https://kamskoe-ustie.ru/news/istoriya/kamskoe-uste-istoricheskie-ocherki-chast-40";
  const map1946='https://tat-map.ru/topograf/USSR1946/1-N-39_Kazan_1946.jpg';
- const compare=(flooded)=>`<svg class="water" aria-hidden="true" viewBox="0 0 360 85" preserveAspectRatio="none">
- <rect width="360" height="85" fill="#efebde"/><path d="M0 31L29 40 65 44 86 52 115 51 126 63H360V85H0Z" fill="#659080"/>
- <path d="M0 43L28 46 48 55 82 58 94 70 133 74H360V85H0Z" fill="#325e56"/>
- <path fill="#174665" d="M12 35v-9l8-6 8 6v12zM33 40V30l6-5 7 5v12zM55 43v-8l8-5 8 5v10Z"/>
- <path fill="#b4c7a0" d="M157 70Q206 58 236 64L276 57 360 60V85H157Z"/>
- <path d="M131 85Q180 72 230 81T360 75V85Z" fill="#7fb0b4"/>
- <path fill="#246976" d="${flooded?'M79 57H360V85H126Q98 82 79 57Z':'M105 72H178L200 85H130Z'}"/>
- <g stroke="#c5e0dd" stroke-width="1.8"><path d="M120 77h22m7 4h29"/>${flooded?'<path d="M102 64h45m29 6h26m40 7h32m5-12h23m24 5h34m-154-6h25"/>':''}</g></svg>`;
  return `<section class="river">
  <div class="tag">${l('Куйбышевское водохранилище','Kuybyshev Reservoir')}</div>
  <h3>${l('Как Волга стала шире','How the Volga widened')}</h3>
- <div class="era"><div>${compare(false)}
+ ${riverMap(map1946)}
+ <div class="era"><div>
  <h4>${l('До затопления · летняя Волга','Before flooding · the summer river')}</h4>
  <p>${l('По оценке местного краеведа Ивана Маховика, летом ширина Волги у Богородского не превышала 800 м. Весной вода разливалась примерно на километр. За руслом лежали пойменные луга.','Local historian Ivan Makhovik estimated that the Volga at Bogorodskoye was at most 800 m wide in summer. Spring floods spread across about a kilometre. Beyond the channel lay floodplain meadows.')}</p>
- <div class="sources">${a(before,l('Очерк о Богородском','An account of Bogorodskoye'))}${a(map1946,l('Карта 1946 года · лист 1-N-39','1946 map · sheet 1-N-39'))}</div></div>
- <div>${compare(true)}
+ <div class="sources">${a(before,l('Очерк о Богородском','An account of Bogorodskoye'))}</div></div>
+ <div>
  <h4>${l('После 1957 года · широкий плёс','After 1957 · open water')}</h4>
  <p>${l('В 1955–1957 годах за плотиной у Жигулей заполнилось Куйбышевское водохранилище. Под водой оказались и прежнее русло, и луга. У устья Камы ширина водохранилища местами достигает 27 км.','Between 1955 and 1957, Kuybyshev Reservoir filled behind the dam at the Zhiguli Hills. Water covered the former channel and the surrounding meadows. The reservoir reaches a maximum width of 27 km near the mouth of the Kama.')}</p>
  <div class="sources">${a(lake,l('Tatarica · водохранилище','Tatarica · reservoir'))}</div></div></div>
- <div class="sub">${l('Схемы условные, без масштаба. 800 м — местная оценка летней ширины реки. 27 км — максимум по всему устьевому участку. Ширину до и после затопления оценивали по разным участкам.','Illustrations are not to scale. The local estimate of 800 m describes the summer channel. The 27 km figure is the maximum across the estuary. The two figures do not describe a single measured cross-section.')}</div>
+ <div class="sub">${l('800 м — местная оценка летней ширины реки. 27 км — максимум по всему устьевому участку. Ширину до и после затопления оценивали по разным участкам.','The local estimate of 800 m describes the summer channel. The 27 km figure is the maximum across the estuary. The two figures do not describe a single measured cross-section.')}</div>
  <p>${l('Весной 1957 года вода зашла в овраги, правый берег начал осыпаться. Маховик вспоминал, что в шторм пароходы по нескольку дней не могли подойти к пристани. Чтобы попасть в Казань, люди добирались до других причалов, в том числе в Затоне имени Куйбышева.','In spring 1957, water reached into the ravines and sections of the right bank began to collapse. Makhovik recalled storms keeping steamers away from the landing for days. Travellers bound for Kazan had to reach other piers, including the one at Kuybyshevsky Zaton.')}</p>
  <div class="sources">${a(meadows,l('Иван Маховик · затопление поймы','Ivan Makhovik · the floodplain'))}${a(pier,l('О штормах и пристани','Storms and the landing'))}</div></section>`;
 }
@@ -1450,7 +1598,8 @@ function render(){
  <details id="field" ${open.includes('field')?'open':''}><summary>${l('На что посмотреть на месте','What to look for on site')}</summary><p>${tr(p.field)}</p>${p.pointSrc?a(p.site,tr(p.name)):a(visit,l('Путеводитель Visit Tatarstan','Visit Tatarstan guide'))}</details>
  </div>
  </article>`);
- const img=root.querySelector('img');
+ setupRiverMap();
+ const img=root.querySelector('.art img');
  if(img)img.onerror=()=>{img.hidden=true};
 }
 
@@ -1460,7 +1609,7 @@ function scroll(){
  host.scrollIntoView({block:'start'});
 }
 function route(hash,move=true,push=false){
- const target=hashes.indexOf(hash);
+ const target=hash===mapHash?1:hashes.indexOf(hash);
  if(target<0)return;
  if(push && location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
  if(page!==target){page=target;mark=layer=0;root.querySelectorAll('details[open]').forEach(d=>d.open=false)}
@@ -1469,7 +1618,7 @@ function route(hash,move=true,push=false){
    else port.style.removeProperty('display');
  }
  render();
- if(move)scroll();
+ if(move){if(hash===mapHash)root.querySelector('.river')?.scrollIntoView({block:'start'});else scroll()}
 }
 function attachGlamping(){
  if(glamping)return;
@@ -1505,7 +1654,9 @@ function print(){
  content.querySelector('figure').innerHTML=diagram(p)+a(chart(p)[0],l('Карта губернии 1800 года · А. М. Вильбрехт','Map of the governorate, 1800 · A. M. Wilbrecht'));
  content.querySelector('.marks')?.remove();
  content.querySelector('figure').insertAdjacentHTML('beforeend','<p>'+tr(p.name)+' · '+coordinates(p.point)+'<br>'+tr(p.landmark)+' · '+coordinates(p.near)+'</p>');
- doc.body.append(content);w.opener=null;w.focus();w.print();
+ doc.body.append(content);w.opener=null;w.focus();
+ const maps=[...content.querySelectorAll('.scan')];
+ if(maps.length)Promise.allSettled(maps.map(im=>im.decode())).then(()=>{if(!w.closed)w.print()});else w.print();
 }
 root.addEventListener('change',e=>{
  if(e.target.localName==='select'){
@@ -1547,24 +1698,24 @@ function start(){
  const updateLang=()=>{const next=currentLanguage();if(next!==lang){lang=next;render()}};
  new MutationObserver(updateLang).observe(twin,{attributes:true,attributeFilter:['data-lang']});
  function checkHash(){
-   if(hashes.includes(location.hash))route(location.hash);
+   if(isStay(location.hash))route(location.hash);
  }
  document.addEventListener('click',e=>{
    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
    const a=e.target.closest('a[href^="#"]');
-   if(!a||!hashes.includes(a.hash))return;
+   if(!a||!isStay(a.hash))return;
    e.preventDefault();route(a.hash,true,true);
    const menu=a.closest('details');if(menu?.id==='tw-menu')menu.open=false;
  },true);
  window.addEventListener('hashchange',checkHash);
- route(hashes.includes(location.hash)?location.hash:home,false);
+ route(isStay(location.hash)?location.hash:home,false);
  attachGlamping();
  if(!glamping){
    const observer=new MutationObserver(()=>{attachGlamping();if(glamping)observer.disconnect()});
    observer.observe(twin,{childList:true,subtree:true});
    setTimeout(()=>observer.disconnect(),45000);
  }
- if(hashes.includes(location.hash)){
+ if(isStay(location.hash)){
    requestAnimationFrame(checkHash);
    if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(checkHash),{once:true});
  }
