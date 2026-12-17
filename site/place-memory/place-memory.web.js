@@ -333,6 +333,26 @@ function connect(){
  // The archaeology loader also moves its own section after culture. Keep that pair intact.
  const place=wrapper.querySelector(':scope > #tw-heritage-collection')||wrapper.querySelector(':scope > #tw-culture');
  if(place)place.after(host);else wrapper.append(host);
+ // Keep the entry visible even when the menu and case studies are both closed.
+ const entry=document.createElement('a');
+ entry.id='tw-memory-jump';entry.href=anchor;
+ entry.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span data-ru>Памятные места</span><span data-en>Places of memory</span>';
+ const jumpStyle=document.createElement('style');
+ jumpStyle.textContent=`
+ #dgl-tw #tw-section-map .at-head:has(#tw-memory-jump){flex-wrap:wrap}
+ #dgl-tw #tw-section-map #tw-memory-jump{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-left:auto;padding:7px 12px;min-height:36px;box-sizing:border-box;background:var(--accent,#1d3c5c);color:white;border:1px solid transparent;border-radius:4px;font:500 14px/1.4 var(--at-ui);white-space:nowrap}
+ #dgl-tw #tw-section-map #tw-memory-jump:hover{background:#102a43;text-decoration:underline;text-underline-offset:3px}
+ @media(max-width:600px){
+  #dgl-tw #tw-section-map .at-head:has(#tw-memory-jump){gap:8px}
+  #dgl-tw #tw-section-map .at-head:has(#tw-memory-jump) h2{flex-basis:100%}
+  #dgl-tw #tw-section-map #tw-memory-jump{margin-left:0;min-height:40px;padding:7px 9px;font-size:13px}
+  #dgl-tw #tw-section-map #tw-memory-jump + #tw-menu>summary{padding:9px 8px;font-size:13px}
+ }
+ @media(max-width:360px){
+  #dgl-tw #tw-section-map #tw-memory-jump svg{display:none}
+  #dgl-tw #tw-section-map #tw-memory-jump,#dgl-tw #tw-section-map #tw-memory-jump + #tw-menu>summary{font-size:12px;padding-inline:6px}
+ }`;
+ document.head.append(jumpStyle);
  function sync(){
   const next=getLanguage();
   if(next!==en){en=next;draw();}
@@ -345,6 +365,8 @@ function connect(){
   }
   // The host rebuilds both lists when the territory or language changes.
   const atlas=document.getElementById('tw-section-map');
+  const header=atlas?.querySelector('.at-head');
+  if(header&&entry.parentElement!==header)header.insertBefore(entry,header.querySelector(':scope > #tw-menu'));
   const kazan=atlas?.querySelector('[data-zone="kazan"][aria-pressed="true"]');
   const lists=[document.querySelector('#tw-atlas-cases .at-links'),kazan&&atlas.querySelector('.at-side .at-links')];
   for(const list of lists){
