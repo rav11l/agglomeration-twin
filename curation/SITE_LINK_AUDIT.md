@@ -22,3 +22,44 @@ Canonical archive navigation: https://doi.org/10.5281/zenodo.23725482. This is a
 5. Add exact new DOI to the publication notes and metadata after Zenodo verifies it; update the public site version display to distinguish archived versus source editions.
 
 Status at source commit: source changes prepared. Live Tilda publication and end-to-end site link retest require access to the site editor; not asserted as complete.
+
+## Expanded public-link scan (before deployment)
+
+Checked 34 URLs from the previous public-page audit plus WP-11, WP-12, WP-13 and GEO, via indexed public text for DOI `25116376`, with a separate version-string scan. An anchor's visible caption can omit its URL: direct link checks confirmed that the homepage's Zenodo card still points to https://zenodo.org/records/25116376 even though its visible text did not match. GEO and the twin have explicit outdated links. Four pages were unavailable for the DOI query; dynamic/shared footer links cannot be certified from indexed text alone. This is a pre-deployment scan, not a post-publish verification.
+
+| URL | DOI scan result |
+|---|---|
+| https://digitaleconomylab.ru/page151302696.html | Unavailable via indexed text |
+| https://digitaleconomylab.ru/en | Unavailable via indexed text |
+| https://digitaleconomylab.ru/offer-check | No exact DOI text match |
+| https://digitaleconomylab.ru/edlc | No exact DOI text match |
+| https://digitaleconomylab.ru/page75966276.html | Unavailable via indexed text |
+| https://digitaleconomylab.ru/land-audit | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-04 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-03 | No exact DOI text match |
+| https://digitaleconomylab.ru/stress-check | No exact DOI text match |
+| https://digitaleconomylab.ru/sberindex-shocks | No exact DOI text match |
+| https://digitaleconomylab.ru/llm-check | No exact DOI text match |
+| https://digitaleconomylab.ru/wp | No exact DOI text match |
+| https://digitaleconomylab.ru/sberindex-clusters | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-05 | No exact DOI text match |
+| https://digitaleconomylab.ru/282-calendar | No exact DOI text match |
+| https://digitaleconomylab.ru/khwarezm-100 | No exact DOI text match |
+| https://digitaleconomylab.ru/sberindex-regions | No exact DOI text match |
+| https://digitaleconomylab.ru/float-metrics | No exact DOI text match |
+| https://digitaleconomylab.ru/minfin-fx-neutrality | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-06 | No exact DOI text match |
+| https://digitaleconomylab.ru/page339290509.html | Unavailable via indexed text |
+| https://digitaleconomylab.ru/inflation-target-horizon | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-08 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-07 | No exact DOI text match |
+| https://digitaleconomylab.ru/agglomeration-twin | Old DOI in indexed text |
+| https://digitaleconomylab.ru/wp-2026-01 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-02 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-09 | No exact DOI text match |
+| https://digitaleconomylab.ru/ | No exact DOI text match (direct Home Zenodo link confirmed to old record) |
+| https://digitaleconomylab.ru/wp-2026-10 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-11 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-12 | No exact DOI text match |
+| https://digitaleconomylab.ru/wp-2026-13 | No exact DOI text match |
+| https://digitaleconomylab.ru/geo | Old DOI in indexed text |
