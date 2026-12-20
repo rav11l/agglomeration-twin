@@ -1,0 +1,260 @@
+{
+  "release_candidate": "0.4.5",
+  "date": "2026-12-20",
+  "base_tag": "v0.4.4",
+  "base_commit": "90c4ccea771f90574fce004600bae288ab18068b",
+  "source_commit": "0f52726e67f434d8eeb3c752639335ae80c37300",
+  "pre_curation_commits": [
+    {
+      "sha": "e0c832c3fbac436689ce1669e2ab6409829236eb",
+      "message": "Add master-plan evidence and demand sensitivity to the Volga crossings map"
+    },
+    {
+      "sha": "63db2bff236ec5a716dfa76cfb3d0f8fa397e2d9",
+      "message": "Keep planning notes in a single readable column"
+    },
+    {
+      "sha": "62a4d578f03e512b3cd11341ad9deb44e997acaf",
+      "message": "Fit the bridge demand table and back-to-top control on narrow screens"
+    },
+    {
+      "sha": "69f20343983bed8db874cfd9bcb62ba3b1ccf013",
+      "message": "Add geopark route comparison and planned visitor centres"
+    },
+    {
+      "sha": "5ad21d059d1e453f13f9307ba41cabd472f53f82",
+      "message": "Add bilingual Novaya Portovaya place memory section with maps, slides and sources for Tilda"
+    },
+    {
+      "sha": "e5eb93dad1ddb9ce90fd34ee0c35d0b8a05407b8",
+      "message": "Expose Памятные места in the section map header on desktop and mobile"
+    },
+    {
+      "sha": "a14b3a22ccce9193760d61de7d58caf0a82af503",
+      "message": "Add bilingual Memory of Place profiles for The Kamsky and Ak Su with links from Glamping"
+    },
+    {
+      "sha": "da8876d902cc8a45c92cecae4f548fbcc29a2ac6",
+      "message": "Complete bilingual place histories for all ten stays and show how Kuybyshev Reservoir changed the Volga at Kamskoye Ustye"
+    },
+    {
+      "sha": "385be0e9ad8c040ff8fe0b35687bb2285e7c36a8",
+      "message": "Compare the georeferenced 1946 Volga–Kama floodplain with the modern reservoir in RU and EN"
+    },
+    {
+      "sha": "4d567c37c0415b5cf88cfdf327cdc7ea96c0de6e",
+      "message": "Novaya Portovaya: compare the 1946 Volga floodplain and Kazan river port on aligned RU/EN maps"
+    },
+    {
+      "sha": "0f52726e67f434d8eeb3c752639335ae80c37300",
+      "message": "Add aligned 1946 and present-day maps to the nine remaining glamping profiles, with RU and EN links and source notes"
+    }
+  ],
+  "changed_paths": [
+    {
+      "path": "BKK_SCENARIOS.md",
+      "status": "modified",
+      "sha": "0abe3d10bb60bb8e40c0fd4a622a42f4550e1f4c"
+    },
+    {
+      "path": "site/agglomeration-twin_page.html",
+      "status": "modified",
+      "sha": "168bc8bf2920e0ec0e4c02732e666437e7ca52bb"
+    },
+    {
+      "path": "site/bkk-map.js",
+      "status": "modified",
+      "sha": "bba5ec485c1426d9295255b5219ec5e70bae856c"
+    },
+    {
+      "path": "site/bkk-map.t123.html",
+      "status": "modified",
+      "sha": "1d4819e4be7ecfe551dc572a1256dcddab885c1a"
+    },
+    {
+      "path": "site/bkk-map.template.html",
+      "status": "modified",
+      "sha": "a06c94f7ef778cf948ab2e29e9da99b4e717500c"
+    },
+    {
+      "path": "site/geopark-routes.js",
+      "status": "added",
+      "sha": "e2bfc4498b16b8fed3bda0a36682e4fcea00728f"
+    },
+    {
+      "path": "site/laishevo-extension.html",
+      "status": "modified",
+      "sha": "c29ce575b5eb9e3d56733964e348e2e01f021531"
+    },
+    {
+      "path": "site/place-memory/KAMSKOYE-MAPS.md",
+      "status": "added",
+      "sha": "63215d1c40071b9bb73c2629815625761da04365"
+    },
+    {
+      "path": "site/place-memory/PORTOVAYA-MAPS.md",
+      "status": "added",
+      "sha": "618789e720dc62986fbb8d89ef934db869f463ee"
+    },
+    {
+      "path": "site/place-memory/STAY-MAPS.md",
+      "status": "added",
+      "sha": "6d063c7fc3a92c20c4e50f02acccaffe8ba29e49"
+    },
+    {
+      "path": "site/place-memory/media/CREDITS.md",
+      "status": "added",
+      "sha": "081cd6f5b32d3c8f08f20d6646ee3337d7eda5ad"
+    },
+    {
+      "path": "site/place-memory/media/aksu-1946.webp",
+      "status": "added",
+      "sha": "456a67ff4fe9a375daee884b218495f4d5acdcb8"
+    },
+    {
+      "path": "site/place-memory/media/aksu-now.webp",
+      "status": "added",
+      "sha": "426d50315abf0696b99e9d0b8ad17225f40a94af"
+    },
+    {
+      "path": "site/place-memory/media/bushido-1946.webp",
+      "status": "added",
+      "sha": "b63071feec280fcec561ff15e68a4645d6eb209f"
+    },
+    {
+      "path": "site/place-memory/media/bushido-now.webp",
+      "status": "added",
+      "sha": "e758903aaafe3c1a2c63b88253a4f90f25c30be9"
+    },
+    {
+      "path": "site/place-memory/media/geometria-1946.webp",
+      "status": "added",
+      "sha": "6bbd5957d8727e7b68447d78a32158ba7e4804d6"
+    },
+    {
+      "path": "site/place-memory/media/geometria-now.webp",
+      "status": "added",
+      "sha": "497e56f1525de7a9320553d4a68ed50d90b57f1d"
+    },
+    {
+      "path": "site/place-memory/media/kama-1946.webp",
+      "status": "added",
+      "sha": "7fbe1714f2b9b191058539d1d4585ec6d7224f47"
+    },
+    {
+      "path": "site/place-memory/media/kama-osm.webp",
+      "status": "added",
+      "sha": "ec3d79b835e8ba9b1c9ae1e9792790bdf557d370"
+    },
+    {
+      "path": "site/place-memory/media/kazan-1946.webp",
+      "status": "added",
+      "sha": "247d5ea4cf2b313216b12d884bbabc76675be762"
+    },
+    {
+      "path": "site/place-memory/media/kazan-now.webp",
+      "status": "added",
+      "sha": "a3328cbc4fd400e263408b01bc7cb9f4e451399c"
+    },
+    {
+      "path": "site/place-memory/media/lebedino-1946.webp",
+      "status": "added",
+      "sha": "3629b36792c2fcef0b0e20760baaee47cfdbffd1"
+    },
+    {
+      "path": "site/place-memory/media/lebedino-now.webp",
+      "status": "added",
+      "sha": "af8b837db5f71522fcf9d231177703747dfa5990"
+    },
+    {
+      "path": "site/place-memory/media/maslovka-1946.webp",
+      "status": "added",
+      "sha": "56c00dad8753f9da04a68885cdac3c64b2bc2fd6"
+    },
+    {
+      "path": "site/place-memory/media/maslovka-now.webp",
+      "status": "added",
+      "sha": "6f787fc00ce7fcef6369a9ff690645a0d66aea01"
+    },
+    {
+      "path": "site/place-memory/media/minger-1946.webp",
+      "status": "added",
+      "sha": "e42f5ac59bff1736b18ca576c0faea39796847d8"
+    },
+    {
+      "path": "site/place-memory/media/minger-now.webp",
+      "status": "added",
+      "sha": "68daa86c1497f4f108eeb5e52f1a96dd7763d3a6"
+    },
+    {
+      "path": "site/place-memory/media/plan1914.jpg",
+      "status": "added",
+      "sha": "a67d070a3ac7c398d26bb4ae2d5d4618042c18fc"
+    },
+    {
+      "path": "site/place-memory/media/plan1969.jpg",
+      "status": "added",
+      "sha": "2972de2a5c79cb09c47f3c9f0190391592cb8fae"
+    },
+    {
+      "path": "site/place-memory/media/port-1946.webp",
+      "status": "added",
+      "sha": "c985ccf6c5f4cbc2de2e2ad749123c0c6f557b5f"
+    },
+    {
+      "path": "site/place-memory/media/port-now.webp",
+      "status": "added",
+      "sha": "b33a504f7ac19b6f5ed210f51a7fbc52f5cce0ed"
+    },
+    {
+      "path": "site/place-memory/media/riverport.jpg",
+      "status": "added",
+      "sha": "3a11862f85999aa42e8247ae612e518996b003c6"
+    },
+    {
+      "path": "site/place-memory/media/riverstation.jpg",
+      "status": "added",
+      "sha": "16d2955f97e1f51ac084067cfaae048d82a5b31f"
+    },
+    {
+      "path": "site/place-memory/media/tarlovka-1946.webp",
+      "status": "added",
+      "sha": "7fb33d3dcd026a33862a1a1a36aef7e9558cde28"
+    },
+    {
+      "path": "site/place-memory/media/tarlovka-now.webp",
+      "status": "added",
+      "sha": "b52804c163f858cb00e6490d89cef478ad61f570"
+    },
+    {
+      "path": "site/place-memory/media/urman-1946.webp",
+      "status": "added",
+      "sha": "9f32cd46c9459624a49b6b172109c365fb50ebbb"
+    },
+    {
+      "path": "site/place-memory/media/urman-now.webp",
+      "status": "added",
+      "sha": "3ae337fa21cf143a50c02f19bde214ac712090eb"
+    },
+    {
+      "path": "site/place-memory/media/utrau-1946.webp",
+      "status": "added",
+      "sha": "d3338601ace9e94fd580ea782b468b2378be0c1c"
+    },
+    {
+      "path": "site/place-memory/media/utrau-now.webp",
+      "status": "added",
+      "sha": "8561c60eacda85dfc2dc56679399e23ad98abf23"
+    },
+    {
+      "path": "site/place-memory/place-memory.web.js",
+      "status": "added",
+      "sha": "dc1e65866679085fb5abc9f9ac9aa9f7a21caa29"
+    },
+    {
+      "path": "site/place-memory/stays.js",
+      "status": "added",
+      "sha": "deacf2a58253d2a852b7aeee55c16bb423ce42ff"
+    }
+  ]
+}

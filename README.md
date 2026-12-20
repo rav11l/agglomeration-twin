@@ -1,3 +1,18 @@
+# Двойник агломераций Татарстана · редакция 0.4.5
+
+**20 декабря 2026 года · исходники нового выпуска.** Архив 0.4.5 ожидает публикации Zenodo; версия 0.4.4 остаётся последним подтверждённым архивом, [все опубликованные версии / latest repository version](https://doi.org/10.5281/zenodo.23725482). [Данные и код](https://github.com/rav11l/agglomeration-twin) · [RU](https://digitaleconomylab.ru/agglomeration-twin?lang=ru) · [EN](https://digitaleconomylab.ru/agglomeration-twin?lang=en).
+
+### Что вошло после 0.4.4 / What's new
+
+- Дополнительные источники мастер-плана, чувствительность спроса на переправы, адаптивная таблица и навигация.
+- Маршруты геопарка и заявленные визит-центры.
+- «Память места»: Новая Портовая, Камское Устье и все десять глэмпингов; сопоставление карт 1946 г. и современности, двуязычные профили, источники и атрибуция.
+- [Паспорт качества данных](curation/README.md): реестр происхождения, словарь показателей, ограничения, инструкции и **12/12** пройденных структурных и арифметических проверок. Это не независимый научный аудит и не оценка фактического причинного эффекта.
+
+All 11 post-v0.4.4 commits are [listed by SHA and changed path](curation/release-delta.json). No new observations are asserted by the curation update. The source update is not a newly assigned Zenodo DOI. **Latest archive** resolves through the version-series DOI above. Source release notes preserve the links to earlier releases.
+
+---
+
 # Двойник агломераций Татарстана · v0.4.4
 
 **12 декабря 2026 года** · [DOI выпуска](https://doi.org/10.5281/zenodo.25116376) · [Все версии](https://doi.org/10.5281/zenodo.23725482) · [RU](https://digitaleconomylab.ru/agglomeration-twin?lang=ru) · [EN](https://digitaleconomylab.ru/agglomeration-twin?lang=en)

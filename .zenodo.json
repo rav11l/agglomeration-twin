@@ -1,9 +1,9 @@
 {
-  "title": "Двойник агломераций Татарстана / Tatarstan Agglomeration Twin, v0.4.4",
-  "version": "0.4.4",
+  "title": "Двойник агломераций Татарстана / Tatarstan Agglomeration Twin, v0.4.5",
+  "version": "0.4.5",
   "upload_type": "dataset",
-  "publication_date": "2026-12-12",
-  "description": "<p>Выпуск 0.4.4 объединяет интерактивную карту переправ через Волгу, расчёт затрат и выгод Большого Казанского кольца за срок службы и сценарии «Кампус и город». Добавлены международные сопоставления поездок на работу по 19 парам территорий и анализ связей шести районов Камской агломерации с тремя центрами занятости.</p><p>Сохранены 1 080 годовых записей о тратах и зарплатах для 45 муниципалитетов за 2023–2030 годы по трём сценариям из версии 0.4.3. Наблюдения, оценки и сценарии разделены. Результаты зависят от допущений о сроках, стоимости и спросе. Новых наблюдений за тратами в этом выпуске нет.</p><p>Version 0.4.4 includes an interactive map of Volga crossings, a lifecycle cost-benefit calculator for the Kazan Ring, and campus and town scenarios. The commuting study covers 19 pairs of territories and compares six districts with three employment centres in the Kama agglomeration.</p><p>The 1,080 municipal records from version 0.4.3 cover 45 municipalities, three scenarios and 2023–2030. The series distinguish observations, estimates and scenarios. Results depend on assumptions about timing, costs and demand. This release adds no new spending observations.</p>",
+  "publication_date": "2026-12-20",
+  "description": "<p>Выпуск 0.4.5 объединяет все изменения после 0.4.4: расширение доказательной базы карты переправ через Волгу и чувствительности спроса, маршруты геопарка и заявленные визит-центры, двуязычные историко-географические профили Новой Портовой, Камского Устья и десяти глэмпингов, пары карт 1946 года и современной местности. Добавлены паспорт качества, происхождения и воспроизводимости данных, реестр источников и словарь полей. Проверенный исходный снимок 0f52726e67f434d8eeb3c752639335ae80c37300.</p><p>Методология: муниципальные показатели Росстата привязаны по ОКТМО, доступность рассчитывается на матрице OSRM между центрами 45 МО. Срез ЕИСЖС от 27.10.2026 и реестр вакансий от 26.11.2026 сверены по агрегатам; 10 302 из 10 401 объявлений привязаны однозначно, 99 оставлены в аудите. На 20.12.2026 12 структурных и арифметических проверок пройдены, включая 314 объектов жилья и 67 291 квартиру, 20 пилотных культурных точек и 1 080 строк по тратам и зарплатам. Наблюдения, неполные данные, оценки, планы и сценарии разделены. Первичные источники не выгружались повторно; прогнозы не прошли независимую эмпирическую проверку.</p><p>Geographic coverage: Republic of Tatarstan (Kazan, Kama and Almetyevsk agglomerations; 45 municipalities). Temporal coverage: historical maps 1946, source observations 2022–2026, population and employment baseline 2024, housing snapshot 27 October 2026, job postings 26 November 2026, cultural pilot November 2026, current cartography 14 December 2026; wage observations 2024–2025 and January–August 2026, cashless spending observations 2023–2024 with explicitly identified estimates or partial observations, municipal scenarios through 2030 and transport scenarios through 2050. The historical and modern map pairs use aligned projected extents, control points and documented sources, not survey accuracy.</p><p>Methodology: code links municipal observations using OKTMO; OSRM supplies centre-to-centre route times, and scenario models apply explicit travel-time changes, sectoral gross value added and adoption assumptions. The 1,080 municipal annual wage and cashless-spending rows distinguish observations, estimates, scenarios, and missing values. The hedonic metro-price model uses clustered standard errors, but its interval includes zero. The 12/12 structural and accounting checks on the pinned source snapshot are not an independent empirical validation or a human audit of ethics or bias. Source rights, map credits, limitations and reproducible procedures are linked in the quality documentation. No new source observations are claimed by this metadata update.</p><p>CSV (text/csv), JSON (application/json), Markdown (text/markdown), Python source, HTML, JavaScript, gzip and ZIP archives; asset-specific rights in LICENSE-DATA.md.</p><p>Выпуск 0.4.4 объединяет интерактивную карту переправ через Волгу, расчёт затрат и выгод Большого Казанского кольца за срок службы и сценарии «Кампус и город». Добавлены международные сопоставления поездок на работу по 19 парам территорий и анализ связей шести районов Камской агломерации с тремя центрами занятости.</p><p>Сохранены 1 080 годовых записей о тратах и зарплатах для 45 муниципалитетов за 2023–2030 годы по трём сценариям из версии 0.4.3. Наблюдения, оценки и сценарии разделены. Результаты зависят от допущений о сроках, стоимости и спросе. Новых наблюдений за тратами в этом выпуске нет.</p><p>Version 0.4.4 includes an interactive map of Volga crossings, a lifecycle cost-benefit calculator for the Kazan Ring, and campus and town scenarios. The commuting study covers 19 pairs of territories and compares six districts with three employment centres in the Kama agglomeration.</p><p>The 1,080 municipal records from version 0.4.3 cover 45 municipalities, three scenarios and 2023–2030. The series distinguish observations, estimates and scenarios. Results depend on assumptions about timing, costs and demand. This release adds no new spending observations.</p>",
   "creators": [
     {
       "name": "Akhtyamov, Ravil",
@@ -39,7 +39,15 @@
     "industrial parks",
     "location choice",
     "public finance",
-    "production cooperation"
+    "production cooperation",
+    "data provenance",
+    "data quality",
+    "reproducible research",
+    "historical cartography",
+    "geopark",
+    "place memory",
+    "cashless spending",
+    "municipal wages"
   ],
   "license": "cc-by-4.0",
   "language": "rus",
@@ -69,7 +77,36 @@
       "identifier": "https://digitaleconomylab.ru/agglomeration-twin?lang=ru#tw-connectivity-horizons",
       "relation": "isDocumentedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rav11l/agglomeration-twin/tree/main/curation",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rav11l/agglomeration-twin/blob/main/curation/METHODOLOGY.md",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rav11l/agglomeration-twin/blob/main/curation/VALIDATION_REPORT.md",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rav11l/agglomeration-twin/blob/main/curation/DATA_PROVENANCE.csv",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rav11l/agglomeration-twin/blob/main/curation/DATA_DICTIONARY.csv",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rav11l/agglomeration-twin/blob/main/curation/REPRODUCIBILITY.md",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
     }
-  ],
-  "doi": "10.5281/zenodo.25116376"
+  ]
 }

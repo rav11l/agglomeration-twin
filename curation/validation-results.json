@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "id": "municipality_scope",
+      "status": "pass",
+      "evidence": {
+        "rows": 45,
+        "unique_oktmo": 45,
+        "population_2024": 4003016,
+        "employees_2024": 958116
+      }
+    },
+    {
+      "id": "road_matrix",
+      "status": "pass",
+      "evidence": {
+        "origins": 45,
+        "destinations": 45,
+        "cells": 2025
+      }
+    },
+    {
+      "id": "housing_reconciliation",
+      "status": "pass",
+      "evidence": {
+        "unique_housing_objects": 314,
+        "flats": 67291,
+        "mapped_objects": 314,
+        "mapped_flats": 67291
+      }
+    },
+    {
+      "id": "vacancy_aggregate_reconciliation",
+      "status": "pass",
+      "evidence": {
+        "mapped_total": 10302,
+        "portal_audit": {
+          "duplicate": 0,
+          "unmatched": 10,
+          "multi_municipality": 89,
+          "assigned": 10302
+        },
+        "portal_unique": 10401,
+        "scope": "aggregate reconciliation only; not a new raw posting audit"
+      }
+    },
+    {
+      "id": "hedonic_input",
+      "status": "pass",
+      "evidence": {
+        "houses": 129,
+        "clusters": 86
+      }
+    },
+    {
+      "id": "cadastre_aggregates",
+      "status": "pass",
+      "evidence": {
+        "rows": 21,
+        "objects_by_type": {
+          "building": 382,
+          "land": 951
+        },
+        "scope": "grid sample; not exhaustive"
+      }
+    },
+    {
+      "id": "metro_rail_schema",
+      "status": "pass",
+      "evidence": {
+        "metro_rows": 15,
+        "rail_rows": 9,
+        "rail_snapshot": "2026-10-29"
+      }
+    },
+    {
+      "id": "culture_pilot",
+      "status": "pass",
+      "evidence": {
+        "points": 20,
+        "municipal_access_rows": 45,
+        "types": {
+          "heritage": 4,
+          "facility": 10,
+          "theatre": 4,
+          "philharmonic": 2
+        }
+      }
+    },
+    {
+      "id": "settlement_matrix",
+      "status": "pass",
+      "evidence": {
+        "nodes": 36,
+        "cells": 1296,
+        "snapshot": "2026-12-02"
+      }
+    },
+    {
+      "id": "wage_inputs",
+      "status": "pass",
+      "evidence": {
+        "rosstat_2024_rows": 45,
+        "cesi_rows": 45
+      }
+    },
+    {
+      "id": "municipal_macro_panel",
+      "status": "pass",
+      "evidence": {
+        "rows": 1080,
+        "unique_keys": 1080,
+        "spending_status": {
+          "actual": 249,
+          "estimate": 276,
+          "scenario": 540,
+          "matched": 12,
+          "partial": 3
+        },
+        "wage_status": {
+          "missing": 135,
+          "actual": 270,
+          "estimate": 135,
+          "scenario": 540
+        }
+      }
+    },
+    {
+      "id": "scenario_horizon_accounting",
+      "status": "pass",
+      "evidence": {
+        "central_scenario": {
+          "2030": {
+            "annual_bn_rub_2024": 9.56,
+            "cumulative_bn_rub_2024": 22.99
+          },
+          "2050": {
+            "annual_bn_rub_2024": 25.26,
+            "cumulative_bn_rub_2024": 362.76
+          }
+        },
+        "cumulative_sum_reconciled": true,
+        "scope": "scenario, not causal/observed impact"
+      }
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "run_date": "2026-12-20",
+  "source_commit": "0f52726e67f434d8eeb3c752639335ae80c37300",
+  "scope": "Read-only structural and accounting checks on pinned textual data copies; not empirical validation or a full rerun."
+}

@@ -17,3 +17,8 @@ Files in `data/` and `outputs/` are released under **CC BY 4.0**, attribution: R
 ## Муниципальные ряды и карта до 2030 года
 
 Авторские обработки опираются на открытые муниципальные агрегаты СберИндекса, БД ПМО Росстата и ЦЭСИ РТ. Исходные материалы сохраняют условия первоисточников. Карта использует муниципальные границы © участники OpenStreetMap (ODbL).
+
+
+## Исторические и современные карты / historical and current maps
+
+Авторская методика и описания доступны на условиях проекта. Современные картографические изображения сохраняют атрибуцию OpenFreeMap, OpenMapTiles и © участников OpenStreetMap (ODbL). Исторические сканы и Wikimedia Commons материалы сохраняют условия соответствующих источников; не назначать им автоматически CC BY. См. [источники десяти площадок](site/place-memory/STAY-MAPS.md), [Камское Устье](site/place-memory/KAMSKOYE-MAPS.md), [Портовая](site/place-memory/PORTOVAYA-MAPS.md) и [индивидуальные лицензии](site/place-memory/media/CREDITS.md). The project's licence does not grant additional rights to third-party maps, photographs or source records.
